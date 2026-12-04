@@ -77,7 +77,7 @@ EDGE_ROWS = [
     # right edge (x = W): servo banks and the 16-bit analog inputs (BANKS), PWM 9-15, Dynamixel; the MH and HC-SR04
     # sockets, their modules facing out (the HC-SR04 board, 45 mm wide, stands over the edge from y 110 to past
     # the front edge: nothing tall at the edge there; the MH module, about 14 mm wide, lies flat over the edge)
-    (['BANK SERVO 0-3', 'BANK SERVO 4-7', 'J=PWM 9-15', 'J=DXL 1', 'J=DXL 2', 'BANK AIN 0-3', 'J=MH module'],
+    (['BANK SERVO 0-3', 'BANK SERVO 4-7', 'J=PWM 9-15', 'STACK DXL', 'BANK AIN 0-3', 'J=MH module'],
      'right', 10.8, 0.5, 0),
     (['J=HC-SR04'], 'right', ('end', HC_END), 0, 0),
     # front edge (y = H): toggles, buttons (15 mm pitch: room for 12 mm caps), pots; 10-bit analog input and load
@@ -94,6 +94,11 @@ BANKS = {'SERVO 0-3': ('J=SERVO 0-3 SIG', 'J=SERVO 0-3 V+', 'J=SERVO 0-3 GND', 0
          'SERVO 4-7': ('J=SERVO 4-7 SIG', 'J=SERVO 4-7 V+', 'J=SERVO 4-7 GND', 4, False),
          'AIN 0-3': ('J=AIN 0-3 SIG', 'J=AIN 0-3 3V3', 'J=AIN 0-3 GND', 0, True)}
 BANK_GAP = 0.0               # extra space after a bank
+# stacks of connectors on the same nets at an edge ('STACK name' in its edge row): name -> (keys, heading), one after
+# the other with their pads in line, one set of pin labels after the last and the heading beyond them in place of the
+# names: the two Dynamixel ports and the Feetech ST3215 port share the bus
+STACKS = {'DXL': (['J=DXL 1', 'J=DXL 2', 'J=ST3215'], 'DXL / ST3215')}
+STACK_GAP = 0.25             # between the courtyards in a stack
 # TFT module (ZhongJingYuan 2.4" ST7789): pin 1 of its 8-pin socket, and its holes and outline relative to pin 1
 # (from the module's footprint in mamri/PCBs/Mamri UI V5); the module lies to the left of the socket
 TFT_PIN1 = (134.0, 99.0)
@@ -160,6 +165,9 @@ MODELS = {
     'Fuse_1812_4532Metric': ('${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_1812_4532Metric.step', (0, 0, 0), (0, 0, 0)),
     'LED_SK6812MINI_PLCC4_3.5x3.5mm_P1.75mm': ('${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_WS2812B-Mini_PLCC4_3.5x3.5mm.step',
                                                (0, 0, 0), (0, 0, 0)),
+    # the Molex SPOX header: a JST XH body (2.50 mm, about the same size), turned so its latch side is the SPOX's
+    'Molex_SPOX_5267-03A_1x03_P2.50mm_Vertical': ('${KICAD10_3DMODEL_DIR}/Connector_JST.3dshapes/JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical.step',
+                                                  (5.0, 0, 0), (0, 0, 180)),
 }
 
 # block (title prefix) -> (x, y, silkscreen name). Each block is packed into an about square cluster, then placed
@@ -295,6 +303,44 @@ def put(m, x, y, rot=0, side='F', align=None):
 
 
 LABELLED = set()             # edge parts with their pin labels
+
+
+def place_stack(mods, name, edge, pos, rot):
+    """A stack (STACKS) along an edge from pos, its pads in line with the first part's; returns the position after
+    it (labels included)."""
+    keys, heading = STACKS[name]
+    along = 1 if edge in ('left', 'right') else 0           # the coordinate that runs along the edge
+    ref_pad = None
+    for i, key in enumerate(keys):
+        m = mods[key]
+        last = i == len(keys) - 1
+        m.Value().SetVisible(False)
+        put(m, 0, 0, rot=rot)
+        if last:
+            pin_labels(m, {'top': (0, 1), 'bottom': (0, -1), 'left': (1, 0), 'right': (-1, 0)}[edge])
+        LABELLED.add(m.GetReference())
+        x0, y0, x1, y1 = box(m)
+        size = (y1 - y0) if along else (x1 - x0)
+        c = pos + size / 2
+        at = {'top': (c, 0), 'bottom': (c, H), 'left': (0, c), 'right': (W, c)}[edge]
+        put(m, at[0], at[1], rot=rot, align=edge)
+        pad = min(m.Pads(), key=lambda p: p.GetNumber())
+        if ref_pad is None:
+            ref_pad = pad.GetPosition()
+        else:                                                # pads in line with the first part's
+            d = ref_pad - pad.GetPosition()
+            m.Move(V(0, pcbnew.ToMM(d.y)) if not along else V(pcbnew.ToMM(d.x), 0))
+        if last:                                             # the heading beyond the labels, centred on the pads
+            x0, y0, x1, y1 = box(m)
+            if along:
+                silk(m, heading, (x0 + x1) / 2, y1 + 0.9, size=1.0)
+            else:
+                silk(m, heading, x1 + 0.9, (y0 + y1) / 2, size=1.0, angle=90)
+            x0, y0, x1, y1 = box(m)
+            pos = y1 if along else x1
+        else:
+            pos += size + STACK_GAP
+    return pos
 
 
 def place_row(mods, keys, edge, pos, gap, rot, pitch=None):
@@ -1476,7 +1522,7 @@ def main():
     tft_ref = resolve('J=TFT')
     # no name: the TFT socket; the encoder connectors (the motor terminal beside each has it, and their pin labels
     # would push it into the servo bank)
-    unnamed = {tft_ref, resolve('J=MOTOR A@PH'), resolve('J=MOTOR B@PH')}
+    unnamed = {tft_ref, resolve('J=MOTOR A@PH'), resolve('J=MOTOR B@PH')} | {resolve(k) for ks, _ in STACKS.values() for k in ks}
     block_of = {m.GetReference(): title for title, ms in blocks.items() for m in ms}
     ic_seen = set()                        # identical ICs in one block: only the first one is labelled
     for ref, m in sorted(byref.items(), key=lambda kv: (re.sub(r'\d', '', kv[0]), int(re.sub(r'\D', '', kv[0]) or 0))):
@@ -1543,6 +1589,10 @@ def main():
             if isinstance(key, str) and key.startswith('BANK '):
                 pos = place_bank(key[5:], pos) + gap_ + BANK_GAP
                 continue
+            if isinstance(key, str) and key.startswith('STACK '):
+                pos = place_stack(mods, key[6:], edge, pos, rot) + gap_
+                placed.update(resolve(k) for k in STACKS[key[6:]][0])
+                continue
             pos = place_row(mods, [key], edge, pos, gap_, rot, *more)
             placed.add(resolve(key[0] if isinstance(key, tuple) else key))
         cursor[edge] = pos
@@ -1586,7 +1636,7 @@ def main():
 
     # blocks: packed in their regions and fenced off (BLOCK_GAP), then spread and outlined (below)
     edge_refs = {resolve(k[0] if isinstance(k, tuple) else k) for spec in EDGE_ROWS for k in spec[0]
-                 if not str(k).startswith('BANK ')} | servo_rows
+                 if not str(k).startswith(('BANK ', 'STACK '))} | servo_rows | {resolve(k) for ks, _ in STACKS.values() for k in ks}
     def area(ms):
         return sum((b[2] - b[0] + 1) * (b[3] - b[1] + 1) for b in (box(m) for m in ms if m.GetReference() not in placed))
     def unchanged(ms):                     # every part as on the --keep board

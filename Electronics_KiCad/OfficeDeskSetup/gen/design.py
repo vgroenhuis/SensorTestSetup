@@ -20,7 +20,8 @@ FP = dict(
     QWIIC='Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal', USBC='Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12',
     SCREW2='TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal',
     PH4='Connector_JST:JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical', PH6='Connector_JST:JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical',
-    EH3='Connector_JST:JST_EH_B3B-EH-A_1x03_P2.50mm_Vertical', SOIC8='Package_SO:SOIC-8_3.9x4.9mm_P1.27mm',
+    EH3='Connector_JST:JST_EH_B3B-EH-A_1x03_P2.50mm_Vertical', SPOX3='Connector_Molex:Molex_SPOX_5267-03A_1x03_P2.50mm_Vertical',
+    SOIC8='Package_SO:SOIC-8_3.9x4.9mm_P1.27mm',
     SOIC16='Package_SO:SOIC-16_3.9x9.9mm_P1.27mm', TSSOP24='Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm',
     SOT235='Package_TO_SOT_SMD:SOT-23-5', SOT353='Package_TO_SOT_SMD:SOT-353_SC-70-5', SOT23='Package_TO_SOT_SMD:SOT-23',
     XTAL='Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm', POT='Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical',
@@ -142,13 +143,13 @@ def flag(b, net):
     b.ic('power:PWR_FLAG', '#FLG', 'PWR_FLAG', {'1': net}, flow=True)
 
 
-def conn(b, value, nets, fp, prefix='J', lcsc=None, mounting=False, flow=False):
+def conn(b, value, nets, fp, prefix='J', lcsc=None, mounting=False, flow=False, ref=None):
     lib = 'Connector_Generic_MountingPin:Conn_01x%02d_MountingPin' if mounting else 'Connector_Generic:Conn_01x%02d'
     n = len(nets) - (1 if mounting else 0)
     table = {str(i + 1): net for i, net in enumerate(nets[:n])}
     if mounting:
         table['MP'] = nets[-1]
-    b.ic(lib % n, prefix, value, table, flow=flow, fields=fields(fp, lcsc))
+    b.ic(lib % n, prefix, value, table, flow=flow, fields=fields(fp, lcsc), **({'ref': ref} if ref else {}))
 
 
 def esd(b, line1, line2, rail='+3V3'):
@@ -642,7 +643,7 @@ def mcu_io(d, X):
         C(b, '1nF', ea + '_A', dnp=True)
         C(b, '1nF', ea + '_B', dnp=True)
 
-    b = sh.block('Dynamixel port (half-duplex TTL, 5 V): 2x JST EH')
+    b = sh.block('Dynamixel / Feetech port (half-duplex TTL, 5 V): 2x JST EH, 1x Molex 5264')
     b.ic('74xGxx:74AHCT1G125', 'U', '74AHCT1G125GV', {'1': 'DXL_DIR', '2': 'DXL_TX', '4': 'DXL_DATA', '5': '+5V', '3': 'GND'},
          fields=fields(FP['SOT235'], 'C52140417'))
     b.ic('74xGxx:74LVC1G34', 'U', '74LVC1G34GW', {'1': NC, '2': 'DXL_DATA', '4': 'DXL_RX', '5': '+3V3', '3': 'GND'},
@@ -652,10 +653,14 @@ def mcu_io(d, X):
     R(b, '10k', '+3V3', 'DXL_DIR')
     C(b, '100nF', '+5V')
     C(b, '100nF', '+3V3')
-    b.note('Transmit when DIR is LOW (RTS inverted in the UART).\nDIR pulled up: the buffer is off at reset.')
+    b.note('Transmit when DIR is LOW (RTS inverted in the UART).\nDIR pulled up: the buffer is off at reset.\n'
+           'Dynamixel (XL430) or Feetech (ST3215, 12 V version),\nnot both: V_DXL is V_BUS (9-12.6 V).')
     b.col()
     conn(b, 'DXL 1', ['GND', 'V_DXL', 'DXL_DATA'], FP['EH3'], lcsc='C160259')
     conn(b, 'DXL 2', ['GND', 'V_DXL', 'DXL_DATA'], FP['EH3'], lcsc='C160259')
+    # Feetech ST3215 (SCS/STS bus: the same half-duplex TTL and pin order GND, V, data) on a Molex 5267 (SPOX)
+    # header for its 5264 plug; J39 is given, not counted, so that the routed rev 0.2 board keeps its references
+    conn(b, 'ST3215', ['GND', 'V_DXL', 'DXL_DATA'], FP['SPOX3'], lcsc='C293315', ref='J39')
     tp(b, 'DXL_DATA')
 
     b = sh.block('VL53L7CX time-of-flight (I2C 2, 0x29), Qwiic')

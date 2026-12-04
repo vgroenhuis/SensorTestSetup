@@ -140,7 +140,7 @@ All 19 usable pins of 'io' are used; 'main' has 11/12 left for the UART0 header.
 | **3.3 V** | buck from V_BUS | ≥ 1.5 A | both ESP32s (Wi-Fi peaks ~0.5 A each), sensors, TFT |
 | **5 V** | buck from V_BUS | ≥ 1 A | HC-SR04, Dynamixel TX buffer and DATA pull-up, exposed 5 V |
 | **V_SERVO** | buck from V_BUS, jumper 5 / 6 V | ≥ 3 A | 8 servo headers, ≥ 470 µF bulk |
-| **V_DXL** | V_BUS through a load switch with current limit, enabled by the MCP23017 (pull-down: off at reset) | ≥ 3 A | Dynamixel only: 9–12.6 V, what the XL430 is made for (3S, nominal 11.1 V) |
+| **V_DXL** | V_BUS through a load switch with current limit, enabled by the MCP23017 (pull-down: off at reset) | ≥ 3 A | Dynamixel or Feetech only: 9–12.6 V, what the XL430 is made for (3S, nominal 11.1 V); for Feetech the **12 V** ST3215 (the 7.4 V version is not made for it) |
 
 * **Battery** (D11): **three 18650 cells in series (3S, 9–12.6 V)** in holders on the back, so the board runs fully
   without external power. The pack voltage is the system rail: the TB6612 (VM ≤ 13.5 V *(verify)*) and the Dynamixel run
@@ -205,6 +205,7 @@ All 19 usable pins of 'io' are used; 'main' has 11/12 left for the UART0 header.
 | TCA9548 | I2C main | **0x71** | ch 0–3 pressure; ch 4–5 Qwiic connectors; ch 6–7 unused |
 | TB6612FNG | GPIO ('io') | | two motor ports (A: the gear motor; B: spare), VM = V_BUS, thermal copper |
 | Dynamixel XL430 port | UART ('io') | | as LynXP §11.3: 2× JST EH 3-pin (GND, V_DXL, DATA), DATA is **5 V TTL** (ROBOTIS: a level shifter for 3.3 V controllers): TX through a 74AHCT1G125 at 5 V (TTL inputs take 3.3 V), enabled by DIR (RTS, inverted in the UART if needed); RX through a 74LVC1G34 at 3.3 V (5 V-tolerant input); 10 kΩ pull-up on DATA to 5 V *(verify against the ROBOTIS communication circuit)* |
+| Feetech ST3215 port | the same bus | | Molex 5267-03A (SPOX) header for the servo's 5264 plug, on the Dynamixel nets (pin 1 GND, 2 V_DXL, 3 DATA, Feetech's order): Dynamixel or Feetech, not both at once (different protocols on one bus) |
 | RGB status LED | GPIO27 ('main') | | |
 | HUSB238 PD sink | I2C main | 0x08 | |
 | Charger (BQ25792) | I2C main | 0x6B *(verify)* | |
@@ -232,6 +233,7 @@ bus has room now that the VL53L7CX has its own; the register map is the same, so
 | Motor + encoder | JST-PH 6-pin (M+, M−, VCC, GND, A, B) + 2-pin screw terminal, in parallel | 2 (A, B; D16) |
 | Servos | 3-pin 2.54 mm (GND, V_SERVO, signal), ~220 Ω series resistors | 8 |
 | Dynamixel | JST EH 3-pin (B3B-EH-A *(verify)*), in parallel | 2 |
+| Feetech ST3215 | Molex 5267-03A (22-03-5035, LCSC C293315), in parallel with the Dynamixel ports | 1 |
 | Load cell | JST-PH 4-pin (E+, E−, A+, A−) | 1 |
 | HC-SR04 | 4-pin 2.54 mm female (VCC, TRIG, ECHO, GND) | 1 |
 | Qwiic / STEMMA QT (JST-SH 4-pin, 3.3 V) | main bus: 1; behind the TCA9548: 2; 'io' bus: 1 (Qwiic boards daisy-chain) | 4 |
