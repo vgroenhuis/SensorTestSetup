@@ -7,14 +7,15 @@ The schematic follows [`../PCB_SPEC.md`](../PCB_SPEC.md) (draft 0.7). It replace
 
 | File | What |
 | --- | --- |
-| `OfficeDeskSetup.kicad_sch` | Root sheet: overview, I2C address list, the seven sheets |
+| `OfficeDeskSetup.kicad_sch` | Root sheet: overview, I2C address list, the eight sheets |
 | `usb_pd.kicad_sch` | 1: USB-C POWER (HUSB238 PD sink), USB-C PROG, CH334R hub |
 | `battery.kicad_sch` | 2: BQ25792 charger with input FETs, 3S pack, BQ77915 protection and balancing |
 | `rails.kicad_sch` | 3: power switch, V_BUS eFuse + INA226, 3.3 V, 5 V, V_SERVO, V_DXL, LEDs, exposed power |
-| `mcu_main.kicad_sch` | 4: ESP32-C5 'main', main I2C bus, TFT, UART0 header, RGB LED, mounting holes |
+| `mcu_main.kicad_sch` | 4: ESP32-C5 'main', main I2C bus, TFT, link UART, RGB LED, mounting holes |
 | `mcu_io.kicad_sch` | 5: ESP32-C5 'io', TB6612FNG with two motor ports, Dynamixel port, VL53L7CX |
 | `i2c_parts.kicad_sch` | 6: MCP23017, PCA9685 (servos, buzzer), TCA9548A (pressure sensors, Qwiic) |
 | `sensors.kicad_sch` | 7: MCP3008, ADS1115, pot, LDR, MH socket, IR sensor, IMU, AHT20, VEML7700, AS5600, HX711, HC-SR04 |
+| `audio.kicad_sch` | 8: 2× MAX98357A stereo I2S amplifier with speaker plugs, MSM261S4030H0R I2S microphone |
 | `OfficeDeskSetup.kicad_sym`, `sym-lib-table` | Symbols drawn for this board (parts not in the KiCad library) |
 | `OfficeDeskSetup.pretty`, `.3dshapes`, `fp-lib-table` | Footprints and 3D models (VRML) imported from LCSC, see below |
 | `bom.csv` | Parts list with LCSC numbers, written with the schematic |
@@ -81,7 +82,7 @@ github.com/espressif/kicad-libraries. Regenerating overwrites the sheets: once t
 * **Film pressure sensor (FSR)**: 2-pin socket at 2.54 mm for an upright sensor, between +3V3 and FSR_AO, 10 k from
   FSR_AO to GND. Solder jumper JP3 picks what reaches MCP3008 ch 7 (through 1 k): the FSR (default, pads 1–2) or the
   AIN 7 header (pads 2–3).
-* **TCA9548A**: ch 0–3 the four WF100DPZ (4.7 k pull-ups each), ch 4–5 Qwiic (10 k, ESD arrays), ch 6–7 unused.
+* **TCA9548A**: ch 0–3 the four WF100DPZ (4.7 k pull-ups each), ch 4 Qwiic (10 k, ESD array), ch 5–7 unused.
 * **Servo outputs** (rev 0.2): two banks of four at the right edge, each three 1×4 header rows (signal inside, V+,
   GND at the edge), so a servo plug spans the rows; black headers C42431808, rows marked S + G on the silkscreen.
 * **TFT standoffs**: four M3 × 10 SMD standoffs (SMTSO30100CTJ, C2916370, pad on GND) at the module's holes; the
@@ -98,7 +99,15 @@ github.com/espressif/kicad-libraries. Regenerating overwrites the sheets: once t
   (`BAT_N`) is **not** GND. The 10 k NTC for the charger (TS) and the one for the protector are separate parts.
 * **HX711**: the on-chip regulator is not used; AVDD and the load-cell excitation are a ferrite-filtered 3.3 V.
   RATE on a 3-pad solder jumper (10 Hz default).
-* **TFT backlight**: BLK pulled down, so the backlight is off until the firmware drives it.
+* **TFT backlight**: BLK pulled down, so the backlight is off until the firmware drives it; since 2026-12-05 from
+  MCP23017 GPA7 (on/off), and the TFT's RES on 'main' EN: their ESP pins (GPIO10, 24) and the UART0 header's
+  (GPIO11, 12) went to the audio I2S. J11 (the UART0 header) is left unused (`skip_ref`) so the later references
+  stay as on the routed boards.
+* **Audio** (sheet 8): two MAX98357A on +5V share BCLK (GPIO10), LRCLK (GPIO12) and DOUT (GPIO24); SD_MODE picks
+  the channel (10 k to 3.3 V: left; 20 k / 10 k: right, about 1.0 V; internal 100 k pull-down *(verify)*);
+  GAIN_SLOT open (9 dB). Speaker plugs JST PH 2-pin (L+ L−, R+ R−). The top-port I2S microphone MSM261S4030H0R
+  (left channel, 100 k pull-down on SD) sends on GPIO11 (U0TXD: the ROM boot log shows up there while the mic is
+  not clocked). One I2S controller in full duplex. Speaker plugs J40/J41 have given references (after J39).
 * **MH module**: VCC 3.3 V by default (3-pad jumper to 5 V); with 5 V, fit the DNP 20 k so AO is divided to 3.3 V.
 * **IR sensor**: LM393 with a threshold trimmer; DO goes to the MCP23017, AO to MCP3008 ch 4. The IR LED's jumper is
   closed by default.
@@ -122,6 +131,7 @@ the footprints reference them). Each was checked against the datasheet, and the 
 | Toggle switch 2MS1T1B1M1QES-5 | C496169 | SW-TH_2MS1T1B1M1QES-5 | pad 2 (middle) is the common |
 | Power switch 2MD1T1B1M1QES-5 (DPDT) | C496170 | SW-TH_2MD1T1B1M1QES-5 | poles 1-2-3 and 4-5-6, commons 2 and 5 |
 | Inductor FXL0630-6R8-M (6.8 µH, 5 A / 6 A sat) | C167221 | IND-SMD_L7.0-W6.6 | 2 pads, 6.0 mm apart; replaces KiCad's Bourns SRP7028A footprint (that part is not stocked) |
+| MSM261S4030H0R I2S microphone (top port) | C2840615 | MIC-SMD_8P-L4.0-W3.0-P1.00-BR | own symbol from the LCSC one: 1 GND, 2 NC, 3 WS, 4 CHIPEN, 5 L/R, 6 SCK, 7 SD, 8 VDD; the datasheet could not be fetched: **verify pins and land pattern** |
 | Tact switch TS-1187A-B-A-B (5.1 × 5.1 mm) | C318884 | SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5 | pads renumbered 1, 1, 2, 2: LCSC's symbol joins pads 1–2 and 3–4 inside, the switch is between the pairs; replaces the TL3342 (out of stock) |
 | Inductor FXL1040-2R2-M (2.2 µH, 12 A / 18 A sat) | C167228 | IND-SMD_L11.5-W10.5 | 2 pads, 9.5 mm apart; 11.5 × 10 mm body, replaces the 10 × 10 SRP1038C footprint |
 | Rocker SS21-BBIWG2-B (DPST, black) | C6775929 | SW-TH_SS21-BBIWG2-B | slotted pads; poles 1–1A and 2–2A (own symbol `SW_DPST`) |
@@ -202,7 +212,8 @@ The placement is generated by `gen/pcbgen.py` from the same design, run with KiC
 "C:/Program Files/KiCad/10.0/bin/python.exe" gen/pcbgen.py --espressif <path to Espressif.kicad_sym>
 ```
 
-* **220 × 150 mm** (200 × 150 until the solenoid drivers, 2026-11-27), 4 layers: F.Cu (signals, GND pour), In1 GND plane, In2 +3V3 plane, B.Cu (signals, GND pour);
+* **220 × 150 mm** (200 × 150 until the solenoid drivers, 2026-11-27; briefly 240 for the audio parts on 2026-12-05,
+  back to 220 with one Qwiic connector fewer and PWM 9–15 turned across the edge), 4 layers: F.Cu (signals, GND pour), In1 GND plane, In2 +3V3 plane, B.Cu (signals, GND pour);
   3 mm corner radius, **6× M3 holes** (the corners and two beside the upper TFT standoffs; none under the
   TFT module). Zones connect solidly to SMD pads, with thermal reliefs on THT. (Rev 0.2 was first placed
   on 270 × 200 mm with 5 mm between blocks; packed tighter to 200 × 150 on 2026-11-20.)
@@ -212,8 +223,8 @@ The placement is generated by `gen/pcbgen.py` from the same design, run with KiC
   also the low-current supplies (CHG_REGN, HUB_3V3, AHT_VDD, BQ_VDD, HX_AVDD, MH_VCC). Minimum track width 0.15 mm.
   Net ties join the cell and sense taps to the holder and shunt pads (Kelvin connections).
 * **Rear edge**: USB-C PD and PROG, 12 V jack, power rocker, GND banana hole, the power screw terminals (wire entries
-  outwards) and 2×4 header, motor screw terminals and encoder connectors. **Left edge**: the 4 Qwiic connectors, the four
-  pressure sensors and the TTP223 module socket. **Right edge**: the two servo banks, PWM 9–15, the bus servo stack (DXL 1, DXL 2 and the ST3215
+  outwards) and 2×4 header, motor screw terminals and encoder connectors. **Left edge**: the 3 Qwiic connectors, the four
+  pressure sensors, the TTP223 module socket, the 2 speaker plugs and the solenoid header. **Right edge**: the two servo banks, PWM 9–15 (one row across the edge), the bus servo stack (DXL 1, DXL 2 and the ST3215
   header with their pads in line, one set of pin labels and the heading DXL / ST3215: `STACKS`), the 16-bit analog inputs as
   one 3×4 bank like the servos (rows signal, +3V3, GND: a 3-pin plug spans the rows), then the MH and HC-SR04
   sockets, whose modules plug in facing out of the right edge (socket pins reversed: GND ECHO TRIG 5V and
@@ -246,7 +257,7 @@ The placement is generated by `gen/pcbgen.py` from the same design, run with KiC
 * **Solenoid outputs**: MCP23008 (0x21) GP0–7 straight to 8 AO3400A gates (100 k pull-downs: off at reset), a
   B5819W flyback diode per output to V_SOL, V_SOL from V_BUS through a 2 A-hold polyfuse (SMD1812P200TF/16, 3.5 A
   trip; four at 500 mA hold, all eight trip it after a while) with 10 µF. The 2×8 header (row n: V_SOL, SOLn) and
-  the UART0 and TTP223 headers stand across the left edge (no room along it); the drivers sit under the TFT.
+  the TTP223 header stand across the left edge (no room along it); the drivers sit under the TFT.
 * `pcbgen.py --keep <board>` keeps the blocks that carry routing work on that board where they were (12 of 37 for
   run 24's start board), so the hand work can be copied onto the regenerated board.
 * **Silkscreen**: no references. Each block has an outline and its function; ICs carry a short type (TPS54331,
@@ -263,7 +274,7 @@ The placement is generated by `gen/pcbgen.py` from the same design, run with KiC
   the same two blocks merged). They are drawn along the 2 mm channels between the blocks by an A* search on a
   0.25 mm grid that avoids blocks, parts and block names, and penalises turns and running along another line or
   close along an outline; each label goes where its line is least crowded. Corners are cut at 45 degrees (1 mm).
-* The Qwiic connectors carry their bus only (main, ch 4, ch 5, io), under one QWIIC heading.
+* The Qwiic connectors carry their bus only (main, ch 4, io), under one QWIIC heading.
 * Block outlines 0.18 mm wide; each connection line's ends are moved along the line onto the drawn outline, so
   they touch it at the rounded corners too.
 * Footprints carry the schematic symbol paths and KiCad's net names, so "Update PCB from Schematic" works from here.

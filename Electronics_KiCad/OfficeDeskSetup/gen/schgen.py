@@ -547,6 +547,10 @@ class Block:
     def gap(self, h=2.54):
         self._add(Gap(self, h))
 
+    def skip_ref(self, prefix):
+        """Leave the next reference number of this prefix unused (a removed part's)."""
+        self._add(RefGap(self, prefix))
+
     # -- layout -------------------------------------------------------------------------------
     def size(self):
         if self._size is None:
@@ -714,6 +718,17 @@ class Gap:
 
     def draw(self, x, y):
         return 0, self.h
+
+
+class RefGap:
+    """Takes a reference number where it stands in the drawing order (references are given as the sheets are drawn),
+    so a removed part leaves its number unused and the later parts keep theirs."""
+    def __init__(self, block, prefix):
+        self.b, self.prefix = block, prefix
+
+    def draw(self, x, y):
+        self.b.sh.d.ref(self.prefix)
+        return 0, 0
 
 
 # ---------------------------------------------------------------------------------------------

@@ -941,6 +941,10 @@
     [
       "f7f3c589-a666-5966-b5ba-976e80077f5a",
       "7 Sensors: analog inputs, ADCs, IMU, climate, light, angle, load cell, ultrasonic"
+    ],
+    [
+      "4f98e428-563f-5062-ace5-80540bdbabf7",
+      "8 Audio: stereo I2S amplifiers, I2S microphone (ESP32-C5 'main')"
     ]
   ],
   "text_variables": {},

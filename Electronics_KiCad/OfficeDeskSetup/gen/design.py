@@ -19,7 +19,7 @@ FP = dict(
     JP3='Jumper:SolderJumper-3_P1.3mm_Bridged12_RoundedPad1.0x1.5mm', FUSE='Fuse:Fuse_Littelfuse-NANO2-451_453',
     QWIIC='Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal', USBC='Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12',
     SCREW2='TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal',
-    PH4='Connector_JST:JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical', PH6='Connector_JST:JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical',
+    PH2='Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical', PH4='Connector_JST:JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical', PH6='Connector_JST:JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical',
     EH3='Connector_JST:JST_EH_B3B-EH-A_1x03_P2.50mm_Vertical', SPOX3='Connector_Molex:Molex_SPOX_5267-03A_1x03_P2.50mm_Vertical',
     SOIC8='Package_SO:SOIC-8_3.9x4.9mm_P1.27mm',
     SOIC16='Package_SO:SOIC-16_3.9x9.9mm_P1.27mm', TSSOP24='Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm',
@@ -35,7 +35,8 @@ FP.update({k: 'OfficeDeskSetup:' + v for k, v in dict(
     WF100DPZ='SOP-6_L7.0-W7.0-P2.54-LS10.3-TL', ITR20001='OPTO-TH_4P_ITR20001-T-F316', AHT20='SENSOR-SMD_L3.0-W3.0-P1.00-BR',
     VEML7700='SENSOR-SMD_EML7700-TT', TOGGLE='SW-TH_2MS1T1B1M1QES-5', TOGGLE2='SW-TH_2MD1T1B1M1QES-5',
     ROCKER='SW-TH_SS21-BBIWG2-B', DCJACK='DC-IN-TH_HX-DC007B-2.5', B3F='KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH',
-    STANDOFF='SCREW-SMD_BD5.6-D4.1-H10', BANANA='BananaHole_4.1mm_Pad', TOUCH='TouchPad_D11mm').items()})
+    STANDOFF='SCREW-SMD_BD5.6-D4.1-H10', BANANA='BananaHole_4.1mm_Pad', TOUCH='TouchPad_D11mm',
+    MIC='MIC-SMD_8P-L4.0-W3.0-P1.00-BR').items()})
 FP['TDSON8'] = 'Package_TO_SOT_SMD:TDSON-8-1'
 FP['SOT236'] = 'Package_TO_SOT_SMD:SOT-23-6'
 
@@ -60,7 +61,7 @@ FP_LCSC = {
     'Connector_PinHeader_2.54mm:PinHeader_2x04_P2.54mm_Vertical': 'C32713277',
     'Connector_PinHeader_2.54mm:PinHeader_2x05_P2.54mm_Vertical': 'C32713278',
     socket(4): 'C2718488', socket(8): 'C27438',
-    FP['PH4']: 'C131334', FP['PH6']: 'C131342',              # JST B4B/B6B-PH-K-S
+    FP['PH2']: 'C131337', FP['PH4']: 'C131334', FP['PH6']: 'C131342',     # JST B2B/B4B/B6B-PH-K-S
     FP['SCREW2']: 'C8465',                                     # WJ500V-5.08-2P screw terminal
     FP['BTN']: 'C318884',                                      # XKB TS-1187A-B-A-B, 5.1 x 5.1 mm tact switch
     FP['POT']: 'C209770',                                      # Alps RK09K1130A6S, 10 k linear, 15 mm flatted shaft
@@ -199,6 +200,9 @@ def custom_symbols(lib):
                           description='12-bit magnetic rotary position sensor, I2C 0x36')
     s['ITR20001'] = lib.box('ITR20001/T', [(1, 'A', P), (2, 'K', P)], [(4, 'C', P), (3, 'E', P)], footprint=FP['ITR20001'],
                             description='Reflective optical sensor: IR LED and phototransistor (datasheet Rev 6: 1 A, 2 K, 3 E, 4 C)')
+    s['MIC'] = lib.box('MSM261S4030H0R', [(8, 'VDD', PW), (1, 'GND', PW), (4, 'CHIPEN', I), (5, 'L/R', I), (2, 'NC', NCT)],
+                       [(6, 'SCK', I), (3, 'WS', I), (7, 'SD', P)], footprint=FP['MIC'],
+                       description='I2S MEMS microphone, top port, 4 x 3 mm (pins from the LCSC symbol: verify against the datasheet)')
     s['MLT8530'] = lib.box('MLT-8530', [(1, '+', P), (4, '-', P)], [(2, 'dummy', NCT), (3, 'dummy', NCT)], ref='BZ',
                            footprint=FP['MLT8530'], description='Magnetic buzzer 2.7 kHz, 16 ohm; coil on pads 1 (+) and 4 (-), pads 2 and 3 are dummies')
     s['SWDPDT'] = lib.box('SW_DPDT', [(2, 'COM1', P), (5, 'COM2', P)], [(1, '1 ON', P), (3, '1 OFF', P), (4, '2 ON', P), (6, '2 OFF', P)],
@@ -222,6 +226,7 @@ def describe(d):
     mcu_io(d, X)
     i2c_parts(d, X)
     sensors(d, X)
+    audio(d, X)
 
 
 # ---------------------------------------------------------------------------------------------
@@ -564,8 +569,8 @@ def mcu_main(d, X):
 
     b = sh.block("ESP32-C5 'main'")
     esp32(b, 'main', 'MAIN', {0: 'SPI_MISO', 1: 'HX_SCK', 2: 'I2C_SDA', 3: 'I2C_SCL', 4: 'US_ECHO', 5: 'HX_DOUT', 6: 'US_TRIG',
-                              7: 'SPI_SCLK', 8: 'SPI_MOSI', 9: 'TFT_DC', 10: 'TFT_RES', 11: 'MAIN_TX0', 12: 'MAIN_RX0', 23: 'LINK_M2I',
-                              24: 'TFT_BLK', 25: 'TFT_CS', 26: 'LINK_I2M', 27: 'RGB_DIN', 28: 'MCP3008_CS'}, 'USB_MAIN')
+                              7: 'SPI_SCLK', 8: 'SPI_MOSI', 9: 'TFT_DC', 10: 'I2S_BCLK', 11: 'MIC_SD', 12: 'I2S_LRCLK', 23: 'LINK_M2I',
+                              24: 'I2S_DOUT', 25: 'TFT_CS', 26: 'LINK_I2M', 27: 'RGB_DIN', 28: 'MCP3008_CS'}, 'USB_MAIN')
 
     b = sh.block('Main I2C bus: pull-ups, Qwiic')
     R(b, '2.2k', '+3V3', 'I2C_SDA')
@@ -578,15 +583,17 @@ def mcu_main(d, X):
     esd(b, 'I2C_SDA', 'I2C_SCL')
 
     b = sh.block('TFT 2.4" ST7789 (8-pin socket)')
-    conn(b, 'TFT', ['GND', '+3V3', 'SPI_SCLK', 'SPI_MOSI', 'TFT_RES', 'TFT_DC', 'TFT_CS', 'TFT_BLK'], socket(8))
+    # RES on the ESP's reset (MAIN_EN): the display resets with it (and by its software reset command); BLK on the
+    # MCP23017's GPA7: the ESP pins went to the audio I2S
+    conn(b, 'TFT', ['GND', '+3V3', 'SPI_SCLK', 'SPI_MOSI', 'MAIN_EN', 'TFT_DC', 'TFT_CS', 'TFT_BLK'], socket(8))
     b.col()
     R(b, '10k', 'TFT_BLK', 'GND')
-    b.note('Module pins: GND VCC SCL SDA RES DC CS BLK.\nBacklight off until firmware drives BLK (PWM).')
+    b.note('Module pins: GND VCC SCL SDA RES DC CS BLK.\nRES on MAIN_EN (resets with the ESP). BLK from the\nMCP23017 GPA7: off until the firmware switches it on.')
     for n in ('SPI_SCLK', 'SPI_MOSI', 'SPI_MISO'):
         tp(b, n)
 
-    b = sh.block('UART0 header, link UART, status LED')
-    conn(b, 'UART0 main', ['GND', 'MAIN_TX0', 'MAIN_RX0', 'MAIN_EN', 'MAIN_BOOT'], header(5))
+    b = sh.block('Link UART, status LED')
+    b.skip_ref('J')     # J11 was the UART0 header (its pins went to the audio I2S): the later references stay
     b.col()
     # top-emitting 3535 (the reverse-mount SK6812MINI-E shone through its board cut-out into battery holder BT3)
     b.ic('LED:SK6812MINI', 'D', 'SK6812MINI', {'VDD': '+3V3', 'VSS': 'GND', 'DIN': 'RGB_DIN', 'DOUT': NC},
@@ -692,7 +699,7 @@ def i2c_parts(d, X):
 
     b = sh.block('MCP23017 (0x20): LEDs and toggle switches on bank A, buttons and controls on bank B')
     nets = {'V_{DD}': '+3V3', 'V_{SS}': 'GND', 'SCK': 'I2C_SCL', 'SDA': 'I2C_SDA', 'A0': 'GND', 'A1': 'GND', 'A2': 'GND',
-            '~{RESET}': 'MCP_RESET', 'INTA': NC, 'INTB': NC, 'GPA4': 'TOGGLE0', 'GPA5': 'TOGGLE1', 'GPA6': 'TOUCH_EXT', 'GPA7': NC}
+            '~{RESET}': 'MCP_RESET', 'INTA': NC, 'INTB': NC, 'GPA4': 'TOGGLE0', 'GPA5': 'TOGGLE1', 'GPA6': 'TOUCH_EXT', 'GPA7': 'TFT_BLK'}
     for i in range(4):
         nets['GPA%d' % i] = 'LED%d' % i
     for i, n in enumerate(['BTN0', 'BTN1', 'TOUCH0', 'TOUCH1', 'MH_DO', 'IR_DO', 'DXL_EN', 'PCA_OE']):
@@ -715,7 +722,7 @@ def i2c_parts(d, X):
          {'1': 'BTN0', '2': 'BTN1', '3': 'TOUCH0', '4': 'TOUCH1', '5': 'MH_DO', '6': 'IR_DO', '7': 'DXL_EN', '8': 'PCA_OE', '9': 'GND', '10': '+3V3'},
          fields=fields('Connector_PinHeader_2.54mm:PinHeader_2x05_P2.54mm_Vertical'))
     conn(b, 'TTP223 module', ['GND', 'TOUCH_EXT', '+3V3'], socket(3))     # a TTP223 touch module: GND I/O VCC
-    b.note('Buttons and toggle switches use the MCP23017\npull-ups. GPB7 is output only (PCA_OE); GPA7\nis free (output only). GPA6: TTP223 module socket\n(GND I/O VCC; module output active high by default).')
+    b.note('Buttons and toggle switches use the MCP23017\npull-ups. GPB7 is output only (PCA_OE); GPA7\n(output only): TFT backlight. GPA6: TTP223 module socket\n(GND I/O VCC; module output active high by default).')
 
     b = sh.block('Solenoid outputs: MCP23008 (0x21), 8 low-side MOSFETs, 12 V (V_BUS) through a 2 A polyfuse')
     nets = {'VDD': '+3V3', 'VSS': 'GND', 'SCL': 'I2C_SCL', 'SDA': 'I2C_SDA', 'A0': '+3V3', 'A1': 'GND', 'A2': 'GND',
@@ -789,18 +796,20 @@ def i2c_parts(d, X):
         R(b, '220R', 'PWM%d' % i, 'PWM%d_H' % i)
     conn(b, 'PWM 9-15', ['+5V', 'GND'] + ['PWM%d_H' % i for i in range(9, 16)], header(9))
 
-    b = sh.block('TCA9548A (0x71): pressure sensors on ch 0-3, Qwiic on ch 4-5')
+    b = sh.block('TCA9548A (0x71): pressure sensors on ch 0-3, Qwiic on ch 4')
     nets = {'VCC': '+3V3', 'GND': 'GND', 'SCL': 'I2C_SCL', 'SDA': 'I2C_SDA', 'A0': '+3V3', 'A1': 'GND', 'A2': 'GND', '~{RESET}': 'TCA_RESET'}
     for i in range(8):
-        nets['SD%d' % i] = 'MUX%d_SDA' % i if i < 6 else NC       # ch 6-7 unused
-        nets['SC%d' % i] = 'MUX%d_SCL' % i if i < 6 else NC
+        nets['SD%d' % i] = 'MUX%d_SDA' % i if i < 5 else NC       # ch 5-7 unused (ch 5's Qwiic went, 2026-12-05)
+        nets['SC%d' % i] = 'MUX%d_SCL' % i if i < 5 else NC
     b.ic('Interface_Expansion:TCA9548APWR', 'U', 'TCA9548APWR', nets, fields=fields(FP['TSSOP24'], 'C130026'))
     R(b, '10k', '+3V3', 'TCA_RESET')
     C(b, '100nF', '+3V3')
     b.col()
-    for i in range(6):
+    for i in range(5):
         R(b, '4.7k' if i < 4 else '10k', '+3V3', 'MUX%d_SDA' % i)
         R(b, '4.7k' if i < 4 else '10k', '+3V3', 'MUX%d_SCL' % i)
+    b.skip_ref('R')         # ch 5's pull-ups, its Qwiic and its ESD array were removed: the later references stay
+    b.skip_ref('R')
     b.col()
     for i in range(4):
         b.ic(X['WF100DPZ'], 'U', 'WF100DPZ 10BG S6 DT', {'VDD': '+3V3', 'GND': 'GND', 'SDA': 'MUX%d_SDA' % i, 'SCL': 'MUX%d_SCL' % i},
@@ -809,10 +818,10 @@ def i2c_parts(d, X):
         C(b, '100nF', '+3V3')
     b.note('WF100DPZ: fixed address 0x6D.')
     b.col()
-    for i in range(4, 6):
-        qwiic(b, 'ch %d' % i, 'MUX%d_SDA' % i, 'MUX%d_SCL' % i)
-    for i in range(4, 6):
-        esd(b, 'MUX%d_SDA' % i, 'MUX%d_SCL' % i)
+    qwiic(b, 'ch 4', 'MUX4_SDA', 'MUX4_SCL')
+    b.skip_ref('J')
+    esd(b, 'MUX4_SDA', 'MUX4_SCL')
+    b.skip_ref('U')
 
 
 # ---------------------------------------------------------------------------------------------
@@ -948,6 +957,35 @@ def sensors(d, X):
     b.note('Module pins VCC TRIG ECHO GND (socket pins 4-1).')
 
 
+
+def audio(d, X):
+    sh = d.sheet('audio', "Audio: stereo I2S amplifiers, I2S microphone (ESP32-C5 'main')")
+
+    b = sh.block('Stereo amplifier: 2x MAX98357A (I2S, 5 V), JST PH speaker plugs')
+    for ch, sd in (('L', 'AMP_SD_L'), ('R', 'AMP_SD_R')):
+        b.ic('Audio:MAX98357A', 'U', 'MAX98357AETE+T', {'1': 'I2S_DOUT', '2': NC, '3': 'GND', '4': sd, '7': '+5V', '9': 'SPEAKER_%s+' % ch,
+                                                        '10': 'SPEAKER_%s-' % ch, '14': 'I2S_LRCLK', '16': 'I2S_BCLK', '17': 'GND'},
+             # (KiCad's symbol stacks pins 8 under 7, 11 and 15 under 3, and the NC pins 5, 6, 12, 13)
+             fields=fields('Package_DFN_QFN:TQFN-16-1EP_3x3mm_P0.5mm_EP1.23x1.23mm', 'C910544'))
+        C(b, '10uF 16V', '+5V')
+        C(b, '100nF', '+5V')
+    b.col()
+    R(b, '10k', '+3V3', 'AMP_SD_L')          # SD_MODE above 1.4 V: left channel
+    R(b, '20k', '+3V3', 'AMP_SD_R')          # 0.77-1.4 V: right channel (1.0-1.1 V, with or without its 100k pull-down)
+    R(b, '10k', 'AMP_SD_R', 'GND')
+    b.note('SD_MODE: left above 1.4 V, right 0.77-1.4 V\n(internal 100k pull-down: verify). GAIN_SLOT open:\n9 dB. 8 ohm speakers: about 1.4 W each at 5 V.')
+    b.col()
+    conn(b, 'SPEAKER L', ['SPEAKER_L+', 'SPEAKER_L-'], FP['PH2'], ref='J40')     # after J39 (given, not counted)
+    conn(b, 'SPEAKER R', ['SPEAKER_R+', 'SPEAKER_R-'], FP['PH2'], ref='J41')
+
+    b = sh.block('Microphone: MSM261S4030H0R (I2S, top port), left channel')
+    b.ic(X['MIC'], 'U', 'MSM261S4030H0R', {'VDD': '+3V3', 'GND': 'GND', 'CHIPEN': '+3V3', 'L/R': 'GND', 'NC': NC,
+                                            'SCK': 'I2S_BCLK', 'WS': 'I2S_LRCLK', 'SD': 'MIC_SD'}, fields=fields(FP['MIC'], 'C2840615'))
+    C(b, '100nF', '+3V3')
+    R(b, '100k', 'MIC_SD', 'GND')
+    b.note('Shares BCLK and LRCLK with the amplifiers (one I2S\ncontroller, full duplex). SD is high impedance in\nthe right half-frame: the 100k holds it low.')
+
+
 ROOT_NOTES = """SensorTestSetup PCB, schematic revision %s: after Electronics_KiCad/PCB_SPEC.md (draft 0.7).
 
 Sheets
@@ -958,13 +996,14 @@ Sheets
   5  ESP32-C5 'io': motors, encoders, Dynamixel, VL53L7CX on its own I2C bus
   6  Main I2C bus: MCP23017 (LEDs, buttons, toggle switches), PCA9685 (servos, buzzer), TCA9548 (pressure, Qwiic)
   7  Sensors: MCP3008, ADS1115, IMU, AHT20, VEML7700, AS5600, HX711, HC-SR04, IR reflective, MH socket
+  8  Audio: 2x MAX98357A stereo I2S amplifier, MSM261S4030H0R I2S microphone (ESP 'main' GPIO10/11/12/24)
 
 Nets that cross sheets have global labels; power rails: GND, +3V3, +5V (symbols), V_BUS, V_SERVO, V_DXL (labels).
 
 Main I2C bus (ESP 'main' GPIO2/3): 0x08 HUSB238, 0x10 VEML7700, 0x20 MCP23017, 0x36 AS5600, 0x38 AHT20, 0x40 INA226,
 0x41 PCA9685, 0x48 ADS1115, 0x6A LSM6DS3TR-C, 0x6B BQ25792, 0x71 TCA9548A (0x70 kept free: PCA9685 All-Call).
-Behind the TCA9548A: 0x6D WF100DPZ on ch 0-3; ch 4-5 Qwiic; ch 6-7 unused. I2C 2 (ESP 'io' GPIO2/3): 0x29 VL53L7CX
-+ Qwiic. Qwiic: 4 in all (main bus, TCA ch 4, ch 5, I2C 2).
+Behind the TCA9548A: 0x6D WF100DPZ on ch 0-3; ch 4 Qwiic; ch 5-7 unused. I2C 2 (ESP 'io' GPIO2/3): 0x29 VL53L7CX
++ Qwiic. Qwiic: 3 in all (main bus, TCA ch 4, I2C 2).
 
 The files are written by gen/make.py from gen/design.py. Values and pin numbers marked "verify" (see SCHEMATIC_NOTES.md)
 have to be checked against the datasheets before layout.""" % REV

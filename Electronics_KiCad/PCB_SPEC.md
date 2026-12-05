@@ -80,7 +80,8 @@ flowchart LR
 * **Programming**: one USB-C **PROG** port with a USB 2.0 hub (CH334R, section 14) to both modules'
   native USB (GPIO13/14): two serial ports and JTAG, no USB-UART chips. 5.1 kΩ Rd on CC, ESD protection (USBLC6-2 or
   similar) on D+/D−. Each module: EN reset button, BOOT button on GPIO28, EN RC delay (10 kΩ / 1 µF).
-* **Should**: a UART0 header (GND, TX, RX, EN, BOOT) on 'main' for flashing with an external adapter.
+* ~~UART0 header on 'main'~~: dropped (2026-12-05), its pins went to the audio I2S; flashing and the console go over
+  USB (PROG port, native USB of each module).
 * Antennas: two **dual-band 2.4/5 GHz** antennas on U.FL cables (the board uses 5 GHz now: iotroam, channel 112), mounted
   at opposite ends of the board or the desk setup, away from the motor driver, the converters and the battery; mounting
   points (holes or adhesive areas) on the board. Keep the modules themselves away from those parts too.
@@ -103,10 +104,11 @@ follows.
 | 6 | HC-SR04 TRIG | |
 | 7 / 8 | SPI SCLK / MOSI | TFT and MCP3008 |
 | 9 | TFT DC | |
-| 10 | TFT RES | |
-| 11 / 12 | UART0 header | console / external flashing |
+| 10 | I2S BCLK | amplifiers and microphone |
+| 11 | I2S DIN (microphone SD) | U0TXD: the boot ROM log appears on it before the mic is clocked (100 kΩ pull-down) |
+| 12 | I2S LRCLK (WS) | amplifiers and microphone |
 | 23 / 26 | link UART TX / RX | 'main' TX 23 → 'io' RX 23; 'io' TX 26 → 'main' RX 26 |
-| 24 | TFT BLK (backlight PWM) | LEDC |
+| 24 | I2S DOUT | to both MAX98357A |
 | 25 | TFT CS | |
 | 27 | RGB status LED (WS2812/SK6812) | pull-up is harmless |
 | 28 | MCP3008 CS | output, idles high: fits the strap |
@@ -128,7 +130,8 @@ follows.
 | 27 | Dynamixel TX | idles high, the pull-up is harmless |
 | 28 | TB6612 STBY | output; high at reset (pull-up) = driver on, but PWM is pulled down, so the motors are off |
 
-All 19 usable pins of 'io' are used; 'main' has 11/12 left for the UART0 header.
+All 19 usable pins of both modules are used. The TFT's RES is on 'main' EN (the display resets with the ESP; ST7789
+software reset otherwise), its backlight BLK on MCP23017 GPA7 (on/off only).
 
 ## 6. Power
 
@@ -200,9 +203,9 @@ All 19 usable pins of 'io' are used; 'main' has 11/12 left for the UART0 header.
 | Part | Bus / pin | Address | Notes |
 | --- | --- | --- | --- |
 | TFT 2.4" 240×320, ST7789 (Zhongjingyuan module: GND, VCC, SCL, SDA, RES, DC, CS, BLK) | SPI ('main') | | 8-pin female header, the module plugs in; mounting holes under it |
-| MCP23017 | I2C main | 0x20 | bank A: 4 LEDs, 2 toggle switches, GPA6 TTP223 module, GPA7 free (output-only *(verify)*); bank B: 2 buttons, 2 touch pads, MH digital out, header; also V_DXL enable and PCA9685 OE |
+| MCP23017 | I2C main | 0x20 | bank A: 4 LEDs, 2 toggle switches, GPA6 TTP223 module, GPA7 TFT backlight (output-only *(verify)*); bank B: 2 buttons, 2 touch pads, MH digital out, header; also V_DXL enable and PCA9685 OE |
 | PCA9685 | I2C main | **0x41** | 8 servo headers (ch 0–7); ch 8: buzzer through a MOSFET; ch 9–15 on a header; OE pulled high until firmware enables |
-| TCA9548 | I2C main | **0x71** | ch 0–3 pressure; ch 4–5 Qwiic connectors; ch 6–7 unused |
+| TCA9548 | I2C main | **0x71** | ch 0–3 pressure; ch 4 Qwiic connector; ch 5–7 unused |
 | TB6612FNG | GPIO ('io') | | two motor ports (A: the gear motor; B: spare), VM = V_BUS, thermal copper |
 | Dynamixel XL430 port | UART ('io') | | as LynXP §11.3: 2× JST EH 3-pin (GND, V_DXL, DATA), DATA is **5 V TTL** (ROBOTIS: a level shifter for 3.3 V controllers): TX through a 74AHCT1G125 at 5 V (TTL inputs take 3.3 V), enabled by DIR (RTS, inverted in the UART if needed); RX through a 74LVC1G34 at 3.3 V (5 V-tolerant input); 10 kΩ pull-up on DATA to 5 V *(verify against the ROBOTIS communication circuit)* |
 | Feetech ST3215 port | the same bus | | Molex 5267-03A (SPOX) header for the servo's 5264 plug, on the Dynamixel nets (pin 1 GND, 2 V_DXL, 3 DATA, Feetech's order): Dynamixel or Feetech, not both at once (different protocols on one bus) |
@@ -213,7 +216,7 @@ All 19 usable pins of 'io' are used; 'main' has 11/12 left for the UART0 header.
 ### I2C addresses (main bus)
 
 0x08 HUSB238 · 0x10 VEML7700 · 0x20 MCP23017 · 0x21 MCP23008 (solenoids) · 0x36 AS5600 · 0x40 INA226 · 0x41 PCA9685 · 0x48 ADS1115 · 0x6A IMU ·
-0x6B charger · 0x70 (PCA9685 All-Call: kept free) · 0x71 TCA9548 · 0x38 AHT20. Behind the TCA9548: 0x6D ×4, 2 Qwiic.
+0x6B charger · 0x70 (PCA9685 All-Call: kept free) · 0x71 TCA9548 · 0x38 AHT20. Behind the TCA9548: 0x6D ×4, 1 Qwiic.
 Second bus ('io'): 0x29 VL53L7CX + one Qwiic connector.
 
 The PCA9685 stays on the main bus, not behind the TCA9548: with the TCA9548 at 0x71 there is no clash, and behind the
@@ -236,14 +239,28 @@ bus has room now that the VL53L7CX has its own; the register map is the same, so
 | Feetech ST3215 | Molex 5267-03A (22-03-5035, LCSC C293315), in parallel with the Dynamixel ports | 1 |
 | Load cell | JST-PH 4-pin (E+, E−, A+, A−) | 1 |
 | HC-SR04 | 4-pin 2.54 mm female (VCC, TRIG, ECHO, GND) | 1 |
-| Qwiic / STEMMA QT (JST-SH 4-pin, 3.3 V) | main bus: 1; behind the TCA9548: 2; 'io' bus: 1 (Qwiic boards daisy-chain) | 4 |
+| Qwiic / STEMMA QT (JST-SH 4-pin, 3.3 V) | main bus: 1; behind the TCA9548: 1; 'io' bus: 1 (Qwiic boards daisy-chain or pass through) | 3 |
 | Analog in (GND, 3.3 V, signal) | MCP3008 ch 7, ADS1115 ch 0–3 | 5 |
 | MH sensor module | 4-pin female (VCC, GND, DO, AO) | 1 |
 | MCP23017 bank B header | 2×5 (I/O, GND, 3.3 V) | 1 |
 | PCA9685 ch 9–15 header | with GND and 5 V | 1 |
 | TFT | 8-pin 2.54 mm female | 1 |
-| UART0 ('main') | 5-pin: GND, TX, RX, EN, BOOT | 1 |
+| Speakers | JST-PH 2-pin (B2B-PH-K, C131337), L and R, left edge | 2 |
 | Exposed power | screw terminals + headers (section 6) | 1 set |
+
+## 8a. Audio (added 2026-12-05)
+
+* **Stereo amplifier**: 2× MAX98357A (I2S in, class D, filterless; LCSC C910544) on +5V, one per speaker: left and
+  right picked by the SD_MODE voltage (10 kΩ to 3.3 V: left; 20 kΩ / 10 kΩ divider, about 1.0 V: right; thresholds
+  1.4 V and 0.77 V, internal 100 kΩ pull-down *(verify)*). GAIN_SLOT open: 9 dB. About 1.4 W per channel into 8 Ω at
+  5 V; 4 Ω speakers can draw up to about 1.5 A from the 5 V buck (2 A) at full volume.
+* **Microphone**: MEMSensing MSM261S4030H0R (I2S, **top port**, 4 × 3 mm, LCSC C2840615) on the left channel (L/R to
+  GND), CHIPEN to 3.3 V, 100 kΩ pull-down on SD. Placed uncovered (not under the TFT), away from the bucks and the
+  charger inductor. Pinout from the LCSC symbol *(verify against the datasheet)*.
+* All on one I2S controller of 'main' in full duplex: BCLK GPIO10, LRCLK GPIO12, DOUT GPIO24 to the amplifiers, DIN
+  GPIO11 from the microphone. ESP32-C5 has one I2S controller with separate TX and RX channels; full duplex with
+  shared clocks as in ESP-IDF *(verify on the C5)*.
+* Use: a synth with the sensors as modulation sources; recording to stream or store (16 kHz mono 16 bit: 256 kbit/s).
 
 ## 9. Robustness ("always works")
 
@@ -257,6 +274,7 @@ bus has room now that the VL53L7CX has its own; the register map is the same, so
 ## 10. Mechanical
 
 * About 100 × 150 mm, larger where needed (all the parts above have priority over size). 4× M3 mounting holes.
+  Now 220 × 150 mm (rev 0.2: 220 for the solenoid drivers; the audio parts fit after dropping one Qwiic connector).
 * Front edge: TFT, 4 potentiometers, AS5600 knob, buttons, 2 toggle switches, power switch. Rear/side edges: USB-C, motor, servo, Dynamixel and
   sensor connectors, pressure hose barbs.
 * VL53L7CX facing up with a clear 60° cone; the light sensors (LDR, VEML7700) uncovered; the AHT20 away from heat.

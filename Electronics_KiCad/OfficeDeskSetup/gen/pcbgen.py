@@ -70,14 +70,14 @@ EDGE_ROWS = [
     (['H=GND banana'], 'top', None, 0.5, 0),
     (['J=V_BUS', 'J=V_SERVO', 'J=5V', 'J=3V3', ('J=POWER', 0)], 'top', None, 0.5, SCREW),
     ([('J=MOTOR A@Terminal', SCREW), 'J=MOTOR A@PH', ('J=MOTOR B@Terminal', SCREW), 'J=MOTOR B@PH'], 'top', None, 0.5, 0),
-    # left edge (x = 0): Qwiic (main bus, TCA9548 ch 4-5, ToF bus) and the four pressure sensors
-    (['J=Qwiic main', 'J=Qwiic ch 4', 'J=Qwiic ch 5', 'J=Qwiic io'], 'left', 13, 0.8, 270),
+    # left edge (x = 0): Qwiic (main bus, TCA9548 ch 4, ToF bus) and the four pressure sensors
+    (['J=Qwiic main', 'J=Qwiic ch 4', 'J=Qwiic io'], 'left', 13, 0.8, 270),
     (['U=WF100DPZ 10BG S6 DT#%d' % i for i in range(1, 5)], 'left', None, 1.0, 0),
-    ([('J=TTP223 module', 90), ('J=UART0 main', 90), ('J=SOLENOIDS', 90)], 'left', None, 1.0, 0),   # across the edge: no room along it
+    ([('J=TTP223 module', 90), ('J=SPEAKER L', 90), ('J=SPEAKER R', 90), ('J=SOLENOIDS', 90)], 'left', None, 1.0, 0),   # across the edge: no room along it
     # right edge (x = W): servo banks and the 16-bit analog inputs (BANKS), PWM 9-15, Dynamixel; the MH and HC-SR04
     # sockets, their modules facing out (the HC-SR04 board, 45 mm wide, stands over the edge from y 110 to past
     # the front edge: nothing tall at the edge there; the MH module, about 14 mm wide, lies flat over the edge)
-    (['BANK SERVO 0-3', 'BANK SERVO 4-7', 'J=PWM 9-15', 'STACK DXL', 'BANK AIN 0-3', 'J=MH module'],
+    (['BANK SERVO 0-3', 'BANK SERVO 4-7', ('J=PWM 9-15', 90), 'STACK DXL', 'BANK AIN 0-3', 'J=MH module'],
      'right', 10.8, 0.5, 0),
     (['J=HC-SR04'], 'right', ('end', HC_END), 0, 0),
     # front edge (y = H): toggles, buttons (15 mm pitch: room for 12 mm caps), pots; 10-bit analog input and load
@@ -104,11 +104,13 @@ STACK_GAP = 0.25             # between the courtyards in a stack
 TFT_PIN1 = (134.0, 99.0)
 TFT_HOLES = [(-64, -8.61), (-64, 26.39), (-1, -8.61), (-1, 26.39)]
 TFT_OUTLINE = (-67.05, -11.66, 2.05, 29.44)
-FIRST = ('Power switch', 'Motor driver', 'USB-C POWER', 'USB-C PROG', 'Input selection', "ESP32-C5 'main'", "ESP32-C5 'io'", 'PCA9685', 'V_SERVO buck',
+FIRST = ('Power switch', 'Motor driver', 'USB-C POWER', 'USB-C PROG', 'Input selection', "ESP32-C5 'main'", 'Stereo amplifier',
+         'Microphone', "ESP32-C5 'io'", 'PCA9685', 'V_SERVO buck',
          '3.3 V buck', '5 V buck',
          'Buck-boost charger', '3S pack', 'TCA9548A', 'MCP23017', 'MCP3008', 'USB hub', 'IR reflective', 'VL53L7CX', 'AHT20',
          'LDR')
-UNCOVERED = ('IR reflective', 'AHT20', 'LDR', 'VL53L7CX', 'Film pressure')   # blocks not under the TFT: sensors
+UNCOVERED = ('IR reflective', 'AHT20', 'LDR', 'VL53L7CX', 'Film pressure', 'Microphone')   # blocks not under the TFT: sensors
+WHOLE_UNCOVERED = ('Microphone',)  # small sensor blocks kept together, all of their parts out from under the TFT
 # in the other blocks only the tall parts keep out from under the TFT (and LEDs, which must be seen): headers, sockets,
 # switches, the buzzer, pots, electrolytics; the TFT block's own socket goes under it
 
@@ -192,10 +194,12 @@ FLOORPLAN = [
     ('Input selection', 45, 40, 'INPUT SELECT'),
     ("ESP32-C5 'main'", 25, 70, 'ESP32 MAIN'),
     ('Main I2C bus', 50, 62, 'I2C MAIN'),
-    ('UART0 header', 50, 85, 'UART0'),
+    ('Link UART', 50, 85, 'LINK UART'),
     ('TCA9548A', 25, 105, 'I2C MUX, PRESSURE'),
     ('MCP23017', 42, 125, 'BUTTONS, LEDS MCP23017'),
     ('Solenoid', 14, 122, 'SOLENOIDS 12 V'),
+    ('Stereo amplifier', 22, 112, 'AUDIO AMP'),     # by ESP 'main' and the speaker plugs on the left edge
+    ('Microphone', 64, 132, 'MIC'),                 # top port: uncovered, at the front (the user), away from the bucks
     # middle: charger and pack
     ('Buck-boost charger', 86, 62, 'CHARGER BQ25792'),
     ('3S pack', 116, 64, '3S PACK BQ77915'),
@@ -1224,7 +1228,7 @@ IC_LABELS = [(r'74\w*1G(34|125)', 'BUF'), (r'ADS1115', 'ADS1115'), (r'AP63205', 
              (r'ITR20001', 'ITR20001'), (r'LM393', 'LM393'), (r'LSM6DS3', 'LSM6DS3'), (r'MCP23017', 'MCP23017'), (r'MCP23008', 'MCP23008'),
              (r'MCP3008', 'MCP3008'), (r'PCA9685', 'PCA9685'), (r'TB6612', 'TB6612'), (r'TCA9548', 'TCA9548'),
              (r'TPS25947', 'TPS25947'), (r'TPS54331', 'TPS54331'), (r'USBLC6', 'USBLC6'), (r'VEML7700', 'VEML7700'),
-             (r'VL53L7CX', 'VL53L7CX'), (r'WF100DP', 'WF100DP')]
+             (r'VL53L7CX', 'VL53L7CX'), (r'WF100DP', 'WF100DP'), (r'MAX98357', 'MAX98357'), (r'MSM261', 'MIC')]
 
 
 def part_label(m, value, fpname):
@@ -1276,7 +1280,7 @@ def label_tft(m):
     """The TFT socket's pin names to its right, outside the module's area (visible with the module on), short as on
     the module: GND 3V3 SCLK MOSI RES DC CS BLK. Moved 1.2 mm further out, past the TFT area's block outline."""
     before = {t.m_Uuid.AsString() for t in m.GraphicalItems()}
-    pin_labels(m, (1, 0), strip=('SPI_', 'TFT_'))
+    pin_labels(m, (1, 0), strip=('SPI_', 'TFT_'), rename={'MAIN_EN': 'RES', 'EN': 'RES'})
     for t in m.GraphicalItems():
         if t.m_Uuid.AsString() not in before:
             t.Move(V(1.2, 0))
@@ -1307,7 +1311,7 @@ def label_unlabelled(board, prefixes=('E',)):
     return done
 
 
-def pin_labels(m, side=None, strip=()):
+def pin_labels(m, side=None, strip=(), rename=None):
     """Net names beside the pads of a connector with 2 mm pitch or more (rows of pads), in board coordinates of the
     part as it is now. side: (dx, dy) towards the board inside for edge parts; else -x (vertical rows) or -y. strip:
     prefixes left out of the names (short labels where there is little room)."""
@@ -1339,6 +1343,7 @@ def pin_labels(m, side=None, strip=()):
             name = short(col[0][2].GetNetname())
             for pre in strip:
                 name = name[len(pre):] if name.startswith(pre) else name
+            name = (rename or {}).get(name, name)
             if vertical:
                 new.append(silk(m, name, (c[0] - 0.8) if s < 0 else (c[2] + 0.8), mid, angle=90))
             else:
@@ -1359,6 +1364,7 @@ def pin_labels(m, side=None, strip=()):
         name = short(p.GetNetname())
         for pre in strip:
             name = name[len(pre):] if name.startswith(pre) else name
+        name = (rename or {}).get(name, name)
         off = 0.3
         if sign:                               # the sign, then the net name
             if vertical:
@@ -1686,7 +1692,8 @@ def main():
                 for rr, cc in extra:
                     grid.rows[rr][cc] = 1
             unc = title.startswith(UNCOVERED)  # a sensor block: its sensors (not its passives) must see out
-            hi = [] if title.startswith('TFT') else [m for m in free if tall(m) or (unc and not passive(m))]
+            hi = [] if title.startswith('TFT') else [m for m in free if tall(m) or (unc and not passive(m))
+                                                       or title.startswith(WHOLE_UNCOVERED)]
             lo = [m for m in free if m not in hi]
             if hi and lo:                  # the low parts as before, the tall ones beside them, not under the TFT
                 d = cluster(grid, lo, r, None)
