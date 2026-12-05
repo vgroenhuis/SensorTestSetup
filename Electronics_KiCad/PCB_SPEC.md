@@ -273,7 +273,8 @@ bus has room now that the VL53L7CX has its own; the register map is the same, so
 
 ## 10. Mechanical
 
-* About 100 × 150 mm, larger where needed (all the parts above have priority over size). 4× M3 mounting holes.
+* About 100 × 150 mm, larger where needed (all the parts above have priority over size). 6× M3 mounting holes, each with
+  an M3 × 20 mm female-female hex standoff as a foot (taller than the 18650 holders on the back), ordered separately.
   Now 220 × 150 mm (rev 0.2: 220 for the solenoid drivers; the audio parts fit after dropping one Qwiic connector).
 * Front edge: TFT, 4 potentiometers, AS5600 knob, buttons, 2 toggle switches, power switch. Rear/side edges: USB-C, motor, servo, Dynamixel and
   sensor connectors, pressure hose barbs.

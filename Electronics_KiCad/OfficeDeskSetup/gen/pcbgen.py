@@ -1160,6 +1160,10 @@ def credit_grid(board, back, tft_area=None):
     for m in board.GetFootprints():
         tht = any(p.GetAttribute() == pcbnew.PAD_ATTRIB_PTH for p in m.Pads())
         if not tht and m.IsFlipped() != back:
+            for p in m.Pads():          # a part on the other side: its holes (NPTH pegs too) still pierce this side
+                if p.HasHole():
+                    x0, y0, x1, y1 = bbox_mm(p.GetBoundingBox())
+                    grid.mark(x0 - 0.5, y0 - 0.5, x1 + 0.5, y1 + 0.5)
             continue
         x0, y0, x1, y1 = box(m)
         g = THT_CLEAR if (back and tht) else 0.5

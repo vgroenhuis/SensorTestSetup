@@ -613,6 +613,8 @@ def mcu_main(d, X):
         b.ic('Mechanical:MountingHole', 'H', 'M3', {}, flow=True, fields=fields('MountingHole:MountingHole_3.2mm_M3'), in_bom=False)
         if i == 2:
             b.col()
+    b.note("Feet: an M3 x 20 mm female-female hex standoff under each hole\n(M3 x 6 screw from the front), taller than the\n"
+           "18650 holders on the back (about 19.5 mm with cells).\nNot in the assembly BOM: order separately.")
 
 
 # ---------------------------------------------------------------------------------------------
