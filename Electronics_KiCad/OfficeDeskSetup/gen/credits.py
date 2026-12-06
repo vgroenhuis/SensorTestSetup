@@ -1,5 +1,5 @@
 """credits.py BOARD [OUT]: on a finished board, label the parts that have no label yet (pcbgen.label_unlabelled), then
-put the credit texts on again (pcbgen.place_credits)."""
+put the credit texts and the mounting-hole labels on again (pcbgen.place_credits)."""
 import os, shutil, sys
 G = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, G)
@@ -16,7 +16,7 @@ for d in b.GetDrawings():
 print('tft', tft)
 print(pcbgen.place_credits(b, tft) or 'credits placed')
 for d in b.GetDrawings():
-    if isinstance(d, pcbnew.PCB_TEXT) and d.GetText() in [pcbgen.CREDITS_FRONT] + pcbgen.CREDITS_BACK:
+    if isinstance(d, pcbnew.PCB_TEXT) and (d.GetText() in [pcbgen.CREDITS_FRONT] + pcbgen.CREDITS_BACK or pcbgen.is_hole_label(d.GetText()) or pcbgen.is_hole_legend(d.GetText())):
         print(repr(d.GetText()), [round(v, 1) for v in pcbgen.bbox_mm(d.GetBoundingBox())])
 pro = os.path.splitext(src)[0] + '.kicad_pro'
 if out != src:

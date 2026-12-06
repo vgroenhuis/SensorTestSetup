@@ -67,8 +67,11 @@ flowchart LR
 
 ## 4. Two ESP32-C5s
 
-* **Must**: two **ESP32-C5-WROOM-1U-N16R8** modules (D14): 16 MB flash, 8 MB PSRAM as now, with a U.FL connector for an
-  external antenna (as on LynXP). In stock at JLCPCB (C54951857, 684 pcs), unlike the WROOM-1 with PCB antenna.
+* **Must**: two ESP32-C5 N16R8 modules (D14, changed 2026-12-06): 16 MB flash, 8 MB PSRAM as now. 'main' an
+  **ESP32-C5-WROOM-1-N16R8** with PCB antenna (C54951859, back in stock), so the board works wirelessly without an
+  antenna; 'io' an **ESP32-C5-WROOM-1U-N16R8** with a U.FL connector (C54951857) for an external antenna where the
+  signal is weak. The PCB antenna has a keep-out (no copper on any layer, no parts) and points to the rear, inside the
+  board (not at or over an edge).
 * **ESP 'main'**: Wi-Fi, web server, lab demos reports and updates, the display, the SPI parts (MCP3008, TFT), the main I2C
   bus, the HX711 and the ultrasonic sensor.
 * **ESP 'io'**: the parts that need many pins or exact timing: motor driver and encoders, the VL53L7CX on its own bus,
@@ -82,7 +85,7 @@ flowchart LR
   similar) on D+/D−. Each module: EN reset button, BOOT button on GPIO28, EN RC delay (10 kΩ / 1 µF).
 * ~~UART0 header on 'main'~~: dropped (2026-12-05), its pins went to the audio I2S; flashing and the console go over
   USB (PROG port, native USB of each module).
-* Antennas: two **dual-band 2.4/5 GHz** antennas on U.FL cables (the board uses 5 GHz now: iotroam, channel 112), mounted
+* Antenna: one **dual-band 2.4/5 GHz** antenna on a U.FL cable for 'io', when needed (the board uses 5 GHz now: iotroam, channel 112), mounted
   at opposite ends of the board or the desk setup, away from the motor driver, the converters and the battery; mounting
   points (holes or adhesive areas) on the board. Keep the modules themselves away from those parts too.
 
@@ -245,7 +248,7 @@ bus has room now that the VL53L7CX has its own; the register map is the same, so
 | MCP23017 bank B header | 2×5 (I/O, GND, 3.3 V) | 1 |
 | PCA9685 ch 9–15 header | with GND and 5 V | 1 |
 | TFT | 8-pin 2.54 mm female | 1 |
-| Speakers | JST-PH 2-pin (B2B-PH-K, C131337), L and R, left edge | 2 |
+| Speakers | JST-PH 2-pin (B2B-PH-K, C131337), L on the left edge, R on the right edge | 2 |
 | Exposed power | screw terminals + headers (section 6) | 1 set |
 
 ## 8a. Audio (added 2026-12-05)
@@ -253,7 +256,8 @@ bus has room now that the VL53L7CX has its own; the register map is the same, so
 * **Stereo amplifier**: 2× MAX98357A (I2S in, class D, filterless; LCSC C910544) on +5V, one per speaker: left and
   right picked by the SD_MODE voltage (10 kΩ to 3.3 V: left; 20 kΩ / 10 kΩ divider, about 1.0 V: right; thresholds
   1.4 V and 0.77 V, internal 100 kΩ pull-down *(verify)*). GAIN_SLOT open: 9 dB. About 1.4 W per channel into 8 Ω at
-  5 V; 4 Ω speakers can draw up to about 1.5 A from the 5 V buck (2 A) at full volume.
+  5 V; 4 Ω speakers can draw up to about 1.5 A from the 5 V buck (2 A) at full volume. Each amplifier sits by its own speaker plug
+  (left edge, right edge), so the class-D outputs stay short; I2S and +5V cross the board instead.
 * **Microphone**: MEMSensing MSM261S4030H0R (I2S, **top port**, 4 × 3 mm, LCSC C2840615) on the left channel (L/R to
   GND), CHIPEN to 3.3 V, 100 kΩ pull-down on SD. Placed uncovered (not under the TFT), away from the bucks and the
   charger inductor. Pinout from the LCSC symbol *(verify against the datasheet)*.
@@ -310,7 +314,7 @@ bus has room now that the VL53L7CX has its own; the register map is the same, so
 | D11 | Three 18650 cells in series (3S), charged by a buck-boost charger from either USB-C (5–20 V, best 15 V PD); the pack voltage is the system rail. |
 | D12 | No extra PWM chip for the motor driver: PWM from 'io' (LEDC). |
 | D13 | An on-board IR reflective sensor, plus a 4-pin socket for a standard MH sensor module. |
-| D14 | ESP32-C5-WROOM-1U with two external dual-band antennas (the WROOM-1 is not in stock at JLCPCB). |
+| D14 | 'main' ESP32-C5-WROOM-1 (PCB antenna), 'io' ESP32-C5-WROOM-1U (U.FL, external dual-band antenna when needed); until 2026-12-06 both WROOM-1U, the WROOM-1 being out of stock. |
 | D15 | I2C addresses as on LynXP (PCA9685 0x41, current sensor 0x40): no preference, so aligned. |
 | D16 | A second motor port on the TB6612's channel B. |
 
@@ -330,8 +334,9 @@ Low stock (under ~100) is marked: enough for a few prototypes, order soon or res
 
 | Function | Part | JLCPCB / LCSC | Stock | Notes |
 | --- | --- | --- | --- | --- |
-| MCU module ×2 | ESP32-C5-WROOM-1U-N16R8-V1.2 (external antenna) | C54951857 | 684 | ~$5.85 |
-| Antenna ×2 | **dual-band** 2.4/5 GHz with U.FL cable, bought separately *(choose)* | — | — | JLCPCB's U.FL antennas are 2.4 GHz only; its one dual-band antenna (KH02.4G(5.8G)-01, SMA, C2932733, 41) needs a U.FL-SMA pigtail |
+| MCU module 'main' | ESP32-C5-WROOM-1-N16R8 (PCB antenna) | C54951859 | in stock *(verify)* | |
+| MCU module 'io' | ESP32-C5-WROOM-1U-N16R8-V1.2 (external antenna) | C54951857 | 684 | ~$5.85 |
+| Antenna ×1 ('io') | **dual-band** 2.4/5 GHz with U.FL cable, bought separately *(choose)* | — | — | JLCPCB's U.FL antennas are 2.4 GHz only; its one dual-band antenna (KH02.4G(5.8G)-01, SMA, C2932733, 41) needs a U.FL-SMA pigtail |
 | Charger (3S, buck-boost, power path) | BQ25792RQMR | C2862876 | 6555 | QFN-29 4×4, ~$2.11 |
 | PD sink | HUSB238_002DD | C7471904 | 16980 | as LynXP; also HUSB238A (C24833806, 1902); alternative CH224Q (C46061833, 20829) |
 | Current / power monitor | INA226AIDGSR + shunt (e.g. 10 mΩ 2512) | C49851 | 55711 | replaces the INA260 (~$7) |

@@ -73,11 +73,11 @@ EDGE_ROWS = [
     # left edge (x = 0): Qwiic (main bus, TCA9548 ch 4, ToF bus) and the four pressure sensors
     (['J=Qwiic main', 'J=Qwiic ch 4', 'J=Qwiic io'], 'left', 13, 0.8, 270),
     (['U=WF100DPZ 10BG S6 DT#%d' % i for i in range(1, 5)], 'left', None, 1.0, 0),
-    ([('J=TTP223 module', 90), ('J=SPEAKER L', 90), ('J=SPEAKER R', 90), ('J=SOLENOIDS', 90)], 'left', None, 1.0, 0),   # across the edge: no room along it
+    ([('J=TTP223 module', 90), ('J=SPEAKER L', 90), ('J=SOLENOIDS', 90)], 'left', None, 1.0, 0),   # across the edge: no room along it
     # right edge (x = W): servo banks and the 16-bit analog inputs (BANKS), PWM 9-15, Dynamixel; the MH and HC-SR04
     # sockets, their modules facing out (the HC-SR04 board, 45 mm wide, stands over the edge from y 110 to past
     # the front edge: nothing tall at the edge there; the MH module, about 14 mm wide, lies flat over the edge)
-    (['BANK SERVO 0-3', 'BANK SERVO 4-7', ('J=PWM 9-15', 90), 'STACK DXL', 'BANK AIN 0-3', 'J=MH module'],
+    (['BANK SERVO 0-3', 'BANK SERVO 4-7', ('J=PWM 9-15', 90), 'STACK DXL', 'BANK AIN 0-3', 'J=MH module', ('J=SPEAKER R', 90)],
      'right', 10.8, 0.5, 0),
     (['J=HC-SR04'], 'right', ('end', HC_END), 0, 0),
     # front edge (y = H): toggles, buttons (15 mm pitch: room for 12 mm caps), pots; 10-bit analog input and load
@@ -104,8 +104,8 @@ STACK_GAP = 0.25             # between the courtyards in a stack
 TFT_PIN1 = (134.0, 99.0)
 TFT_HOLES = [(-64, -8.61), (-64, 26.39), (-1, -8.61), (-1, 26.39)]
 TFT_OUTLINE = (-67.05, -11.66, 2.05, 29.44)
-FIRST = ('Power switch', 'Motor driver', 'USB-C POWER', 'USB-C PROG', 'Input selection', "ESP32-C5 'main'", 'Stereo amplifier',
-         'Microphone', "ESP32-C5 'io'", 'PCA9685', 'V_SERVO buck',
+FIRST = ('Power switch', 'Motor driver', 'USB-C POWER', 'USB-C PROG', 'Input selection', "ESP32-C5 'main'", 'Amplifier L',
+         'Amplifier R', 'Microphone', "ESP32-C5 'io'", 'PCA9685', 'V_SERVO buck',
          '3.3 V buck', '5 V buck',
          'Buck-boost charger', '3S pack', 'TCA9548A', 'MCP23017', 'MCP3008', 'USB hub', 'IR reflective', 'VL53L7CX', 'AHT20',
          'LDR')
@@ -128,7 +128,7 @@ FIXED = {
 }
 # the four corners and two beside the upper TFT standoffs (none under the TFT module)
 HOLES = {'H=M3#1': (4, 4), 'H=M3#2': (W - 4, 4), 'H=M3#3': (4, H - 4), 'H=M3#4': (W - 4, H - 4),
-         'H=M3#5': (60.3, 91), 'H=M3#6': (142, 91)}
+         'H=M3#5': (60, 91), 'H=M3#6': (142, 91)}
 # net classes: (track width, clearance, via diameter, via drill, nets by their short name)
 # clearance 0.15 mm everywhere: at most 20 V (USB PD), and 0.2 mm left no room beside U6's 0.4 mm pitch pins
 NETCLASSES = {
@@ -198,7 +198,7 @@ FLOORPLAN = [
     ('TCA9548A', 25, 105, 'I2C MUX, PRESSURE'),
     ('MCP23017', 42, 125, 'BUTTONS, LEDS MCP23017'),
     ('Solenoid', 14, 122, 'SOLENOIDS 12 V'),
-    ('Stereo amplifier', 22, 112, 'AUDIO AMP'),     # by ESP 'main' and the speaker plugs on the left edge
+    ('Amplifier L', 22, 112, 'AUDIO AMP L'),        # by ESP 'main' and its speaker plug on the left edge
     ('Microphone', 64, 132, 'MIC'),                 # top port: uncovered, at the front (the user), away from the bucks
     # middle: charger and pack
     ('Buck-boost charger', 86, 62, 'CHARGER BQ25792'),
@@ -221,6 +221,7 @@ FLOORPLAN = [
     ('IR reflective', 175, 126, 'IR SENSOR'),
     ('HC-SR04', 204, 126, 'HC-SR04'),
     ('MH sensor', 203, 106, 'MH MODULE'),
+    ('Amplifier R', 205, 100, 'AUDIO AMP R'),       # by its speaker plug on the right edge
 ]
 
 
@@ -371,8 +372,10 @@ class Grid:
     """Occupancy of the top side at RES mm; parts are placed in the first free spot of a window."""
     RES = 0.5
 
-    def __init__(self, w=W, h=H, edge=EDGE):
+    def __init__(self, w=W, h=H, edge=EDGE, res=None):
         self.w, self.h, self.edge = w, h, edge
+        if res:
+            self.RES = res
         self.nx, self.ny = int(w / self.RES) + 1, int(h / self.RES) + 1
         self.rows = [bytearray(self.nx) for _ in range(self.ny)]
 
@@ -384,6 +387,15 @@ class Grid:
         c0, r0, c1, r1 = self.cells(x0, y0, x1, y1)
         for r in range(r0, r1):
             self.rows[r][c0:c1] = b'\x01' * (c1 - c0)
+
+    def mark_circle(self, cx, cy, radius):
+        c0, r0, c1, r1 = self.cells(cx - radius, cy - radius, cx + radius, cy + radius)
+        for r in range(r0, r1):
+            for c in range(c0, c1):     # a cell is taken when any part of it is inside the circle
+                dx = max(c * self.RES - cx, 0, cx - (c + 1) * self.RES)
+                dy = max(r * self.RES - cy, 0, cy - (r + 1) * self.RES)
+                if dx * dx + dy * dy < radius * radius:
+                    self.rows[r][c] = 1
 
     def near(self, w, h, target):
         """Top-left (mm) of the free w x h spot whose centre is nearest to target, or None."""
@@ -1146,39 +1158,84 @@ def silk(parent, text, x, y, size=0.8, angle=0, justify=0, layer=None):
     return t
 
 
-CREDITS_FRONT = 'Claude & Vincent  rev %s' % design.REV
-CREDITS_BACK = ['SensorTestSetup PCB rev %s, %s' % (design.REV, design.DATE), 'Vincent Groenhuis, RaM, University of Twente',
-                'layout and routing: Claude Opus 5.5']
+CREDITS_FRONT = 'Vinnie & Claude  rev %s' % design.REV
+OLD_CREDITS_FRONT = ['Claude & Vincent  rev %s' % design.REV]       # taken off a board made before the change
+CREDITS_BACK = ['SensorTestSetup PCB rev %s, %s' % (design.REV, design.DATE), 'Board %g x %g mm' % (W, H),
+                'Vincent Groenhuis, RaM, University of Twente', 'layout and routing: Claude Opus 5.5']
+HOLE_LABEL_SIZES = (1.0, 0.8)   # text height of a hole label: the first that fits within HOLE_LABEL_REACH
+HOLE_LABEL_REACH = 8.0          # a hole label further than this from its hole is reported
+HOLE_LABEL_COMPACT_SIZES = (1.0, 0.8)   # the compact label (hole_label_compact)
+SCREW_HEAD_COMPACT_R = 3.0      # M3 screw head without washer (5.5 mm) and a little: the compact label goes this close
+SCREW_HEAD_R = 3.6              # M3 screw head with washer (7 mm) and a little more: no silkscreen under it
+
+
+def hole_label(x, y):
+    """A mounting hole's position as written beside it: mm from the bottom-left corner, y upwards."""
+    return '(%g, %g)' % (round(x, 2), round(H - y, 2))
+
+
+def hole_label_compact(x, y):
+    """hole_label without the brackets and the space, for a tight spot on the front: '4,146'."""
+    return '%g,%g' % (round(x, 2), round(H - y, 2))
+
+
+def is_hole_label(text):
+    return re.fullmatch(r'\(-?[\d.]+, -?[\d.]+\)|-?[\d.]+, ?-?[\d.]+', text) is not None
+
+
+def hole_legend(holes):
+    """The front legend: board size, then every mounting hole's position (hole_label), two to a line."""
+    pairs = [' '.join(hole_label(x, y) for x, y in holes[i:i + 2]) for i in range(0, len(holes), 2)]
+    return ['Board %g x %g mm' % (W, H), 'M3 holes from bottom left:'] + pairs
+
+
+def is_hole_legend(text):
+    return text in ('Board %g x %g mm' % (W, H), 'M3 holes from bottom left:') or re.fullmatch(r'(\(-?[\d.]+, -?[\d.]+\) ?)+', text) is not None
+
+
 THT_CLEAR = 2.0                 # back-side text stays this far from through-hole parts (their pins and solder fillets)
 
 
-def credit_grid(board, back, tft_area=None):
+def credit_grid(board, back, tft_area=None, tht_pins=False, edge=EDGE, margin=0.5, screw_r=SCREW_HEAD_R, res=None):
     """What one silkscreen side has taken (Grid): parts on that side and through-hole parts (on the back with
-    THT_CLEAR around the whole part), that side's silkscreen drawings and texts, on the front the TFT area."""
-    grid = Grid()
+    THT_CLEAR around the whole part, or with tht_pins around each through-hole pin only), that side's silkscreen
+    drawings and texts, on the front the TFT area. A mounting hole takes a circle (screw head or standoff). margin:
+    the clearance kept around parts, holes and drawings of that side (not around through-hole parts on the back);
+    res: the grid step (Grid.RES by default)."""
+    grid = Grid(edge=edge, res=res)
     layer = pcbnew.B_SilkS if back else pcbnew.F_SilkS
     for m in board.GetFootprints():
+        if m.GetFPIDAsString().startswith('MountingHole:MountingHole_3.2mm_M3'):
+            p = m.GetPosition()           # under the screw head and washer only (a circle), not the square around it
+            grid.mark_circle(pcbnew.ToMM(p.x), pcbnew.ToMM(p.y), screw_r)
+            continue
         tht = any(p.GetAttribute() == pcbnew.PAD_ATTRIB_PTH for p in m.Pads())
         if not tht and m.IsFlipped() != back:
             for p in m.Pads():          # a part on the other side: its holes (NPTH pegs too) still pierce this side
                 if p.HasHole():
                     x0, y0, x1, y1 = bbox_mm(p.GetBoundingBox())
-                    grid.mark(x0 - 0.5, y0 - 0.5, x1 + 0.5, y1 + 0.5)
+                    grid.mark(x0 - margin, y0 - margin, x1 + margin, y1 + margin)
+            continue
+        if back and tht and tht_pins and not m.IsFlipped():
+            for p in m.Pads():          # a front part on the back: only its pins (and solder fillets) come through
+                if p.HasHole():
+                    x0, y0, x1, y1 = bbox_mm(p.GetBoundingBox())
+                    grid.mark(x0 - THT_CLEAR, y0 - THT_CLEAR, x1 + THT_CLEAR, y1 + THT_CLEAR)
             continue
         x0, y0, x1, y1 = box(m)
-        g = THT_CLEAR if (back and tht) else 0.5
+        g = THT_CLEAR if (back and tht) else margin
         grid.mark(x0 - g, y0 - g, x1 + g, y1 + g)
     for d in board.GetDrawings():
         if d.GetLayer() == layer:
             x0, y0, x1, y1 = bbox_mm(d.GetBoundingBox())
-            grid.mark(x0 - 0.5, y0 - 0.5, x1 + 0.5, y1 + 0.5)
+            grid.mark(x0 - margin, y0 - margin, x1 + margin, y1 + margin)
     if tft_area and not back:
         grid.mark(*tft_area)
     return grid
 
 
 def place_credits(board, tft_area=None):
-    """'Claude & Vincent' and the revision upright (along y) on the front, as near the middle of the board as there is
+    """CREDITS_FRONT and the revision upright (along y) on the front, as near the middle of the board as there is
     room; the credits block on the back, clear of the through-hole parts. Returns problems."""
     problems = []
     front = credit_grid(board, False, tft_area)
@@ -1192,6 +1249,9 @@ def place_credits(board, tft_area=None):
         board.Delete(t)
     else:
         problems.append('no room on the front for "%s"' % CREDITS_FRONT)
+    problems += place_hole_legend(board, tft_area)            # first: it needs the larger spot
+    problems += [p for p in place_hole_labels(board, False, tft_area) if 'legend' in p]   # the legend covers them all
+    problems += place_hole_labels(board, True)
     back = credit_grid(board, True)
     texts = [silk(board, line, 0, 3 * i, size=1.2 if i == 0 else 1.0, layer=pcbnew.B_SilkS) for i, line in enumerate(CREDITS_BACK)]
     for t in texts:
@@ -1210,9 +1270,93 @@ def place_credits(board, tft_area=None):
     return problems
 
 
+def place_hole_labels(board, back, tft_area=None):
+    """Each M3 mounting hole's position (hole_label) on one side's silkscreen, in the free spot nearest to the hole:
+    on the back mirrored (read from the back, where the standoffs are), 2 mm from through-hole pins; on the front
+    outside the TFT area, also turned upright (along y) where that is nearer. Returns problems."""
+    problems = []
+    holes = sorted((pcbnew.ToMM(m.GetPosition().x), pcbnew.ToMM(m.GetPosition().y)) for m in board.GetFootprints()
+                   if m.GetFPIDAsString() == 'MountingHole:MountingHole_3.2mm_M3')
+    for x, y in holes:
+        # the grid again for each label: it takes the ones placed before; edge 0.5 and the label's own 0.5 mm margin
+        # keep the text 1 mm from the board edge
+        best = None
+        # the full label with a 0.5 mm margin; on the front, where that does not fit, the same label, then without
+        # the brackets ("4, 146"), then without the space too ("4,146"),
+        # without margins (right against the neighbouring parts and texts) and nearer the hole (the screw head only)
+        styles = [(hole_label(x, y), HOLE_LABEL_SIZES, 1.0, 0.5, SCREW_HEAD_R, (0,) if back else (0, 90), None)]
+        if not back:
+            texts = [hole_label(x, y), hole_label(x, y)[1:-1], hole_label_compact(x, y)]    # the longest that fits
+            for angles in ((0,), (90,)):                                # flat, upright only where flat does not fit
+                styles += [(t, HOLE_LABEL_COMPACT_SIZES, 0.0, 0.0, SCREW_HEAD_COMPACT_R, angles, 0.1) for t in texts]
+        for text, sizes, pad, margin, screw_r, angles, res in styles:     # res 0.1: a tight spot needs a fine grid
+            grid = credit_grid(board, back, tft_area, tht_pins=True, edge=0.5, margin=margin, screw_r=screw_r, res=res)
+            for size in sizes:
+                for angle in angles:
+                    t = silk(board, text, 0, 0, size=size, angle=angle, layer=pcbnew.B_SilkS if back else pcbnew.F_SilkS)
+                    t.SetMirrored(back)
+                    x0, y0, x1, y1 = bbox_mm(t.GetBoundingBox())
+                    board.Delete(t)
+                    w, h = x1 - x0 + pad, y1 - y0 + pad
+                    spot = grid.near(w, h, (x, y))
+                    if spot:
+                        d = math.hypot(spot[0] + w / 2 - x, spot[1] + h / 2 - y)
+                        if d <= HOLE_LABEL_REACH and (best is None or d < best[0] - 0.5):
+                            best = (d, text, size, angle, spot[0] + w / 2, spot[1] + h / 2)
+                if best:        # the larger text when it fits at all
+                    break
+            if best:
+                break
+        if best:
+            t = silk(board, best[1], best[4], best[5], size=best[2], angle=best[3],
+                     layer=pcbnew.B_SilkS if back else pcbnew.F_SilkS)
+            t.SetMirrored(back)
+        else:
+            problems.append('no room on the %s beside the hole at %s' % ('back' if back else 'front', hole_label(x, y)))
+    return problems
+
+
+def place_hole_legend(board, tft_area=None):
+    """hole_legend on the front, flat or upright, in the free spot nearest the middle of the board. Returns problems."""
+    holes = [(pcbnew.ToMM(m.GetPosition().x), pcbnew.ToMM(m.GetPosition().y)) for m in board.GetFootprints()
+             if m.GetFPIDAsString() == 'MountingHole:MountingHole_3.2mm_M3']
+    holes.sort(key=lambda p: (-p[1], p[0]))         # bottom row first, then up; left to right
+    lines = hole_legend(holes)
+    grid = credit_grid(board, False, tft_area)
+    best = None
+    for size in (1.0, 0.8):
+        for angle in (0, 90):
+            texts = [silk(board, line, 0, 0, size=size, angle=angle) for line in lines]
+            bbs = [bbox_mm(t.GetBoundingBox()) for t in texts]
+            for t in texts:
+                board.Delete(t)
+            pitch = size * 1.6
+            along = max((b[2] - b[0]) if angle == 0 else (b[3] - b[1]) for b in bbs)
+            across = pitch * len(lines)
+            w, h = (along + 1, across + 1) if angle == 0 else (across + 1, along + 1)
+            spot = grid.near(w, h, (W / 2, H / 2))
+            if spot:
+                d = math.hypot(spot[0] + w / 2 - W / 2, spot[1] + h / 2 - H / 2)
+                if best is None or d < best[0]:
+                    best = (d, size, angle, spot, w, h, pitch)
+        if best:
+            break
+    if not best:
+        return ['no room on the front for the mounting hole legend']
+    _, size, angle, (x0, y0), w, h, pitch = best
+    for i, line in enumerate(lines):
+        if angle == 0:
+            silk(board, line, x0 + w / 2, y0 + 0.5 + pitch * (i + 0.5), size=size)
+        else:                   # upright, read from the right: the first line nearest the left
+            silk(board, line, x0 + 0.5 + pitch * (i + 0.5), y0 + h / 2, size=size, angle=90)
+    return []
+
+
 def remove_credits(board):
     for d in list(board.GetDrawings()):
-        if isinstance(d, pcbnew.PCB_TEXT) and d.GetText() in [CREDITS_FRONT] + CREDITS_BACK:
+        if isinstance(d, pcbnew.PCB_TEXT) and (d.GetText() in [CREDITS_FRONT] + OLD_CREDITS_FRONT + CREDITS_BACK
+                                              or d.GetText().startswith('SensorTestSetup PCB rev')   # any date
+                                              or is_hole_label(d.GetText()) or is_hole_legend(d.GetText())):
             board.Delete(d)
 
 

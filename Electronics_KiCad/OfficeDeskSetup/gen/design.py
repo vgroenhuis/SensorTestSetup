@@ -545,14 +545,22 @@ def rails(d, X):
 
 
 # ---------------------------------------------------------------------------------------------
-def esp32(b, name, tag, gpio, usb):
+# the two modules: WROOM-1 with its PCB antenna (works without an antenna; keep-out area in the footprint, all copper
+# layers) and WROOM-1U with a U.FL connector (an external antenna where the signal is weak; its ANT2 pin unused)
+MODULES = {'pcb': ('ESP32-C5-WROOM-1', 'ESP32-C5-WROOM-1-N16R8', 'C54951859'),
+           'u.fl': ('ESP32-C5-WROOM-1U', 'ESP32-C5-WROOM-1U-N16R8', 'C54951857')}
+
+
+def esp32(b, name, tag, gpio, usb, antenna):
     nets = {'3V3': '+3V3', 'GND': 'GND', 'EN/CHIP_PU': tag + '_EN', 'GPIO13/USB_D-': usb + '_DM', 'GPIO14/USB_D+': usb + '_DP',
-            'GPIO15': NC, 'ANT2': NC}
+            'GPIO15': NC}
+    if antenna == 'u.fl':
+        nets['ANT2'] = NC
     names = {11: 'U0TXD/GPIO11', 12: 'U0RXD/GPIO12'}
     for n, net in gpio.items():
         nets[names.get(n, 'GPIO%d' % n)] = net
-    b.ic('OfficeDeskSetup:ESP32-C5-WROOM-1U', 'U', 'ESP32-C5-WROOM-1U-N16R8 ' + name, nets,
-         fields=fields('PCM_Espressif:ESP32-C5-WROOM-1U', 'C54951857'))
+    symbol, mpn, lcsc = MODULES[antenna]
+    b.ic('OfficeDeskSetup:' + symbol, 'U', mpn + ' ' + name, nets, fields=fields('PCM_Espressif:' + symbol, lcsc))
     b.col()
     R(b, '10k', '+3V3', tag + '_EN')
     two(b, 'C', '1uF', tag + '_EN', 'GND')
@@ -570,7 +578,7 @@ def mcu_main(d, X):
     b = sh.block("ESP32-C5 'main'")
     esp32(b, 'main', 'MAIN', {0: 'SPI_MISO', 1: 'HX_SCK', 2: 'I2C_SDA', 3: 'I2C_SCL', 4: 'US_ECHO', 5: 'HX_DOUT', 6: 'US_TRIG',
                               7: 'SPI_SCLK', 8: 'SPI_MOSI', 9: 'TFT_DC', 10: 'I2S_BCLK', 11: 'MIC_SD', 12: 'I2S_LRCLK', 23: 'LINK_M2I',
-                              24: 'I2S_DOUT', 25: 'TFT_CS', 26: 'LINK_I2M', 27: 'RGB_DIN', 28: 'MCP3008_CS'}, 'USB_MAIN')
+                              24: 'I2S_DOUT', 25: 'TFT_CS', 26: 'LINK_I2M', 27: 'RGB_DIN', 28: 'MCP3008_CS'}, 'USB_MAIN', 'pcb')
 
     b = sh.block('Main I2C bus: pull-ups, Qwiic')
     R(b, '2.2k', '+3V3', 'I2C_SDA')
@@ -624,7 +632,7 @@ def mcu_io(d, X):
     b = sh.block("ESP32-C5 'io'")
     esp32(b, 'io', 'IO', {0: 'MOT_PWMA', 1: 'MOT_PWMB', 2: 'I2C2_SDA', 3: 'I2C2_SCL', 4: 'TOF_INT', 5: 'MOT_AIN1', 6: 'MOT_AIN2',
                           7: 'MOT_BIN1', 8: 'MOT_BIN2', 9: 'ENCA_A', 10: 'ENCA_B', 11: 'DXL_DIR', 12: 'DXL_RX', 23: 'LINK_M2I',
-                          24: 'ENCB_A', 25: 'ENCB_B', 26: 'LINK_I2M', 27: 'DXL_TX', 28: 'MOT_STBY'}, 'USB_IO')
+                          24: 'ENCB_A', 25: 'ENCB_B', 26: 'LINK_I2M', 27: 'DXL_TX', 28: 'MOT_STBY'}, 'USB_IO', 'u.fl')
 
     b = sh.block('Motor driver TB6612FNG (VM = V_BUS)')
     b.ic('Driver_Motor:TB6612FNG', 'U', 'TB6612FNG',
@@ -963,22 +971,25 @@ def sensors(d, X):
 def audio(d, X):
     sh = d.sheet('audio', "Audio: stereo I2S amplifiers, I2S microphone (ESP32-C5 'main')")
 
-    b = sh.block('Stereo amplifier: 2x MAX98357A (I2S, 5 V), JST PH speaker plugs')
-    for ch, sd in (('L', 'AMP_SD_L'), ('R', 'AMP_SD_R')):
-        b.ic('Audio:MAX98357A', 'U', 'MAX98357AETE+T', {'1': 'I2S_DOUT', '2': NC, '3': 'GND', '4': sd, '7': '+5V', '9': 'SPEAKER_%s+' % ch,
-                                                        '10': 'SPEAKER_%s-' % ch, '14': 'I2S_LRCLK', '16': 'I2S_BCLK', '17': 'GND'},
+    # one block per channel, each by its own speaker plug: left by ESP 'main' (left edge), right at the right edge.
+    # U, C and R are numbered per letter in drawing order, so the references are the same as with one block before.
+    for ch, side, divider, ref in (('L', 'left', [('10k', '+3V3', 'AMP_SD_L')], 'J40'),
+                                   ('R', 'right', [('20k', '+3V3', 'AMP_SD_R'), ('10k', 'AMP_SD_R', 'GND')], 'J41')):
+        b = sh.block('Amplifier %s: MAX98357A (I2S, 5 V), %s channel, JST PH speaker plug' % (ch, side))
+        b.ic('Audio:MAX98357A', 'U', 'MAX98357AETE+T', {'1': 'I2S_DOUT', '2': NC, '3': 'GND', '4': 'AMP_SD_' + ch, '7': '+5V',
+                                                        '9': 'SPEAKER_%s+' % ch, '10': 'SPEAKER_%s-' % ch, '14': 'I2S_LRCLK',
+                                                        '16': 'I2S_BCLK', '17': 'GND'},
              # (KiCad's symbol stacks pins 8 under 7, 11 and 15 under 3, and the NC pins 5, 6, 12, 13)
              fields=fields('Package_DFN_QFN:TQFN-16-1EP_3x3mm_P0.5mm_EP1.23x1.23mm', 'C910544'))
         C(b, '10uF 16V', '+5V')
         C(b, '100nF', '+5V')
-    b.col()
-    R(b, '10k', '+3V3', 'AMP_SD_L')          # SD_MODE above 1.4 V: left channel
-    R(b, '20k', '+3V3', 'AMP_SD_R')          # 0.77-1.4 V: right channel (1.0-1.1 V, with or without its 100k pull-down)
-    R(b, '10k', 'AMP_SD_R', 'GND')
-    b.note('SD_MODE: left above 1.4 V, right 0.77-1.4 V\n(internal 100k pull-down: verify). GAIN_SLOT open:\n9 dB. 8 ohm speakers: about 1.4 W each at 5 V.')
-    b.col()
-    conn(b, 'SPEAKER L', ['SPEAKER_L+', 'SPEAKER_L-'], FP['PH2'], ref='J40')     # after J39 (given, not counted)
-    conn(b, 'SPEAKER R', ['SPEAKER_R+', 'SPEAKER_R-'], FP['PH2'], ref='J41')
+        b.col()
+        for value, a, n in divider:      # SD_MODE above 1.4 V: left; 0.77-1.4 V: right (1.0-1.1 V, with or without
+            R(b, value, a, n)            # its internal 100k pull-down)
+        if ch == 'L':
+            b.note('SD_MODE: left above 1.4 V, right 0.77-1.4 V\n(internal 100k pull-down: verify). GAIN_SLOT open:\n'
+                   '9 dB. 8 ohm speakers: about 1.4 W each at 5 V.')
+        conn(b, 'SPEAKER ' + ch, ['SPEAKER_%s+' % ch, 'SPEAKER_%s-' % ch], FP['PH2'], ref=ref)    # after J39 (given)
 
     b = sh.block('Microphone: MSM261S4030H0R (I2S, top port), left channel')
     b.ic(X['MIC'], 'U', 'MSM261S4030H0R', {'VDD': '+3V3', 'GND': 'GND', 'CHIPEN': '+3V3', 'L/R': 'GND', 'NC': NC,
