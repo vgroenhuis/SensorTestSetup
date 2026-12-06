@@ -6,7 +6,7 @@
 	(paper "A3")
 	(title_block
 		(title "SensorTestSetup PCB")
-		(date "2026-11-20")
+		(date "2026-12-06")
 		(rev "0.2")
 		(company "RaM, University of Twente")
 	)

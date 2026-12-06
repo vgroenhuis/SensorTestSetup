@@ -305,7 +305,9 @@ Appearance panel's net colours on *Ratsnest* (KiCad's default) their ratsnest li
 class's ratsnest (Nets tab, eye icon) to see only them. `gen/openpower.py` lists them per net, with the pads and track
 ends and their coordinates.
 
-Use the **2.5.1 SNAPSHOT** (nightly of 2026-11-19 or later) or a later release, not 2.5.0. Release 2.5.0 has two
+Use **2.6.0** (since run 26; runs up to 25 used the 2.5.1 SNAPSHOT nightly of 2026-11-19), not 2.5.0. Here the
+.jar is in `C:/Users/vince/tools/freerouting/` and Java 25 (Temurin JRE) in `C:/Users/vince/tools/jre25/`, outside
+the temp folder, which Windows clears. Release 2.5.0 has two
 bugs that cost most of the power nets: with more than one pass it reports the best pass but saves a later, worse
 board (a power-only test: 68 open power connections after 4 passes, 20 after 1, same reported score), and it imports
 pad clearances wrongly when the DSN has an `smd_smd` rule and the `kicad_default` class (as KiCad's export does), so

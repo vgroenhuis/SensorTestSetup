@@ -6,7 +6,7 @@
 	(paper "A2")
 	(title_block
 		(title "SensorTestSetup PCB: Sensors: analog inputs, ADCs, IMU, climate, light, angle, load cell, ultrasonic")
-		(date "2026-11-20")
+		(date "2026-12-06")
 		(rev "0.2")
 		(company "RaM, University of Twente")
 	)

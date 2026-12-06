@@ -6,7 +6,7 @@
 	(paper "A1")
 	(title_block
 		(title "SensorTestSetup PCB: Main I2C bus: MCP23017, PCA9685, TCA9548 with pressure sensors")
-		(date "2026-11-20")
+		(date "2026-12-06")
 		(rev "0.2")
 		(company "RaM, University of Twente")
 	)

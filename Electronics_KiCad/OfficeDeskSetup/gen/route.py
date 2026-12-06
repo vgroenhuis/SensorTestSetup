@@ -86,6 +86,12 @@ def fix_dsn(dsn, board, planes, edge):
     Mark the given layers 'power' (no routing), and pull the board boundary in so that tracks keep the copper-to-edge
     clearance (Freerouting only keeps its normal clearance to the boundary)."""
     s = open(dsn, encoding='utf-8').read()
+    # Part positions to the DSN's resolution (0.1 um): KiCad writes them to 1 nm, and Freerouting 2.6.0 crashes
+    # (NegativeArraySizeException in DrillPageArray) on a rotated part placed finer than the resolution (C62, run 26).
+    s = re.sub(r'\(place ("?[^ "]+"?) (-?\d+\.\d\d+) (-?\d+\.\d+)',
+               lambda m: '(place %s %.1f %.1f' % (m.group(1), float(m.group(2)), float(m.group(3))), s)
+    s = re.sub(r'\(place ("?[^ "]+"?) (-?\d+(?:\.\d)?) (-?\d+\.\d\d+)',
+               lambda m: '(place %s %s %.1f' % (m.group(1), m.group(2), float(m.group(3))), s)
     for layer in planes:
         s = s.replace('(layer %s\n      (type signal)' % layer, '(layer %s\n      (type power)' % layer)
     bb = board.GetBoardEdgesBoundingBox()

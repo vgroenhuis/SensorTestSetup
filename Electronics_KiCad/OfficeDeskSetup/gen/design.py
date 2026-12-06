@@ -6,7 +6,7 @@ Run `python3 gen/make.py` to (re)write the .kicad_sch files. Changes belong here
 from schgen import NC
 
 REV = '0.2'
-DATE = '2026-11-20'
+DATE = '2026-12-06'
 
 # footprints (KiCad standard libraries); '' = to be chosen at layout
 FP = dict(

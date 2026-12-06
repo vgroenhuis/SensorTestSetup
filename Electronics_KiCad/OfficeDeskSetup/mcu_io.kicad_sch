@@ -6,7 +6,7 @@
 	(paper "A2")
 	(title_block
 		(title "SensorTestSetup PCB: ESP32-C5 'io': motors, encoders, Dynamixel, ToF")
-		(date "2026-11-20")
+		(date "2026-12-06")
 		(rev "0.2")
 		(company "RaM, University of Twente")
 	)

@@ -6,7 +6,7 @@
 	(paper "A2")
 	(title_block
 		(title "SensorTestSetup PCB: Power switch, V_BUS, 3.3 V, 5 V, V_SERVO, V_DXL")
-		(date "2026-11-20")
+		(date "2026-12-06")
 		(rev "0.2")
 		(company "RaM, University of Twente")
 	)
