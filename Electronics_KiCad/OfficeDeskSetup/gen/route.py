@@ -330,7 +330,15 @@ def bare(pcb):
 
 def load(args, pcb, prev):
     """The board a step starts from: the board itself (--stage), else the previous step's board in the work dir."""
-    return pcbnew.LoadBoard(pcb if args.stage else os.path.join(args.work, prev + '.kicad_pcb'))
+    board = pcbnew.LoadBoard(pcb if args.stage else os.path.join(args.work, prev + '.kicad_pcb'))
+    for z in zones(board):          # the outer GND pours of an earlier finish (a board routed on by hand): they are
+        if z.GetLayer() in POURS:   # not planes (stage 2 would give the outer layers the plane cost too, 2026-12-06)
+            LOADED.append(z)        # and finish adds them again
+            board.Remove(z)
+    return board
+
+
+LOADED = []         # zones removed by load() stay referenced: freeing them upsets pcbnew's SWIG types
 
 
 def store(args, pcb, board, name):
