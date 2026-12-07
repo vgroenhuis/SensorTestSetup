@@ -720,6 +720,46 @@ def dense_fanout(args, board):
     return relaxed
 
 
+def hand_vias(board):
+    """Escape vias and stubs drawn by hand for a chip, kept in gen/handvias.json ({reference: {rotation, vias,
+    tracks}}, mm from the footprint position): put back, locked, on a bare board. Skipped for a footprint that is
+    missing or turned differently, and for a net that is not on the board. Returns the references done."""
+    try:
+        groups = json.load(open(os.path.join(HERE, 'gen', 'handvias.json'), encoding='utf-8'))
+    except OSError:
+        return []
+    nets = {n.GetNetname().split('/')[-1]: n for n in board.GetNetsByNetcode().values()}
+    done = []
+    for ref, g in groups.items():
+        fp = board.FindFootprintByReference(ref)
+        if not fp or abs(fp.GetOrientationDegrees() - g.get('rotation', 0)) > 0.01:
+            continue
+        c = fp.GetPosition()
+        at = lambda x, y: pcbnew.VECTOR2I(c.x + mm(x), c.y + mm(y))
+        for v in g['vias']:
+            if v['net'] in nets:
+                via = pcbnew.PCB_VIA(board)
+                via.SetPosition(at(v['x'], v['y']))
+                via.SetWidth(pcbnew.F_Cu, mm(v['size']))
+                via.SetDrill(mm(v['drill']))
+                via.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu)
+                via.SetNet(nets[v['net']])
+                via.SetLocked(True)
+                board.Add(via)
+        for t in g['tracks']:
+            if t['net'] in nets:
+                tr = pcbnew.PCB_TRACK(board)
+                tr.SetStart(at(t['x1'], t['y1']))
+                tr.SetEnd(at(t['x2'], t['y2']))
+                tr.SetWidth(mm(t['width']))
+                tr.SetLayer(board.GetLayerID(t['layer']))
+                tr.SetNet(nets[t['net']])
+                tr.SetLocked(True)
+                board.Add(tr)
+        done.append(ref)
+    return done
+
+
 def prep0(args, pcb):
     """Stage 0's starting board: the board as it is (--stage; tracks drawn by hand stay, locked) or the bare placement,
     with narrowing stubs on the power pins too fine for a full-width track. The plane vias come after stage 0: a via
@@ -728,8 +768,15 @@ def prep0(args, pcb):
         board, refs = pcbnew.LoadBoard(pcb), []
         for t in board.GetTracks():
             t.SetLocked(True)
+        for z in zones(board):      # the outer pours of an earlier finish, as in load(): with them every layer
+            if z.GetLayer() in POURS:   # counts as a plane and is closed for stage 0
+                refs.append(z)
+                board.Remove(z)
     else:
         board, refs = bare(pcb)
+        hand = hand_vias(board)
+        if hand:
+            print('hand-drawn escape vias (gen/handvias.json): %s' % ' '.join(hand), flush=True)
     usb = planevias.usbc_bridges(board)
     if usb:
         print('USB-C D+/D- bridges: %s' % ' '.join(usb), flush=True)

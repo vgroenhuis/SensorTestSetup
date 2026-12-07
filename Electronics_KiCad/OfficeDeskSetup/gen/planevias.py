@@ -645,8 +645,11 @@ def unused_escapes(board, marks, keep):
 
 
 def stitch(board, net, pitch=5.0, d=0.6, drill=0.3, clr=0.3, edge=1.5):
-    """GND vias on a `pitch` mm grid wherever they clear everything else."""
+    """GND vias on a `pitch` mm grid wherever they clear everything else; none in a keep-out for vias or pours
+    (footprint keep-outs too: the antenna keep-out of a module)."""
     cu = Copper(board)
+    areas = list(board.Zones()) + [z for f in board.GetFootprints() for z in f.Zones()]
+    areas = [z for z in areas if z.GetIsRuleArea() and (z.GetDoNotAllowVias() or z.GetDoNotAllowZoneFills())]
     ni = board.FindNet(net)
     x0, y0, x1, y1 = cu.edge
     n = 0
@@ -655,7 +658,10 @@ def stitch(board, net, pitch=5.0, d=0.6, drill=0.3, clr=0.3, edge=1.5):
         x = x0 + pitch / 2
         while x < x1:
             c = disc(x, y, d)
-            if cu.free(c, x, y, d / 2, -2, OUTER, clr, edge):     # -2: clears GND copper too, no via on a pad
+            p = pcbnew.VECTOR2I(mm(x), mm(y))
+            if any(z.Outline().Collide(p, mm(d / 2 + clr)) for z in areas):
+                pass
+            elif cu.free(c, x, y, d / 2, -2, OUTER, clr, edge):   # -2: clears GND copper too, no via on a pad
                 add_via(board, cu, x, y, ni, d, drill).SetLocked(False)
                 n += 1
             x += pitch
