@@ -11,6 +11,7 @@ import uuid
 
 NS = uuid.UUID('7d6f2201-bb16-433b-a012-f387f0c014ff')      # uuid of the root sheet
 POWER_SYMBOLS = {'GND': 'power:GND', '+3V3': 'power:+3V3', '+5V': 'power:+5V'}
+SUPPLY = {'+3V3', '+5V'}    # positive supply nets (a design adds its own): drawn at the top of a two-pin part
 NC = 'NC'
 DEBUG = bool(os.environ.get('SCHGEN_DEBUG'))
 STUB = 2.54
@@ -241,6 +242,7 @@ class Design:
         self.project = project
         self.meta = dict(title=title, rev=rev, date=date, company=company)
         self.global_nets = set()
+        self.pin_count = {}
         self.reset()
 
     def reset(self):
@@ -261,6 +263,11 @@ class Design:
 
     def settle_globals(self):
         self.global_nets = {n for n, s in self.net_sheets.items() if len(s) > 1 and n not in POWER_SYMBOLS}
+        self.pin_count = {}         # net -> number of pins (known after the first pass)
+        for pins in self.netlist.values():
+            for net in pins.values():
+                if net:
+                    self.pin_count[net] = self.pin_count.get(net, 0) + 1
 
 
 PAPER = {'A4': (297, 210), 'A3': (420, 297), 'A2': (594, 420), 'A1': (841, 594)}
@@ -304,6 +311,9 @@ class Sheet:
     def rect(self, x0, y0, x1, y1):
         self.items.append(S('rectangle', S('start', x0, y0), S('end', x1, y1), S('stroke', S('width', 0.15), S('type', Sym('dash'))),
                             S('fill', S('type', Sym('none'))), S('uuid', self.uid('rect'))))
+
+    def junction(self, x, y):
+        self.items.append(S('junction', S('at', x, y), S('diameter', 0), S('color', 0, 0, 0, 0), S('uuid', self.uid('junction'))))
 
     def label(self, net, x, y, d):
         angle = {(1, 0): 0, (-1, 0): 180, (0, -1): 90, (0, 1): 270}[d]
@@ -397,9 +407,11 @@ class Sheet:
                                      footprint=props[2][2], fields=fields, block=getattr(self, 'block', '')))
         return ref, sym
 
-    def part(self, lib_id, prefix, value, x, y, nets, rot=0, unit=1, ref=None, **kw):
+    def part(self, lib_id, prefix, value, x, y, nets, rot=0, unit=1, ref=None, hook=None, **kw):
         """Place a symbol and connect its pins. nets: {pin number or name: net}, or a list in pin-number order.
-        Returns (ref, extents) with extents = how far the drawing reaches left, right, up, down of (x, y)."""
+        Returns (ref, extents) with extents = how far the drawing reaches left, right, up, down of (x, y).
+        hook(pin end, direction, net): called for each connected pin; if it returns a reach (mm beyond the pin) the
+        caller wires the pin (see Bus), if None the pin gets its stub and label here."""
         sym = self.d.lib.get(lib_id)
         mine = [p for p in sym.pins if p['unit'] in (0, unit)]
         if isinstance(nets, (list, tuple)):
@@ -443,7 +455,11 @@ class Sheet:
                         other = nets.get(o['num'], nets.get(o['name']))
                         if other in self.d.global_nets:
                             stub = snap(STUB + self.label_len(other) + 1.27, 2.54)
-            reach = self.attach((snap(x + dx, 0.01), snap(y + dy, 0.01)), d, net, stub)
+            reach = hook((snap(x + dx, 0.01), snap(y + dy, 0.01)), d, net) if hook and net != NC else None
+            if reach is None:
+                reach = self.attach((snap(x + dx, 0.01), snap(y + dy, 0.01)), d, net, stub)
+            else:
+                self.d.net_sheets.setdefault(net, set()).add(self.name)
             table[p['num']] = None if net == NC else net
             visible[(p['x'], p['y'])] = table[p['num']]
             i = 0 if d[0] < 0 else 1 if d[0] > 0 else 2 if d[1] < 0 else 3
@@ -461,11 +477,12 @@ class Sheet:
         return ref, ext
 
     # -- output -------------------------------------------------------------------------------
-    def layout(self):
-        """Shelf-pack the blocks onto the sheet."""
+    def layout(self, tallest_first=False):
+        """Shelf-pack the blocks onto the sheet: in the given order, or the tallest first (which wastes less of each
+        shelf; the references do not change, they follow the given order)."""
         w, h = PAPER[self.paper]
         x, y, shelf = 12.7, 15.24, 0
-        for b in self.blocks:
+        for b in sorted(self.blocks, key=lambda b: -b.size()[1]) if tallest_first else self.blocks:
             bw, bh = b.size()
             if x + bw > w - 10 and x > 12.7:
                 x, y, shelf = 12.7, y + shelf + 5.08, 0
@@ -474,18 +491,19 @@ class Sheet:
             shelf = max(shelf, bh)
             if DEBUG:
                 print('   %-9s %-4s %4.0f x %4.0f  %s' % (self.name, self.paper, bw, bh, b.title))
-            if y + bh > h - 30 or x - 5.08 > w - 8:
+            # inside the frame, and clear of the title block in the lower right corner
+            if y + bh > h - 12 or x - 5.08 > w - 8 or (y + bh > h - 50 and x - 5.08 > w - 195):
                 raise ValueError('sheet %s: block "%s" does not fit on %s (x %.0f, y %.0f)' % (self.name, b.title, self.paper, x, y + bh))
 
     def render(self):
         self.items, self.used, self.count = [], {}, 0
-        for paper in ('A3', 'A2', 'A1'):
+        for paper, tallest_first in (('A3', False), ('A3', True), ('A2', False), ('A2', True), ('A1', False), ('A1', True)):
             self.paper = paper
             try:
-                self.layout()
+                self.layout(tallest_first)
                 break
             except ValueError:
-                if paper == 'A1':
+                if (paper, tallest_first) == ('A1', True):
                     raise
         for b in self.blocks:
             b.render()
@@ -551,6 +569,44 @@ class Block:
         """Leave the next reference number of this prefix unused (a removed part's)."""
         self._add(RefGap(self, prefix))
 
+    def take(self):
+        """Give a two-pin part of this block to an IC pin when the net between them has no other pin: the part is
+        then drawn on that pin (see Ic) instead of in its table, and the net needs no label."""
+        sh = self.sh
+        tables = [item for col in self.cols for item in col if isinstance(item, (Rows, Strip))]
+        table_order = {id(q): i for table in tables for i, q in enumerate(table.todo)}
+        home = {}
+        for item in (item for col in self.cols for item in col if isinstance(item, Ic)):
+            item.att = {}
+            if item.kw.get('rot'):
+                continue
+            sym = sh.d.lib.get(item.lib_id)
+            nets = item.nets if isinstance(item.nets, dict) else {str(i + 1): n for i, n in enumerate(item.nets)}
+            for p in sym.pins:
+                if p['unit'] not in (0, item.kw.get('unit', 1)) or p['hide'] or p['a'] not in (0, 180):
+                    continue
+                net = nets.get(p['num'], nets.get(p['name']))
+                if net in (None, NC, 'GND') or net in POWER_SYMBOLS or sh.d.pin_count.get(net) != 2:
+                    continue
+                for table in tables:
+                    part = next((q for q in table.todo if (q[3] == net) != (q[4] == net)), None)
+                    if part:
+                        table.todo.remove(part)
+                        item.att[p['num']] = part
+                        home[id(part)] = (table, table_order[id(part)])
+                        break
+            # a part that does not fit near its pin goes back to its table
+            saved = (sh.items, sh.d.refs.copy(), sh.count, list(sh.d.parts), dict(sh.d.netlist),
+                     {k: set(v) for k, v in sh.d.net_sheets.items()})
+            sh.items = []
+            item.put(0, 0)
+            sh.items, sh.d.refs, sh.count, sh.d.parts, sh.d.netlist, sh.d.net_sheets = saved
+            for num in item.far:
+                part = item.att.pop(num)
+                table, _ = home[id(part)]
+                table.todo.append(part)
+                table.todo.sort(key=lambda q: table_order[id(q)])
+
     # -- layout -------------------------------------------------------------------------------
     def size(self):
         if self._size is None:
@@ -568,6 +624,13 @@ class Block:
         x = ox + 2.54
         top = oy + 7.62
         bottom = top
+        # references in the order the parts were given, whatever the drawing order
+        first = len(self.sh.d.parts)
+        given = []
+        for col in self.cols:
+            for item in col:
+                given += item.fix(self.sh)
+        self.take()
         for col in self.cols:
             y = top
             width = 0
@@ -577,6 +640,10 @@ class Block:
                 width = max(width, w)
             x = snap(x, 2.54) + width + 5.08
             bottom = max(bottom, y)
+        order = {}
+        for i, ref in enumerate(given):
+            order.setdefault(ref, i)
+        self.sh.d.parts[first:] = sorted(self.sh.d.parts[first:], key=lambda q: order[q['ref']])
         w = max(x - 2.54 - ox, len(self.title) * 1.9 + 6)
         h = bottom - oy
         if not dry:
@@ -595,15 +662,136 @@ def measure(sh, lib_id, prefix, value, nets, kw):
     return left, right, up + 1.27, down
 
 
+def fixed(sh, part):
+    """The part with its reference decided (kw is the last element)."""
+    kw = part[-1]
+    return (*part[:-1], dict(kw, ref=kw.get('ref') or sh.d.ref(part[1])))
+
+
+def turn(sym, pin, want):
+    """The rotation that puts pin number `pin` of a two-pin symbol on the `want` side ((dx, dy), y down)."""
+    p = next(q for q in sym.pins if q['num'] == pin)
+    for rot in (0, 180, 90, 270):
+        x, y = rotate(p['x'], p['y'], rot)
+        if x * want[0] > 0 or y * want[1] > 0:
+            return rot
+    raise ValueError('pin %s of %s is at the centre' % (pin, sym.lib_id))
+
+
+def upright_text(rot, value):
+    """Reference and value texts of an upright two-pin part: to the right of the body."""
+    ta = 90 if rot in (90, 270) else 0
+    if ta:      # rotated symbols: centred text
+        w = max(len(value), 3) * CHAR / 2
+        return ((2.3 + 1.5, -1.3, ta, None), (2.3 + w, 1.3, ta, None))
+    just = 'left' if rot == 0 else 'right'      # KiCad mirrors the text of a symbol turned over
+    return ((2.3, -1.3, ta, just), (2.3, 1.3, ta, just))
+
+
 class Ic:
+    """A part with its pins labelled. A two-pin part that is alone with one of its left or right pins on a net (see
+    Block.take) is drawn on that pin: in line when its other net is a signal (which is labelled beyond it), upright
+    at the end of the pin's wire when its other net is GND (down) or a supply (up). Each goes as near the IC as it
+    fits without touching the labels and parts of the other pins; one that would end up far away stays in its table."""
+
+    REACH = 14          # a part on a pin: at most this many 2.54 mm steps from the pin
+
     def __init__(self, block, lib_id, prefix, value, nets, kw):
         self.b, self.lib_id, self.prefix, self.value, self.nets, self.kw = block, lib_id, prefix, value, nets, kw
+        self.att = {}
+        self.far = []
+
+    def fix(self, sh):
+        self.ref = self.kw.get('ref') or sh.d.ref(self.prefix)
+        return [self.ref]
 
     def draw(self, x, y):
         sh = self.b.sh
-        left, right, up, down = measure(sh, self.lib_id, self.prefix, self.value, self.nets, self.kw)
-        sh.part(self.lib_id, self.prefix, self.value, x + left, y + up, self.nets, **self.kw)
+        saved = (sh.items, sh.d.refs.copy(), sh.count, list(sh.d.parts))
+        sh.items = []
+        ext = self.put(0, 0)
+        sh.items, sh.d.refs, sh.count, sh.d.parts = saved
+        left, right, up, down = (snap(e + 1.27, 2.54) for e in ext)
+        up += 1.27
+        self.put(x + left, y + up)
         return left + right, up + down
+
+    def put(self, cx, cy):
+        sh = self.b.sh
+        sym = sh.d.lib.get(self.lib_id)
+        at = {(snap(cx + p['x'], 0.01), snap(cy - p['y'], 0.01)): p['num'] for p in sym.pins}
+        rects, todo = [], []
+
+        def hook(pt, d, net):
+            if at.get(pt) in self.att:
+                todo.append((pt, d, net, self.att[at[pt]]))
+                return STUB
+            if d[0]:        # the room this pin's label or power symbol takes
+                reach = STUB + (4 + len(net) * CHAR if net in POWER_SYMBOLS else sh.label_len(net))
+                rects.append((min(pt[0], pt[0] + d[0] * reach), pt[1] - 1.3, max(pt[0], pt[0] + d[0] * reach), pt[1] + 1.3))
+            return None
+
+        _, ext = sh.part(self.lib_id, self.prefix, self.value, cx, cy, self.nets, hook=hook, **dict(self.kw, ref=self.ref))
+        mine = []
+        self.far = []       # pins whose part found no place within REACH
+
+        def turn_of(t):     # in-line parts first, then the hanging ones from the bottom up, then the standing ones
+            other = t[3][4] if t[3][3] == t[2] else t[3][3]
+            return (1, -t[0][1]) if other == 'GND' else (2, t[0][1]) if other in SUPPLY else (0, t[0][1])
+        for pt, d, net, (lib_id, prefix, value, a, b, kw) in sorted(todo, key=turn_of):
+            other = b if a == net else a
+            psym = sh.d.lib.get(lib_id)
+            nets = {psym.pins[0]['num']: a, psym.pins[1]['num']: b}
+            near = psym.pins[0]['num'] if a == net else psym.pins[1]['num']
+            kind = 'down' if other == 'GND' else 'up' if other in SUPPLY else 'in'
+            s, y = d[0], pt[1]
+            tw = max(len(kw['ref']), len(value)) * CHAR + 3.5
+            olen = 4.5 if other in POWER_SYMBOLS else sh.label_len(other) + 0.5
+            for k in range(1, self.REACH + 2):
+                xc = snap(pt[0] + s * k * 2.54, 0.01)
+                cand = [(min(pt[0], xc), y - 0.6, max(pt[0], xc), y + 0.6)]
+                if kind == 'down':
+                    cand.append((xc - 2.2, y + 0.7, xc + tw, y + 2.54 + 7.62 + STUB + 4.5))
+                elif kind == 'up':
+                    cand.append((xc - 2.2, y - (2.54 + 7.62 + STUB + olen), xc + tw, y - 0.7))
+                else:
+                    far = xc + s * 7.62
+                    cand.append((min(xc, far) - 0.5, y - 4.2, max(xc, far) + 0.5, y + 4.2))
+                    cand.append((min(far, far + s * (STUB + olen)), y - 1.3, max(far, far + s * (STUB + olen)), y + 1.3))
+                if not any(c[0] < r[2] and r[0] < c[2] and c[1] < r[3] and r[1] < c[3] for c in cand for r in rects):
+                    break
+            if k > self.REACH:
+                self.far.append(at[pt])
+                k, xc = 1, snap(pt[0] + s * 2.54, 0.01)     # (drawn anywhere: this drawing is thrown away)
+                cand = []
+            rects += cand
+            mine += cand
+            ends = []
+            grab = lambda p2, d2, n2: ends.append((p2, d2, n2)) or STUB
+            if kind == 'in':
+                rot = turn(psym, near, (-s, 0))
+                ta = 90 if rot in (90, 270) else 0
+                sh.part(lib_id, prefix, value, snap(xc + s * 3.81, 0.01), y, nets, rot=rot,
+                        text=((0, -2.5, ta, None), (0, 2.7, ta, None)), hook=grab, **kw)
+                for p2, d2, n2 in ends:
+                    if d2 == (-s, 0):
+                        sh.wire(pt, p2)
+                    else:
+                        sh.attach(p2, d2, n2)
+            else:
+                up = kind == 'up'
+                rot = turn(psym, near, (0, 1 if up else -1))
+                sh.wire(pt, (xc, y))
+                sh.part(lib_id, prefix, value, xc, snap(y + (-6.35 if up else 6.35), 0.01), nets, rot=rot,
+                        text=upright_text(rot, value), hook=grab, **kw)
+                for p2, d2, n2 in ends:
+                    if d2 == (0, 1 if up else -1):
+                        sh.wire((xc, y), p2)
+                    else:
+                        sh.attach(p2, d2, n2)
+        for x0, y0, x1, y1 in mine:
+            ext = [max(ext[0], cx - x0), max(ext[1], x1 - cx), max(ext[2], cy - y0), max(ext[3], y1 - cy)]
+        return ext
 
 
 class Flow:
@@ -614,10 +802,14 @@ class Flow:
         self.width = width
         self.parts = []
 
+    def fix(self, sh):
+        self.todo = [fixed(sh, p) for p in self.parts]
+        return [p[-1]['ref'] for p in self.todo]
+
     def draw(self, x, y):
         sh = self.b.sh
         cx, cy, line, widest = 0, 0, 0, 0
-        for part in self.parts:
+        for part in self.todo:
             left, right, up, down = measure(sh, *part)
             if cx and cx + left + right > self.width:
                 cx, cy, line = 0, cy + line + 2.54, 0
@@ -628,22 +820,135 @@ class Flow:
         return widest, cy + line
 
 
+class Bus:
+    """One side of a table of two-pin parts (Rows: the left or right pins; Strip: the upper or lower pins). A net with
+    more than one pin on that side is drawn once: a rail across the table that the pins join, with a single label on
+    its first pin. The rails lie side by side beyond the pin stubs (the shortest nearest the parts; nets whose rows
+    do not overlap share a position) and all labels and power symbols stand in one line beyond the rails; a pin of another net crosses the
+    rails without a junction. Power nets are not joined: every pin keeps its own symbol."""
+
+    def __init__(self, nets):
+        self.col = {}
+        span = {}
+        for i, n in enumerate(nets):
+            if n != NC and n not in POWER_SYMBOLS:
+                span.setdefault(n, []).append(i)
+        taken = []          # per rail position: the row spans on it
+        for n, rows in sorted(span.items(), key=lambda kv: (kv[1][-1] - kv[1][0], kv[1][0])):
+            if len(rows) < 2:
+                continue        # short rails nearest the parts: fewer crossings
+            k = next((k for k, spans in enumerate(taken) if all(rows[-1] < a or rows[0] > b for a, b in spans)), len(taken))
+            if k == len(taken):
+                taken.append([])
+            taken[k].append((rows[0], rows[-1]))
+            self.col[n] = k
+        self.n = len(taken)
+        self.room = self.n * STUB
+        self.pins = []
+
+    def hook(self, pt, d, net):
+        self.pins.append((pt, d, net))
+        return STUB
+
+    def draw(self, sh):
+        if not self.pins:
+            return
+        d = self.pins[0][1]
+        along = lambda pt: pt[0] * d[0] + pt[1] * d[1]
+        at = lambda pt, u: (snap(pt[0] + d[0] * (u - along(pt)), 0.01), snap(pt[1] + d[1] * (u - along(pt)), 0.01))
+        u0 = max(along(pt) for pt, _, _ in self.pins) + STUB
+        end = u0 + self.room
+        seen = {}
+        for pt, _, net in self.pins:
+            if net not in self.col:     # in line with the others beyond the rails; without rails a plain stub
+                sh.attach(pt, d, net, stub=end - along(pt) if self.n else STUB)
+                continue
+            rail = at(pt, u0 + self.col[net] * STUB)
+            sh.wire(pt, rail)
+            members = sum(1 for _, _, n in self.pins if n == net)
+            seen.setdefault(net, []).append(rail)
+            i = len(seen[net])
+            if i == 1:          # the first pin carries the label, in line with the others
+                sh.attach(rail, d, net, stub=end - along(rail))
+                sh.junction(*rail)
+            else:
+                sh.wire(seen[net][-2], rail)
+                if i < members:
+                    sh.junction(*rail)
+
+
 TEXT_H = {0: ((0, -2.4, 90, None), (0, 2.6, 90, None)), 1: ((0, -2.4, 0, None), (0, 2.6, 0, None))}
 
 
+def upright(a, b):
+    """How a two-pin part on nets a (pin 1) and b stands: None for flat, else whether pin 1 is the lower pin. A part
+    with one pin on GND stands with GND down; otherwise one with one pin on a supply net stands with that up."""
+    if (a == 'GND') != (b == 'GND'):
+        return a == 'GND'
+    if a != 'GND' and (a in SUPPLY) != (b in SUPPLY):
+        return b in SUPPLY
+    return None
+
+
 class Rows:
+    """Two-pin parts drawn horizontally, one below the other. A part with one pin on GND or on a supply net is drawn
+    upright instead (GND down, the supply up), in a strip beside or below the table: as a pull-up, a pull-down or a
+    decoupling capacitor is usually drawn."""
     PITCH = 7.62
 
     def __init__(self, block):
         self.b = block
         self.parts = []
 
+    def fix(self, sh):
+        self.todo = [fixed(sh, p) for p in self.parts]
+        return [p[-1]['ref'] for p in self.todo]
+
     def draw(self, x, y):
         sh = self.b.sh
-        lmax = max(self._len(p[3]) for p in self.parts)
-        rmax = max(self._len(p[4]) for p in self.parts)
-        cx = snap(x + lmax + STUB + 5.08, 2.54)
-        for i, (lib_id, prefix, value, a, b, kw) in enumerate(self.parts):
+        parts = self.todo
+        how = dict(zip(map(id, parts), orient(parts)))
+        flat_ = [p for p in parts if how[id(p)] is None]
+        stand = [p for p in parts if how[id(p)] is not None]
+        w = h = 0
+        if flat_:
+            w, h = self.table(flat_, x, y)
+        if stand:           # parts on the same upper net side by side (and then on the same lower net)
+            ends = {id(p): (p[4], p[3]) if how[id(p)] else (p[3], p[4]) for p in stand}
+            tops = [ends[id(p)][0] for p in stand]
+            downs = [ends[id(p)][1] for p in stand]
+            stand.sort(key=lambda p: (tops.index(ends[id(p)][0]), downs.index(ends[id(p)][1])))
+        flip = [bool(how[id(p)]) for p in stand]
+        if stand and not flat_:
+            w, h = draw_strip(sh, stand, x, y, flip=flip)
+        elif stand:         # beside or below the table, in the number of lines that keeps the block compact
+            cols = stacks(stand, flip)
+            line = (max(self._len(t) for t in tops) + max(self._len(u) for u in downs) + 19      # height of one line
+                    + (max(row + len(c) for c, row, _ in cols) - 1) * STACK)
+            best = None
+            for wrap in range(1, min(len(cols), 10) + 1):
+                lines = math.ceil(len(cols) / wrap)
+                for beside, bw, bh in ((True, w + 2.54 + wrap * 15.24, max(h, lines * line)),
+                                       (False, max(w, wrap * 15.24), h + 2.54 + lines * line)):
+                    cost = bw * bh + max(bw, bh) ** 2       # small, and neither very wide nor very high
+                    if best is None or cost < best[0]:
+                        best = (cost, beside, wrap)
+            _, beside, wrap = best
+            if beside:
+                w2, h2 = draw_strip(sh, stand, x + w + 2.54, y, wrap=wrap, flip=flip)
+                w, h = w + 2.54 + w2, max(h, h2)
+            else:
+                w2, h2 = draw_strip(sh, stand, x, y + h + 2.54, wrap=wrap, flip=flip)
+                w, h = max(w, w2), h + 2.54 + h2
+        return w, h
+
+    def table(self, parts, x, y):
+        sh = self.b.sh
+        lmax = max(self._len(p[3]) for p in parts)
+        rmax = max(self._len(p[4]) for p in parts)
+        left, right = Bus([p[3] for p in parts]), Bus([p[4] for p in parts])
+        cx = snap(x + lmax + left.room + STUB + 5.08, 2.54)
+        for i, (lib_id, prefix, value, a, b, kw) in enumerate(parts):
             sym = sh.d.lib.get(lib_id)
             native_h = len({p['y'] for p in sym.pins}) == 1
             rot = 0 if native_h else 90
@@ -654,13 +959,194 @@ class Rows:
             ta = 90 if rot in (90, 270) else 0
             text = ((0, -2.5, ta, None), (0, 2.7, ta, None))
             nets = {sym.pins[0]['num']: a, sym.pins[1]['num']: b}
-            sh.part(lib_id, prefix, value, cx, snap(y + 5.08 + i * self.PITCH, 2.54), nets, rot=rot, text=text, **kw)
-        return (cx - x) + 5.08 + STUB + rmax, len(self.parts) * self.PITCH + 2.54
+            sh.part(lib_id, prefix, value, cx, snap(y + 5.08 + i * self.PITCH, 2.54), nets, rot=rot, text=text,
+                    hook=lambda pt, d, net: (left if d[0] < 0 else right).hook(pt, d, net), **kw)
+        left.draw(sh)
+        right.draw(sh)
+        return (cx - x) + 5.08 + STUB + right.room + rmax, len(parts) * self.PITCH + 2.54
 
     def _len(self, net):
         if net in POWER_SYMBOLS:
             return 4 + len(net) * CHAR
         return self.b.sh.label_len(net)
+
+
+STACK = 12.7        # between the centres of two parts drawn one below the other
+
+
+def orient(parts):
+    """How each two-pin part of a table stands: None for flat, else whether pin 1 is the lower pin. Besides the parts
+    that stand by themselves (see upright), a part between two signals stands in series with a standing part when
+    one of its nets is the upper (or the lower) net of exactly one standing part and of no other part of the table: the
+    upper resistor of a divider goes above the lower one."""
+    flip = [upright(p[3], p[4]) for p in parts]
+    plain = lambda n: n != NC and n != 'GND' and n not in POWER_SYMBOLS and n not in SUPPLY
+    while True:         # in rounds, so that a part cannot go above one that was turned in the same round
+        up = [None if f is None else p[4] if f else p[3] for p, f in zip(parts, flip)]
+        down = [None if f is None else p[3] if f else p[4] for p, f in zip(parts, flip)]
+        loose = [n for p, f in zip(parts, flip) if f is None for n in p[3:5]]
+        turned = False
+        for i, p in enumerate(parts):
+            if flip[i] is not None or p[3] == p[4]:
+                continue
+            for n, lower in ((p[3], True), (p[4], True), (p[3], False), (p[4], False)):
+                # lower: n becomes this part's lower net (it is the upper net of the part below)
+                here, there = (up, down) if lower else (down, up)
+                if plain(n) and (here.count(n) == 1 or lower and here.count(n) > 1) and there.count(n) == 0 \
+                        and loose.count(n) == 1:
+                    flip[i] = (n == p[3]) == lower
+                    turned = True
+                    break
+        if not turned:
+            return flip
+
+
+def stacks(parts, flip=None):
+    """Upright parts in columns, top to bottom: a part goes below another when its upper net is that part's lower
+    net and no other lower pin of these parts is on that net (supply, resistor, LED, GND: one column). More parts
+    hanging from that net stand in the next columns, one row down, and join it with a tee (a pull-up above a
+    capacitor and a switch). Returns (column, row, parent) per column: the column a list of (part, flip), the row it
+    starts on, and the index of the column it tees from (None: it starts at the top)."""
+    if flip is None:
+        flip = [bool(upright(p[3], p[4])) for p in parts]
+    up = [p[4] if f else p[3] for p, f in zip(parts, flip)]
+    down = [p[3] if f else p[4] for p, f in zip(parts, flip)]
+    below, tees = {}, {}
+    for i, n in enumerate(down):
+        if n == NC or n == 'GND' or n in POWER_SYMBOLS or n in SUPPLY or down.count(n) != 1:
+            continue
+        js = [j for j, u in enumerate(up) if u == n and j != i]
+        if js:
+            below[i], tees[i] = js[0], js[1:]
+    hung = set(below.values()) | {j for js in tees.values() for j in js}
+    out = []
+
+    def emit(i, row, parent):
+        col = [i]
+        while col[-1] in below and below[col[-1]] not in col:
+            col.append(below[col[-1]])
+        me = len(out)
+        out.append(([(parts[k], flip[k]) for k in col], row, parent))
+        for pos, k in enumerate(col):
+            for j in tees.get(k, ()):
+                emit(j, row + pos + 1, me)
+
+    for i in range(len(parts)):
+        if i not in hung:
+            emit(i, 0, None)
+    done = {id(q) for col, _, _ in out for q, _ in col}
+    for i, p in enumerate(parts):       # (a ring of parts has no head)
+        if id(p) not in done:
+            emit(i, 0, None)
+            done |= {id(q) for q, _ in out[-1][0]}
+    return out
+
+
+def draw_strip(sh, parts, x, y, pitch=15.24, wrap=10, flip=None):
+    """Two-pin parts drawn upright, side by side, about `wrap` columns to a line: pin 1 up, but GND always down and
+    otherwise a supply net always up (see upright). Parts in series stand in one column, wired pin to pin, and parts
+    that hang from the net between them stand beside it (see stacks); that net gets a label only if it has more
+    pins elsewhere."""
+    def length(net):
+        return 6 if net in POWER_SYMBOLS else sh.label_len(net)
+
+    def ends(col):
+        return (col[0][0][4] if col[0][1] else col[0][0][3]), (col[-1][0][3] if col[-1][1] else col[-1][0][4])
+
+    cols = stacks(parts, flip)
+    kids = {}           # (parent, row) -> the columns that tee from it
+    for i, (col, row, parent) in enumerate(cols):
+        if parent is not None:
+            kids.setdefault((parent, row), []).append(i)
+    lines = [[]]        # a column and the ones that tee from it stay on one line
+    for i, (col, row, parent) in enumerate(cols):
+        if parent is None and len(lines[-1]) >= wrap:
+            lines.append([])
+        lines[-1].append(i)
+    total_h = widest = 0
+    for line in lines:
+        ups = [ends(cols[i][0])[0] for i in line if cols[i][2] is None]
+        downs = [ends(cols[i][0])[1] for i in line]
+        top, bot = Bus(ups), Bus(downs)
+        cy = snap(y + total_h + max(length(n) for n in ups) + top.room + STUB + 5.08, 2.54)
+        depth = max(cols[i][1] + len(cols[i][0]) for i in line)
+        cx = x + 2.54
+        drawn = {}          # column -> (x, pin ends inside the column top to bottom, its upper pin end)
+        for i in line:
+            col, row, parent = cols[i]
+            mids = []
+            head = []
+            width = pitch
+            for k, ((lib_id, prefix, value, a, b, kw), fl) in enumerate(col):
+                sym = sh.d.lib.get(lib_id)
+                native_v = len({p['x'] for p in sym.pins}) == 1
+                rot = 0 if native_v else 90
+                one = sym.pins[0]
+                if (rotate(one['x'], one['y'], rot)[1] > 0) != fl:      # pin 1 up, unless flipped
+                    rot = (rot + 180) % 360
+                ta = 90 if rot in (90, 270) else 0
+                just = None if ta else 'left' if rot == 0 else 'right'      # KiCad mirrors the text of a symbol turned over
+                text = ((2.3, -1.3, ta, just), (2.3, 1.3, ta, just))
+                if ta:      # rotated symbols: centred text to the right of the body
+                    w = max(len(value), 3) * CHAR / 2
+                    text = ((2.3 + 1.5, -1.3, ta, None), (2.3 + w, 1.3, ta, None))
+                nets = {sym.pins[0]['num']: a, sym.pins[1]['num']: b}
+
+                def hook(pt, d, net, k=k, col=col, parent=parent):
+                    if d[1] < 0 and k == 0 and parent is None:
+                        top.hook(pt, d, net)
+                    elif d[1] < 0 and k == 0:
+                        head.append(pt)
+                    elif d[1] > 0 and k == len(col) - 1:
+                        bot.hook(pt, d, net)
+                    else:
+                        mids.append((pt, net))
+                    return STUB
+                sh.part(lib_id, prefix, value, snap(cx, 2.54), cy + (row + k) * STACK, nets, rot=rot, text=text,
+                        hook=hook, **kw)
+            mids.sort(key=lambda m: m[0][1])
+            drawn[i] = (snap(cx, 2.54), mids, head[0] if head else None)
+            net = ends(col)[0]
+            named = lambda n, pins: sh.d.pin_count.get(n, pins + 1) > pins      # more pins elsewhere: name the net
+            for m in range(len(mids) // 2):         # a label beside the wire between two parts
+                if (i, row + m + 1) not in kids and named(mids[2 * m][1], 2):
+                    width = max(width, snap(sh.label_len(mids[2 * m][1]) + 5.08, 2.54))
+            if parent is not None and kids[parent, row][-1] == i and named(net, 2 + len(kids[parent, row])):
+                width = max(width, snap(sh.label_len(net) + 5.08, 2.54))        # the label at the end of the tee
+            cx = snap(cx, 2.54) + width
+        for i in line:
+            px, mids, _ = drawn[i]
+            row = cols[i][1]
+            for m, ((p1, net), (p2, _)) in enumerate(zip(mids[0::2], mids[1::2])):
+                tee = kids.get((i, row + m + 1), [])
+                mid = snap((p1[1] + p2[1]) / 2, 1.27)
+                if not tee:
+                    sh.wire(p1, p2)
+                    if sh.d.pin_count.get(net, 3) > 2:
+                        sh.label(net, p1[0], mid, (1, 0))
+                    continue
+                yj = max(p1[1], min([mid] + [drawn[j][2][1] for j in tee]))
+                at = (p1[0], yj)
+                for a, b in ((p1, at), (at, p2)):
+                    if a != b:
+                        sh.wire(a, b)
+                sh.junction(*at)
+                for j in tee:
+                    pt = drawn[j][2]
+                    corner = (pt[0], yj)
+                    sh.wire(at, corner)
+                    if corner != pt:
+                        sh.wire(corner, pt)
+                    if j != tee[-1]:
+                        sh.junction(*corner)
+                    at = corner
+                if sh.d.pin_count.get(net, 3 + len(tee)) > 2 + len(tee):
+                    sh.label(net, at[0], at[1], (1, 0))
+        top.draw(sh)
+        bot.draw(sh)
+        widest = max(widest, cx - x - 2.54)
+        total_h = (cy - y) + (depth - 1) * STACK + 5.08 + STUB + bot.room + max(length(n) for n in downs) + 2.54
+    return widest, total_h
 
 
 class Strip:
@@ -671,40 +1157,20 @@ class Strip:
         self.b = block
         self.parts = []
 
-    def draw(self, x, y):
-        sh = self.b.sh
-        total_h = 0
-        for start in range(0, len(self.parts), self.WRAP):
-            chunk = self.parts[start:start + self.WRAP]
-            up = max(self._len(p[3]) for p in chunk)
-            down = max(self._len(p[4]) for p in chunk)
-            cy = snap(y + total_h + up + STUB + 5.08, 2.54)
-            for i, (lib_id, prefix, value, a, b, kw) in enumerate(chunk):
-                sym = sh.d.lib.get(lib_id)
-                native_v = len({p['x'] for p in sym.pins}) == 1
-                rot = 0 if native_v else 90
-                one = sym.pins[0]
-                if rotate(one['x'], one['y'], rot)[1] > 0:      # pin 1 must be up
-                    rot = (rot + 180) % 360
-                ta = 90 if rot in (90, 270) else 0
-                text = ((2.3, -1.3, ta, None if ta else 'left'), (2.3, 1.3, ta, None if ta else 'left'))
-                if ta:      # rotated symbols: centred text to the right of the body
-                    w = max(len(value), 3) * CHAR / 2
-                    text = ((2.3 + 1.5, -1.3, ta, None), (2.3 + w, 1.3, ta, None))
-                nets = {sym.pins[0]['num']: a, sym.pins[1]['num']: b}
-                sh.part(lib_id, prefix, value, snap(x + 2.54 + i * self.PITCH, 2.54), cy, nets, rot=rot, text=text, **kw)
-            total_h = (cy - y) + 5.08 + STUB + down + 2.54
-        return min(len(self.parts), self.WRAP) * self.PITCH, total_h
+    def fix(self, sh):
+        self.todo = [fixed(sh, p) for p in self.parts]
+        return [p[-1]['ref'] for p in self.todo]
 
-    def _len(self, net):
-        if net in POWER_SYMBOLS:
-            return 6
-        return self.b.sh.label_len(net)
+    def draw(self, x, y):
+        return draw_strip(self.b.sh, self.todo, x, y, self.PITCH, self.WRAP) if self.todo else (0, 0)
 
 
 class Note:
     def __init__(self, block, text):
         self.b, self.text = block, text
+
+    def fix(self, sh):
+        return []
 
     def draw(self, x, y):
         self.b.sh.text(self.text, x, y)
@@ -716,6 +1182,9 @@ class Gap:
     def __init__(self, block, h):
         self.h = h
 
+    def fix(self, sh):
+        return []
+
     def draw(self, x, y):
         return 0, self.h
 
@@ -726,8 +1195,11 @@ class RefGap:
     def __init__(self, block, prefix):
         self.b, self.prefix = block, prefix
 
+    def fix(self, sh):
+        sh.d.ref(self.prefix)
+        return []
+
     def draw(self, x, y):
-        self.b.sh.d.ref(self.prefix)
         return 0, 0
 
 

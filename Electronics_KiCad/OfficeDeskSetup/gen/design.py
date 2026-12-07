@@ -4,6 +4,12 @@ Run `python3 gen/make.py` to (re)write the .kicad_sch files. Changes belong here
 (or stop using the generator once the schematic is edited by hand in KiCad).
 """
 from schgen import NC
+import schgen
+
+# Positive supply nets besides +3V3 and +5V: a two-pin part with one pin on one of them is drawn upright, the supply
+# up (a pull-up). Not the rails behind a series resistor (BQ_VDD, AHT_VDD): that resistor is drawn flat.
+schgen.SUPPLY |= {'VBUS_PD', 'VBUS_PROG', 'CHG_VBUS', 'CHG_PMID', 'CHG_SYS', 'BAT_P', 'VBUS_SW', 'V_BUS', 'V_SERVO',
+                  'V_DXL', 'DC_12V', 'V_SOL', 'CHG_REGN', 'HUB_3V3', 'HX_AVDD', 'MH_VCC', 'BQ_AVDD'}
 
 REV = '0.2'
 DATE = '2026-12-06'
