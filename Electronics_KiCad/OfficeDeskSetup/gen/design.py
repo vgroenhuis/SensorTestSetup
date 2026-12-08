@@ -66,7 +66,9 @@ FP_LCSC = {
     header(3): 'C49257', header(4): 'C42431808', header(5): 'C32713271', header(9): 'C27985193',
     'Connector_PinHeader_2.54mm:PinHeader_2x04_P2.54mm_Vertical': 'C32713277',
     'Connector_PinHeader_2.54mm:PinHeader_2x05_P2.54mm_Vertical': 'C32713278',
-    socket(4): 'C2718488', socket(8): 'C27438',
+    socket(2): 'C49661', socket(3): 'C146243', socket(4): 'C2718488', socket(8): 'C27438',
+    'Connector_PinSocket_2.54mm:PinSocket_2x04_P2.54mm_Vertical': 'C2977588',
+    'Connector_PinHeader_2.54mm:PinHeader_2x08_P2.54mm_Vertical': 'C68234',       # the four above: stock checked 2026-12-08
     FP['PH2']: 'C131337', FP['PH4']: 'C131334', FP['PH6']: 'C131342',     # JST B2B/B4B/B6B-PH-K-S
     FP['SCREW2']: 'C8465',                                     # WJ500V-5.08-2P screw terminal
     FP['BTN']: 'C318884',                                      # XKB TS-1187A-B-A-B, 5.1 x 5.1 mm tact switch

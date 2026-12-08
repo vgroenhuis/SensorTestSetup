@@ -7584,6 +7584,15 @@
 				(font (size 1.27 1.27))
 			)
 		)
+		(property "LCSC" "C49661"
+			(at 421.64 300.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
 		(pin "1"
 			(uuid "354e781a-a2f8-5798-9b0a-3593917d0469")
 		)

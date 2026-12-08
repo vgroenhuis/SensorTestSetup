@@ -13,7 +13,9 @@ hand), as a command:
 
     "C:/Program Files/KiCad/10.0/bin/python.exe" gen/planevias.py OfficeDeskSetup.kicad_pcb [--pitch 5]
 
-It adds the vias, refills the zones with kicad-cli and saves the board; the project file is left as it was.
+It adds the vias, then islands() adds one in every piece of pour that the grid left without a tie (--islands: only
+those, on a board that has its grid), refills the zones with kicad-cli and saves the board; the project file is left
+as it was.
 """
 import math
 
@@ -26,6 +28,7 @@ def disc(x, y, d):
     return pcbnew.SHAPE_SEGMENT(p, p, mm(d))
 
 OUTER = (pcbnew.F_Cu, pcbnew.B_Cu)
+INNER = 'inner'                             # Copper: the layers tag of a track on an inner layer
 CELL = 2.0                                  # mm, spatial index
 
 
@@ -50,6 +53,8 @@ class Copper:
             for layer in OUTER:
                 if t.IsOnLayer(layer):
                     self.add(t.GetEffectiveShape(layer), t.GetNetCode(), (layer,), hole=t.Type() == pcbnew.PCB_VIA_T)
+            if t.Type() != pcbnew.PCB_VIA_T and t.GetLayer() not in OUTER:      # tracks routed by hand on a plane layer
+                self.add(t.GetEffectiveShape(t.GetLayer()), t.GetNetCode(), (INNER,))
         for fp in board.GetFootprints():                    # board cutouts drawn in footprints (SK6812MINI-E)
             for g in fp.GraphicalItems():
                 if g.GetLayer() == pcbnew.Edge_Cuts:
@@ -661,7 +666,7 @@ def stitch(board, net, pitch=5.0, d=0.6, drill=0.3, clr=0.3, edge=1.5):
             p = pcbnew.VECTOR2I(mm(x), mm(y))
             if any(z.Outline().Collide(p, mm(d / 2 + clr)) for z in areas):
                 pass
-            elif cu.free(c, x, y, d / 2, -2, OUTER, clr, edge):   # -2: clears GND copper too, no via on a pad
+            elif cu.free(c, x, y, d / 2, -2, OUTER + (INNER,), clr, edge):   # -2: clears GND copper too, no via on a pad
                 add_via(board, cu, x, y, ni, d, drill).SetLocked(False)
                 n += 1
             x += pitch
@@ -669,24 +674,121 @@ def stitch(board, net, pitch=5.0, d=0.6, drill=0.3, clr=0.3, edge=1.5):
     return n
 
 
+def islands(board, net, d=0.6, drill=0.3, clr=0.2, edge=1.0, min_area=1.0, step=0.25, apart=10.0):
+    """A via in every piece of the `net` pours on F.Cu and B.Cu that the fill throws away because nothing ties it
+    to the net (copper boxed in by tracks, between the stitch() grid points), so the piece stays. The pieces are
+    found by filling twice, with and without island removal. One via nearest the middle of a piece of at least
+    min_area mm2, and more every `apart` mm in a long one; a piece too narrow for a via stays empty. Run it again
+    until it adds none: a via also ties the piece above or below it. Returns the ids of the new vias."""
+    zones = [z for z in board.Zones() if z.GetNetname() == net and not z.GetIsRuleArea()]
+    filler = pcbnew.ZONE_FILLER(board)
+
+    def fills():
+        out = {}
+        for z in zones:
+            for l in z.GetLayerSet().Seq():
+                if l in OUTER:
+                    out.setdefault(l, pcbnew.SHAPE_POLY_SET()).BooleanAdd(pcbnew.SHAPE_POLY_SET(z.GetFilledPolysList(l)))
+        return out
+    modes = [z.GetIslandRemovalMode() for z in zones]
+    filler.Fill(board.Zones())
+    kept = fills()
+    for z in zones:
+        z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_NEVER)
+    filler.Fill(board.Zones())
+    full = fills()
+    for z, m in zip(zones, modes):
+        z.SetIslandRemovalMode(m)
+    cu = Copper(board)
+    areas = list(board.Zones()) + [z for f in board.GetFootprints() for z in f.Zones()]
+    areas = [z for z in areas if z.GetIsRuleArea() and (z.GetDoNotAllowVias() or z.GetDoNotAllowZoneFills())]
+    ni = board.FindNet(net)
+    pieces = []
+    for l in full:
+        lost = pcbnew.SHAPE_POLY_SET(full[l])
+        lost.BooleanSubtract(kept[l])
+        for i in range(lost.OutlineCount()):
+            if lost.Outline(i).Area() / 1e12 >= min_area:
+                pieces.append((lost.Outline(i).Area(), lost, i))
+    pieces.sort(key=lambda p: -p[0])
+    new = []
+    for _, poly, i in pieces:
+        bb = poly.Outline(i).BBox()
+        cx, cy = pcbnew.ToMM(bb.GetCenter().x), pcbnew.ToMM(bb.GetCenter().y)
+        spots = []
+        y = pcbnew.ToMM(bb.GetY())
+        while y <= pcbnew.ToMM(bb.GetBottom()):
+            x = pcbnew.ToMM(bb.GetX())
+            while x <= pcbnew.ToMM(bb.GetRight()):
+                if poly.Contains(pcbnew.VECTOR2I(mm(x), mm(y)), i):
+                    spots.append((math.hypot(x - cx, y - cy), x, y))
+                x += step
+            y += step
+        placed = []
+        for _, x, y in sorted(spots):
+            if any(math.hypot(x - px, y - py) < apart for px, py in placed):
+                continue
+            p = pcbnew.VECTOR2I(mm(x), mm(y))
+            if any(z.Outline().Collide(p, mm(d / 2 + clr)) for z in areas):
+                continue
+            if cu.free(disc(x, y, d), x, y, d / 2, -2, OUTER + (INNER,), clr, edge):
+                v = add_via(board, cu, x, y, ni, d, drill)
+                v.SetLocked(False)
+                new.append(v.m_Uuid.AsString())
+                placed.append((x, y))
+    return new
+
+
 def main():
     import argparse
+    import json
     import os
     import subprocess
     import sys
     ap = argparse.ArgumentParser(description='Add GND stitching vias to a fully routed board.')
     ap.add_argument('pcb')
     ap.add_argument('--pitch', type=float, default=5.0)
+    ap.add_argument('--islands', action='store_true', help='only the vias in pour islands, no new grid')
     args = ap.parse_args()
     base = os.path.splitext(args.pcb)[0]
     keep = {f: open(f, encoding='utf-8').read() for f in (base + '.kicad_pro', base + '.kicad_prl') if os.path.exists(f)}
     board = pcbnew.LoadBoard(args.pcb)
-    print('GND stitching vias: %d' % stitch(board, 'GND', args.pitch))
-    pcbnew.SaveBoard(args.pcb, board)
     cli = os.path.join(os.path.dirname(sys.executable), 'kicad-cli.exe' if os.name == 'nt' else 'kicad-cli')
-    subprocess.run([cli, 'pcb', 'drc', '--refill-zones', '--save-board', '-o', base + '-stitch-drc.rpt', args.pcb],
-                   check=True, stdout=subprocess.DEVNULL)
-    os.remove(base + '-stitch-drc.rpt')
+    rpt = base + '-stitch-drc.json'
+
+    def refill():
+        """Save, refill with kicad-cli, load again; returns the ids of the items in DRC errors a via can cause."""
+        pcbnew.SaveBoard(args.pcb, board)
+        subprocess.run([cli, 'pcb', 'drc', '--refill-zones', '--save-board', '--format', 'json', '--severity-all',
+                        '-o', rpt, args.pcb], check=True, stdout=subprocess.DEVNULL)
+        with open(rpt, encoding='utf-8') as f:
+            d = json.load(f)
+        os.remove(rpt)
+        bad = {i['uuid'] for v in d['violations'] for i in v['items']
+               if v['type'] in ('clearance', 'shorting_items', 'hole_clearance', 'hole_to_hole', 'via_dangling')}
+        return bad | {i['uuid'] for v in d.get('unconnected_items', ()) for i in v['items']}
+
+    if not args.islands:
+        print('GND stitching vias: %d' % stitch(board, 'GND', args.pitch))
+    new = set()
+    for k in range(4):                           # a via ties the pieces on both layers: until none is added
+        ids = islands(board, 'GND')
+        new.update(ids)
+        print('GND vias in pour islands, round %d: %d' % (k + 1, len(ids)))
+        if not ids:
+            break
+    for k in range(3):                           # vias that tie nothing after all (no plane there), or sit too close
+        bad = refill() & new
+        board = pcbnew.LoadBoard(args.pcb)
+        if not bad:
+            break
+        for t in [t for t in board.GetTracks() if t.m_Uuid.AsString() in bad]:
+            board.Remove(t)
+        new -= bad
+        print('island vias taken out again (DRC): %d' % len(bad))
+    else:
+        refill()
+    print('GND vias in pour islands: %d' % len(new))
     for f, text in keep.items():                 # SaveBoard rewrites the project file and drops its schematic sections
         open(f, 'w', encoding='utf-8').write(text)
 

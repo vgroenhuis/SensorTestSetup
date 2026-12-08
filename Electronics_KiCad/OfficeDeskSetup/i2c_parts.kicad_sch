@@ -8936,6 +8936,15 @@
 				(font (size 1.27 1.27))
 			)
 		)
+		(property "LCSC" "C146243"
+			(at 414.02 288.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
 		(pin "1"
 			(uuid "747e5bdb-eed7-559b-837a-2d6b8c3dcb32")
 		)
@@ -13939,6 +13948,15 @@
 			)
 		)
 		(property "Description" "Generic connector, double row, 02x08, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 525.78 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "LCSC" "C68234"
 			(at 525.78 36.83 0)
 			(hide yes)
 			(show_name no)
@@ -27124,6 +27142,15 @@
 			)
 		)
 		(property "Description" "Generic connector, double row, 02x04, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 226.06 31.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "LCSC" "C2977588"
 			(at 226.06 31.75 0)
 			(hide yes)
 			(show_name no)
