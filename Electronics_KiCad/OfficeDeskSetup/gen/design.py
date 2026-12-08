@@ -120,12 +120,12 @@ def part_lcsc(kind, value):
     return PASSIVES.get(kind, {}).get(value)
 
 
-def two(b, kind, value, a, c, strip=False, fp=None, lcsc=None, dnp=False):
+def two(b, kind, value, a, c, strip=False, fp=None, lcsc=None, dnp=False, ref=None):
     sym, prefix, default = TWO[kind]
     if lcsc is None:
         lcsc = part_lcsc(kind, value)
     (b.strip if strip else b.row)(sym, prefix, value + (' DNP' if dnp else ''), a, c,
-                                  fields=fields(default if fp is None else fp, lcsc), dnp=dnp)
+                                  fields=fields(default if fp is None else fp, lcsc), dnp=dnp, **({'ref': ref} if ref else {}))
 
 
 def R(b, value, a, c, **kw):
@@ -159,9 +159,9 @@ def conn(b, value, nets, fp, prefix='J', lcsc=None, mounting=False, flow=False, 
     b.ic(lib % n, prefix, value, table, flow=flow, fields=fields(fp, lcsc), **({'ref': ref} if ref else {}))
 
 
-def esd(b, line1, line2, rail='+3V3'):
+def esd(b, line1, line2, rail='+3V3', ref=None):
     b.ic('Power_Protection:USBLC6-2SC6', 'U', 'USBLC6-2SC6', {'1': line1, '6': line1, '3': line2, '4': line2, '5': rail, '2': 'GND'},
-         flow=True, fields=fields('Package_TO_SOT_SMD:SOT-23-6', 'C2827654'))
+         flow=True, fields=fields('Package_TO_SOT_SMD:SOT-23-6', 'C2827654'), **({'ref': ref} if ref else {}))
 
 
 def qwiic(b, name, sda, scl):
@@ -812,11 +812,11 @@ def i2c_parts(d, X):
         R(b, '220R', 'PWM%d' % i, 'PWM%d_H' % i)
     conn(b, 'PWM 9-15', ['+5V', 'GND'] + ['PWM%d_H' % i for i in range(9, 16)], header(9))
 
-    b = sh.block('TCA9548A (0x71): pressure sensors on ch 0-3, Qwiic on ch 4')
+    b = sh.block('TCA9548A (0x71): pressure sensors on ch 0-3, Qwiic on ch 4, AS5600 headers on ch 5-6')
     nets = {'VCC': '+3V3', 'GND': 'GND', 'SCL': 'I2C_SCL', 'SDA': 'I2C_SDA', 'A0': '+3V3', 'A1': 'GND', 'A2': 'GND', '~{RESET}': 'TCA_RESET'}
     for i in range(8):
-        nets['SD%d' % i] = 'MUX%d_SDA' % i if i < 5 else NC       # ch 5-7 unused (ch 5's Qwiic went, 2026-12-05)
-        nets['SC%d' % i] = 'MUX%d_SCL' % i if i < 5 else NC
+        nets['SD%d' % i] = 'MUX%d_SDA' % i if i < 7 else NC       # ch 7 unused
+        nets['SC%d' % i] = 'MUX%d_SCL' % i if i < 7 else NC
     b.ic('Interface_Expansion:TCA9548APWR', 'U', 'TCA9548APWR', nets, fields=fields(FP['TSSOP24'], 'C130026'))
     R(b, '10k', '+3V3', 'TCA_RESET')
     C(b, '100nF', '+3V3')
@@ -824,8 +824,11 @@ def i2c_parts(d, X):
     for i in range(5):
         R(b, '4.7k' if i < 4 else '10k', '+3V3', 'MUX%d_SDA' % i)
         R(b, '4.7k' if i < 4 else '10k', '+3V3', 'MUX%d_SCL' % i)
-    b.skip_ref('R')         # ch 5's pull-ups, its Qwiic and its ESD array were removed: the later references stay
+    b.skip_ref('R')         # ch 5's first pull-ups, its Qwiic and its ESD array were removed: the later references stay
     b.skip_ref('R')
+    for k, i in enumerate((5, 6)):      # added 2026-12-08 for two AS5600 modules: references after the last ones in use
+        R(b, '4.7k', '+3V3', 'MUX%d_SDA' % i, ref='R%d' % (147 + 2 * k))
+        R(b, '4.7k', '+3V3', 'MUX%d_SCL' % i, ref='R%d' % (148 + 2 * k))
     b.col()
     for i in range(4):
         b.ic(X['WF100DPZ'], 'U', 'WF100DPZ 10BG S6 DT', {'VDD': '+3V3', 'GND': 'GND', 'SDA': 'MUX%d_SDA' % i, 'SCL': 'MUX%d_SCL' % i},
@@ -838,6 +841,11 @@ def i2c_parts(d, X):
     b.skip_ref('J')
     esd(b, 'MUX4_SDA', 'MUX4_SCL')
     b.skip_ref('U')
+    b.col()
+    for k, i in enumerate((5, 6)):      # AS5600 module (0x36) with a 1x4 male plug: GND, 3.3 V, SDA, SCL
+        conn(b, 'AS5600 ch %d' % i, ['GND', '+3V3', 'MUX%d_SDA' % i, 'MUX%d_SCL' % i], socket(4), flow=True, ref='J%d' % (42 + k))
+        esd(b, 'MUX%d_SDA' % i, 'MUX%d_SCL' % i, ref='U%d' % (49 + k))
+    b.note('AS5600: fixed address 0x36, one module per channel.')
 
 
 # ---------------------------------------------------------------------------------------------
@@ -1013,7 +1021,7 @@ Sheets
   3  Power switch, V_BUS (eFuse, INA226), 3.3 V, 5 V, V_SERVO, V_DXL
   4  ESP32-C5 'main': Wi-Fi, web, TFT, SPI, main I2C bus
   5  ESP32-C5 'io': motors, encoders, Dynamixel, VL53L7CX on its own I2C bus
-  6  Main I2C bus: MCP23017 (LEDs, buttons, toggle switches), PCA9685 (servos, buzzer), TCA9548 (pressure, Qwiic)
+  6  Main I2C bus: MCP23017 (LEDs, buttons, toggle switches), PCA9685 (servos, buzzer), TCA9548 (pressure, Qwiic, AS5600 headers)
   7  Sensors: MCP3008, ADS1115, IMU, AHT20, VEML7700, AS5600, HX711, HC-SR04, IR reflective, MH socket
   8  Audio: 2x MAX98357A stereo I2S amplifier, MSM261S4030H0R I2S microphone (ESP 'main' GPIO10/11/12/24)
 
@@ -1021,7 +1029,7 @@ Nets that cross sheets have global labels; power rails: GND, +3V3, +5V (symbols)
 
 Main I2C bus (ESP 'main' GPIO2/3): 0x08 HUSB238, 0x10 VEML7700, 0x20 MCP23017, 0x36 AS5600, 0x38 AHT20, 0x40 INA226,
 0x41 PCA9685, 0x48 ADS1115, 0x6A LSM6DS3TR-C, 0x6B BQ25792, 0x71 TCA9548A (0x70 kept free: PCA9685 All-Call).
-Behind the TCA9548A: 0x6D WF100DPZ on ch 0-3; ch 4 Qwiic; ch 5-7 unused. I2C 2 (ESP 'io' GPIO2/3): 0x29 VL53L7CX
+Behind the TCA9548A: 0x6D WF100DPZ on ch 0-3; ch 4 Qwiic; 0x36 AS5600 modules on the headers of ch 5 and 6; ch 7 unused. I2C 2 (ESP 'io' GPIO2/3): 0x29 VL53L7CX
 + Qwiic. Qwiic: 3 in all (main bus, TCA ch 4, I2C 2).
 
 The files are written by gen/make.py from gen/design.py. Values and pin numbers marked "verify" (see SCHEMATIC_NOTES.md)
