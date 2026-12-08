@@ -3662,8 +3662,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "834ede6c-1b98-5967-9cd7-970215dd8909")
-		(property "Reference" "#PWR180"
+		(uuid "c831957e-556c-5c60-9ca9-1250cbcf7815")
+		(property "Reference" "#PWR177"
 			(at 58.42 85.09 0)
 			(hide yes)
 			(show_name no)
@@ -3708,12 +3708,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "2758636f-f585-5217-b3f0-e49301dfdb4b")
+			(uuid "97cbfad1-b5d9-5f82-b66b-393db0287339")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR180")
+					(reference "#PWR177")
 					(unit 1)
 				)
 			)
@@ -3734,8 +3734,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "15759c5e-1d35-54a2-99f2-5b0908631bac")
-		(property "Reference" "#PWR181"
+		(uuid "7be10816-d44c-58b2-b71f-55b6aa865d1d")
+		(property "Reference" "#PWR178"
 			(at 58.42 31.75 0)
 			(hide yes)
 			(show_name no)
@@ -3780,12 +3780,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "5e31e9f5-a331-51d0-a80c-406d6e851672")
+			(uuid "de351b33-1235-5932-b3ef-1f979e88d0ea")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR181")
+					(reference "#PWR178")
 					(unit 1)
 				)
 			)
@@ -4560,10 +4560,18 @@
 		(stroke (width 0) (type default))
 		(uuid "2a3a02e5-b411-5869-931d-d0da2fe70e62")
 	)
+	(label "IO_BOOT"
+		(at 149.86 45.72 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left bottom)
+		)
+		(uuid "a7d18723-2a19-59dc-9865-1b7709ba8961")
+	)
 	(wire
 		(pts (xy 119.38 36.83) (xy 119.38 34.29))
 		(stroke (width 0) (type default))
-		(uuid "00b3f1bb-3533-5045-9fd8-72dd010aca74")
+		(uuid "0bef2c35-e851-5b06-ba59-f9df3439cee1")
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -4575,8 +4583,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "6e0a7f87-d3b8-5421-8404-bccc3935d55a")
-		(property "Reference" "#PWR182"
+		(uuid "b770380c-5312-592e-b5f1-21dcead71cb1")
+		(property "Reference" "#PWR179"
 			(at 119.38 34.29 0)
 			(hide yes)
 			(show_name no)
@@ -4621,12 +4629,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "9ae2d2c9-62e4-574a-84b0-c29bdd490d20")
+			(uuid "bfdb5222-062d-5063-8357-8bc6b2819a12")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR182")
+					(reference "#PWR179")
 					(unit 1)
 				)
 			)
@@ -4635,7 +4643,7 @@
 	(wire
 		(pts (xy 149.86 36.83) (xy 149.86 34.29))
 		(stroke (width 0) (type default))
-		(uuid "0bef2c35-e851-5b06-ba59-f9df3439cee1")
+		(uuid "d68611da-7e91-50dc-aec8-136fa01e1efc")
 	)
 	(label "MOT_STBY"
 		(at 149.86 34.29 90)
@@ -4643,12 +4651,12 @@
 			(font (size 1.27 1.27))
 			(justify left bottom)
 		)
-		(uuid "7c562f13-1063-5eb1-8c73-9cca3a7ee79e")
+		(uuid "d1fd65d1-e3b1-5a12-9e0c-8262e0ca16bb")
 	)
 	(wire
 		(pts (xy 119.38 57.15) (xy 119.38 59.69))
 		(stroke (width 0) (type default))
-		(uuid "b7f88bc1-15c8-5550-a841-e901fec03c80")
+		(uuid "341e5b0d-2311-58bc-8f74-7bf7a49226eb")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -4660,8 +4668,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "1b16c1f8-5abf-5c0a-9140-8716309e4bba")
-		(property "Reference" "#PWR183"
+		(uuid "834ede6c-1b98-5967-9cd7-970215dd8909")
+		(property "Reference" "#PWR180"
 			(at 119.38 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -4706,12 +4714,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "eeffcaa3-093f-5041-9c18-398a99ea9023")
+			(uuid "2758636f-f585-5217-b3f0-e49301dfdb4b")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR183")
+					(reference "#PWR180")
 					(unit 1)
 				)
 			)
@@ -4720,7 +4728,7 @@
 	(wire
 		(pts (xy 134.62 58.42) (xy 134.62 60.96))
 		(stroke (width 0) (type default))
-		(uuid "341e5b0d-2311-58bc-8f74-7bf7a49226eb")
+		(uuid "16631ab8-f7a2-5baa-bdc0-964eefbe68ee")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -4732,8 +4740,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "834894b7-d36e-5f4b-84bb-272220898690")
-		(property "Reference" "#PWR184"
+		(uuid "15759c5e-1d35-54a2-99f2-5b0908631bac")
+		(property "Reference" "#PWR181"
 			(at 134.62 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -4778,12 +4786,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "dd1b8d4f-8bbf-5ed8-8d0b-d836b775db8e")
+			(uuid "5e31e9f5-a331-51d0-a80c-406d6e851672")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR184")
+					(reference "#PWR181")
 					(unit 1)
 				)
 			)
@@ -4792,7 +4800,7 @@
 	(wire
 		(pts (xy 149.86 58.42) (xy 149.86 60.96))
 		(stroke (width 0) (type default))
-		(uuid "16631ab8-f7a2-5baa-bdc0-964eefbe68ee")
+		(uuid "76d85c50-9807-5bf3-ac08-cf8b5979218a")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -4804,8 +4812,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "ee148714-b9a2-5732-95e8-1fcc965a7024")
-		(property "Reference" "#PWR185"
+		(uuid "6e0a7f87-d3b8-5421-8404-bccc3935d55a")
+		(property "Reference" "#PWR182"
 			(at 149.86 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -4850,12 +4858,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "074a874e-5f49-5961-afa0-fb776733efe1")
+			(uuid "9ae2d2c9-62e4-574a-84b0-c29bdd490d20")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR185")
+					(reference "#PWR182")
 					(unit 1)
 				)
 			)
@@ -5024,7 +5032,7 @@
 	(wire
 		(pts (xy 119.38 80.01) (xy 119.38 77.47))
 		(stroke (width 0) (type default))
-		(uuid "76d85c50-9807-5bf3-ac08-cf8b5979218a")
+		(uuid "4895f501-de58-5aa1-b678-63d50f0d7b46")
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -5036,8 +5044,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "78b1b452-8f15-58d5-af30-aae3c977aa3c")
-		(property "Reference" "#PWR186"
+		(uuid "1b16c1f8-5abf-5c0a-9140-8716309e4bba")
+		(property "Reference" "#PWR183"
 			(at 119.38 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -5082,12 +5090,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "343cf009-8111-5b22-aa0b-0892f2c0b4e9")
+			(uuid "eeffcaa3-093f-5041-9c18-398a99ea9023")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR186")
+					(reference "#PWR183")
 					(unit 1)
 				)
 			)
@@ -5096,7 +5104,7 @@
 	(wire
 		(pts (xy 134.62 80.01) (xy 134.62 77.47))
 		(stroke (width 0) (type default))
-		(uuid "4895f501-de58-5aa1-b678-63d50f0d7b46")
+		(uuid "a24c2e07-3220-565d-be83-0268f81f5152")
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -5108,8 +5116,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "31a34975-fd99-568a-9389-0b0661420cc0")
-		(property "Reference" "#PWR187"
+		(uuid "834894b7-d36e-5f4b-84bb-272220898690")
+		(property "Reference" "#PWR184"
 			(at 134.62 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -5154,12 +5162,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "7a5105b4-d379-5a1d-9d40-d488ecb30c3d")
+			(uuid "dd1b8d4f-8bbf-5ed8-8d0b-d836b775db8e")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR187")
+					(reference "#PWR184")
 					(unit 1)
 				)
 			)
@@ -5168,7 +5176,7 @@
 	(wire
 		(pts (xy 119.38 87.63) (xy 119.38 90.17))
 		(stroke (width 0) (type default))
-		(uuid "a24c2e07-3220-565d-be83-0268f81f5152")
+		(uuid "837c788b-c27b-5c5b-b813-ffdbfd3b4576")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -5180,8 +5188,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "849bb3ff-0923-5496-a37d-212be433ee82")
-		(property "Reference" "#PWR188"
+		(uuid "ee148714-b9a2-5732-95e8-1fcc965a7024")
+		(property "Reference" "#PWR185"
 			(at 119.38 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -5226,12 +5234,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "d51308e6-7293-5470-8a30-a423ed3f5418")
+			(uuid "074a874e-5f49-5961-afa0-fb776733efe1")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR188")
+					(reference "#PWR185")
 					(unit 1)
 				)
 			)
@@ -5240,7 +5248,7 @@
 	(wire
 		(pts (xy 134.62 87.63) (xy 134.62 90.17))
 		(stroke (width 0) (type default))
-		(uuid "837c788b-c27b-5c5b-b813-ffdbfd3b4576")
+		(uuid "f8a5d9e4-e486-5a90-a12d-c5ed1bec98d7")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -5252,8 +5260,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "39967bdf-6eb3-56f2-9e6f-cac7c6395b8a")
-		(property "Reference" "#PWR189"
+		(uuid "78b1b452-8f15-58d5-af30-aae3c977aa3c")
+		(property "Reference" "#PWR186"
 			(at 134.62 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -5298,12 +5306,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "e801b602-4769-5019-b8be-5ac5ec3ed684")
+			(uuid "343cf009-8111-5b22-aa0b-0892f2c0b4e9")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR189")
+					(reference "#PWR186")
 					(unit 1)
 				)
 			)
@@ -5316,14 +5324,14 @@
 			(font (size 1.27 1.27))
 			(justify left top)
 		)
-		(uuid "b36bbb9c-4dd1-5f04-b0c4-53f3f1c86c37")
+		(uuid "93f73e70-7c16-5c6b-88f3-ef57d587b0ce")
 	)
 	(rectangle
 		(start 12.7 15.24)
 		(end 173.63 111.44)
 		(stroke (width 0.15) (type dash))
 		(fill (type none))
-		(uuid "dfee852c-f7e0-5e1b-9e60-43d42989d673")
+		(uuid "d3993d4f-12ca-577f-a79a-b27ecd851907")
 	)
 	(text "ESP32-C5 'io'"
 		(exclude_from_sim no)
@@ -5332,7 +5340,7 @@
 			(font (size 2 2) (bold yes))
 			(justify left top)
 		)
-		(uuid "b22d3248-8627-5809-a225-efa6360cb53d")
+		(uuid "2f7b2004-6c8f-5551-b464-1fb01d34edf5")
 	)
 	(symbol
 		(lib_id "Driver_Motor:TB6612FNG")
@@ -5483,7 +5491,7 @@
 	(wire
 		(pts (xy 281.94 52.07) (xy 284.48 52.07))
 		(stroke (width 0) (type default))
-		(uuid "bdb8beeb-4992-5b48-945d-b75c6079424a")
+		(uuid "c12e3fbc-74d9-5880-bace-900b840205a7")
 	)
 	(label "MOTA_P"
 		(at 284.48 52.07 0)
@@ -5491,12 +5499,12 @@
 			(font (size 1.27 1.27))
 			(justify left bottom)
 		)
-		(uuid "4a299a94-f7a6-58e5-a319-990752ff0541")
+		(uuid "8c7f4adf-bfe2-54e4-9ff6-16e1ef109b89")
 	)
 	(wire
 		(pts (xy 269.24 87.63) (xy 269.24 90.17))
 		(stroke (width 0) (type default))
-		(uuid "be149527-61e6-5bbf-b338-f45c5cff5cdd")
+		(uuid "4be510ec-4ed1-50d2-af81-d59f898c1d71")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -5508,8 +5516,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "08ccab3b-d44c-554e-a6b5-d2a72ad3b875")
-		(property "Reference" "#PWR190"
+		(uuid "31a34975-fd99-568a-9389-0b0661420cc0")
+		(property "Reference" "#PWR187"
 			(at 269.24 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -5554,12 +5562,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "77b764f0-6290-5272-8251-1322c5da866c")
+			(uuid "7a5105b4-d379-5a1d-9d40-d488ecb30c3d")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR190")
+					(reference "#PWR187")
 					(unit 1)
 				)
 			)
@@ -5568,7 +5576,7 @@
 	(wire
 		(pts (xy 281.94 57.15) (xy 284.48 57.15))
 		(stroke (width 0) (type default))
-		(uuid "4be510ec-4ed1-50d2-af81-d59f898c1d71")
+		(uuid "5850bf29-b5f7-5357-bc72-66aa3c2c3b52")
 	)
 	(label "MOTA_N"
 		(at 284.48 57.15 0)
@@ -5576,12 +5584,12 @@
 			(font (size 1.27 1.27))
 			(justify left bottom)
 		)
-		(uuid "62e5c1e4-b687-5cdb-a527-61f72273d57d")
+		(uuid "30bfa8fe-0d8c-5fe1-aa2f-477ce3e65fa8")
 	)
 	(wire
 		(pts (xy 281.94 69.85) (xy 284.48 69.85))
 		(stroke (width 0) (type default))
-		(uuid "6a542fee-f64f-5842-8cd1-887773abfcf1")
+		(uuid "dbd13839-9e10-511b-9c5b-e26a35666c4d")
 	)
 	(label "MOTB_N"
 		(at 284.48 69.85 0)
@@ -5589,12 +5597,12 @@
 			(font (size 1.27 1.27))
 			(justify left bottom)
 		)
-		(uuid "3a308bdb-587f-5253-b0af-cb58b37c9f26")
+		(uuid "1e2a3073-71fd-5a23-b454-11786c02c2d4")
 	)
 	(wire
 		(pts (xy 274.32 87.63) (xy 274.32 90.17))
 		(stroke (width 0) (type default))
-		(uuid "a16c6e00-6956-5513-9f55-f083758e320f")
+		(uuid "cdb4470d-e8d3-5fb0-9585-2969aed4e641")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -5606,8 +5614,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "490f0d79-2020-56c8-bfbd-d52db98eaa9f")
-		(property "Reference" "#PWR191"
+		(uuid "849bb3ff-0923-5496-a37d-212be433ee82")
+		(property "Reference" "#PWR188"
 			(at 274.32 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -5652,12 +5660,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "6ce7a605-9b46-557a-931c-24514c181eca")
+			(uuid "d51308e6-7293-5470-8a30-a423ed3f5418")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR191")
+					(reference "#PWR188")
 					(unit 1)
 				)
 			)
@@ -5666,7 +5674,7 @@
 	(wire
 		(pts (xy 281.94 64.77) (xy 284.48 64.77))
 		(stroke (width 0) (type default))
-		(uuid "cdb4470d-e8d3-5fb0-9585-2969aed4e641")
+		(uuid "616d6dd4-e54b-507f-93e0-5e2ade58f192")
 	)
 	(label "MOTB_P"
 		(at 284.48 64.77 0)
@@ -5674,12 +5682,12 @@
 			(font (size 1.27 1.27))
 			(justify left bottom)
 		)
-		(uuid "701d31c1-ef60-51c1-b9b9-d07f73c95eb1")
+		(uuid "15b60b0a-c77f-574b-b05f-2019ae7ab750")
 	)
 	(wire
 		(pts (xy 271.78 36.83) (xy 271.78 34.29))
 		(stroke (width 0) (type default))
-		(uuid "2f3b0feb-38b3-576a-8c7c-1835cc395b1e")
+		(uuid "c8253289-b2bb-5138-9746-1b3b43d229f6")
 	)
 	(global_label "V_BUS"
 		(shape passive)
@@ -5689,7 +5697,7 @@
 			(font (size 1 1))
 			(justify left)
 		)
-		(uuid "5e0d66cb-63c3-5527-8ac2-052c97386850")
+		(uuid "bc7155b4-5454-54f5-b5e3-2790d0aead9c")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 271.78 34.29 0)
 			(hide yes)
@@ -5703,7 +5711,7 @@
 	(wire
 		(pts (xy 274.32 36.83) (xy 274.32 34.29))
 		(stroke (width 0) (type default))
-		(uuid "361e8097-8d02-53bf-bc90-77474a9337ef")
+		(uuid "d6242da6-239a-5053-8ddd-04d1f815b76a")
 	)
 	(global_label "V_BUS"
 		(shape passive)
@@ -5713,7 +5721,7 @@
 			(font (size 1 1))
 			(justify left)
 		)
-		(uuid "3abbf39f-25f4-5c20-8455-27e5b4742e08")
+		(uuid "e4f7f132-b75c-54e7-a62b-705f0ff398b3")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 274.32 34.29 0)
 			(hide yes)
@@ -5727,7 +5735,7 @@
 	(wire
 		(pts (xy 259.08 87.63) (xy 259.08 90.17))
 		(stroke (width 0) (type default))
-		(uuid "114b2973-5927-5b3a-abd2-90e65b42348a")
+		(uuid "7e9cda4a-a4cf-5a10-bd04-d068e3fc967e")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -5739,8 +5747,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "d2b71770-1f2d-5d01-a976-1b8968f3ea3e")
-		(property "Reference" "#PWR192"
+		(uuid "39967bdf-6eb3-56f2-9e6f-cac7c6395b8a")
+		(property "Reference" "#PWR189"
 			(at 259.08 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -5785,12 +5793,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "f0426ef6-b286-5642-9cfc-272f46206416")
+			(uuid "e801b602-4769-5019-b8be-5ac5ec3ed684")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR192")
+					(reference "#PWR189")
 					(unit 1)
 				)
 			)
@@ -5799,7 +5807,7 @@
 	(wire
 		(pts (xy 251.46 52.07) (xy 248.92 52.07))
 		(stroke (width 0) (type default))
-		(uuid "7e9cda4a-a4cf-5a10-bd04-d068e3fc967e")
+		(uuid "ecf855de-775f-5eb2-b999-07aba398e836")
 	)
 	(label "MOT_STBY"
 		(at 248.92 52.07 180)
@@ -5807,12 +5815,12 @@
 			(font (size 1.27 1.27))
 			(justify right bottom)
 		)
-		(uuid "50ea1424-5916-5f28-821e-de6004eaa7b3")
+		(uuid "fca5606d-7b60-5752-b190-1d3bf9e786c0")
 	)
 	(wire
 		(pts (xy 259.08 36.83) (xy 259.08 34.29))
 		(stroke (width 0) (type default))
-		(uuid "80ac6626-f18f-55a3-9d5d-f6a608152713")
+		(uuid "9a3f9a67-ac1a-57a1-80b9-03e0ccc794bd")
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -5824,8 +5832,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "c0e7d6a1-97f4-5918-8074-003a741f987f")
-		(property "Reference" "#PWR193"
+		(uuid "08ccab3b-d44c-554e-a6b5-d2a72ad3b875")
+		(property "Reference" "#PWR190"
 			(at 259.08 34.29 0)
 			(hide yes)
 			(show_name no)
@@ -5870,12 +5878,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "2fbc5703-f009-5e62-bd8e-9b1edabdb2f5")
+			(uuid "77b764f0-6290-5272-8251-1322c5da866c")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR193")
+					(reference "#PWR190")
 					(unit 1)
 				)
 			)
@@ -5884,7 +5892,7 @@
 	(wire
 		(pts (xy 269.24 36.83) (xy 269.24 34.29))
 		(stroke (width 0) (type default))
-		(uuid "9a3f9a67-ac1a-57a1-80b9-03e0ccc794bd")
+		(uuid "6d173be3-a3ab-53fe-8877-9c6fe4949616")
 	)
 	(global_label "V_BUS"
 		(shape passive)
@@ -5894,7 +5902,7 @@
 			(font (size 1 1))
 			(justify left)
 		)
-		(uuid "4fc1f948-96a4-5b33-9349-f28d2abb0a46")
+		(uuid "03ac2a34-3dbb-544e-943f-b576c7f0120a")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 269.24 34.29 0)
 			(hide yes)
@@ -5911,7 +5919,7 @@
 			(font (size 1.27 1.27))
 			(justify right bottom)
 		)
-		(uuid "d1246d38-5baa-5eab-a1d5-903720ce15d7")
+		(uuid "d5085a52-732d-571e-97c6-941c24d1cb21")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -5996,12 +6004,12 @@
 	(wire
 		(pts (xy 236.22 72.39) (xy 236.22 74.93))
 		(stroke (width 0) (type default))
-		(uuid "be45c617-4a4f-55a2-bf8c-8fe7e6d0b0f1")
+		(uuid "13399693-90be-5942-99e9-1fe92a72d373")
 	)
 	(wire
 		(pts (xy 236.22 82.55) (xy 236.22 85.09))
 		(stroke (width 0) (type default))
-		(uuid "13399693-90be-5942-99e9-1fe92a72d373")
+		(uuid "1cda5850-e841-5d15-9fe8-2d532c25345d")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -6013,8 +6021,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "ffce7429-0733-5af0-ae8d-c3e671173bea")
-		(property "Reference" "#PWR194"
+		(uuid "490f0d79-2020-56c8-bfbd-d52db98eaa9f")
+		(property "Reference" "#PWR191"
 			(at 236.22 85.09 0)
 			(hide yes)
 			(show_name no)
@@ -6059,12 +6067,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "c7336604-2b74-5766-b2f2-997e1bab3707")
+			(uuid "6ce7a605-9b46-557a-931c-24514c181eca")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR194")
+					(reference "#PWR191")
 					(unit 1)
 				)
 			)
@@ -6073,7 +6081,7 @@
 	(wire
 		(pts (xy 251.46 72.39) (xy 236.22 72.39))
 		(stroke (width 0) (type default))
-		(uuid "1cda5850-e841-5d15-9fe8-2d532c25345d")
+		(uuid "f38cb031-14a1-583f-9764-b597aab37193")
 	)
 	(label "MOT_BIN1"
 		(at 250.19 69.85 180)
@@ -6081,7 +6089,7 @@
 			(font (size 1.27 1.27))
 			(justify right bottom)
 		)
-		(uuid "34f591ff-c12f-5ba0-81bc-7ed546025da1")
+		(uuid "c82423f2-2466-5974-adc8-3242d05083ae")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -6166,12 +6174,12 @@
 	(wire
 		(pts (xy 226.06 69.85) (xy 226.06 72.39))
 		(stroke (width 0) (type default))
-		(uuid "f18889f5-6786-5d47-8ca7-88face04c334")
+		(uuid "3a7b06f8-3273-5362-adf8-86537acc9c99")
 	)
 	(wire
 		(pts (xy 226.06 80.01) (xy 226.06 82.55))
 		(stroke (width 0) (type default))
-		(uuid "3a7b06f8-3273-5362-adf8-86537acc9c99")
+		(uuid "d97d930a-70be-5242-a98a-bb5e7955bf00")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -6183,8 +6191,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "cd02acfe-a662-503c-960c-15d1d29d322f")
-		(property "Reference" "#PWR195"
+		(uuid "d2b71770-1f2d-5d01-a976-1b8968f3ea3e")
+		(property "Reference" "#PWR192"
 			(at 226.06 82.55 0)
 			(hide yes)
 			(show_name no)
@@ -6229,12 +6237,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "9c7d3dfe-81a3-5a79-be15-7fe3a7c568b4")
+			(uuid "f0426ef6-b286-5642-9cfc-272f46206416")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR195")
+					(reference "#PWR192")
 					(unit 1)
 				)
 			)
@@ -6243,7 +6251,7 @@
 	(wire
 		(pts (xy 251.46 69.85) (xy 226.06 69.85))
 		(stroke (width 0) (type default))
-		(uuid "d97d930a-70be-5242-a98a-bb5e7955bf00")
+		(uuid "c60b8e79-527e-51bb-9a5b-672928744663")
 	)
 	(label "MOT_AIN2"
 		(at 250.19 67.31 180)
@@ -6251,7 +6259,7 @@
 			(font (size 1.27 1.27))
 			(justify right bottom)
 		)
-		(uuid "c2a61b7b-541f-56a5-a277-adf6c44bf6e7")
+		(uuid "cd1c22c9-f01c-5973-9f12-efdac9bbcc23")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -6336,12 +6344,12 @@
 	(wire
 		(pts (xy 215.9 67.31) (xy 215.9 69.85))
 		(stroke (width 0) (type default))
-		(uuid "0b8eb0e0-df39-571c-b8d7-d436b935a1c6")
+		(uuid "49966d60-6f58-53a5-9388-4ad6cf0130b0")
 	)
 	(wire
 		(pts (xy 215.9 77.47) (xy 215.9 80.01))
 		(stroke (width 0) (type default))
-		(uuid "49966d60-6f58-53a5-9388-4ad6cf0130b0")
+		(uuid "8fd4633a-d53d-59a6-b8d2-aabdaa7ef691")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -6353,8 +6361,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "f1c05d4a-d087-58c8-95e7-042b7b1dfbc7")
-		(property "Reference" "#PWR196"
+		(uuid "c0e7d6a1-97f4-5918-8074-003a741f987f")
+		(property "Reference" "#PWR193"
 			(at 215.9 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -6399,12 +6407,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "4106cbd8-3272-537f-a322-0db9e41cd2e1")
+			(uuid "2fbc5703-f009-5e62-bd8e-9b1edabdb2f5")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR196")
+					(reference "#PWR193")
 					(unit 1)
 				)
 			)
@@ -6413,7 +6421,7 @@
 	(wire
 		(pts (xy 251.46 67.31) (xy 215.9 67.31))
 		(stroke (width 0) (type default))
-		(uuid "8fd4633a-d53d-59a6-b8d2-aabdaa7ef691")
+		(uuid "d6a689d3-998b-5502-8924-184375c41ad9")
 	)
 	(label "MOT_AIN1"
 		(at 250.19 64.77 180)
@@ -6421,7 +6429,7 @@
 			(font (size 1.27 1.27))
 			(justify right bottom)
 		)
-		(uuid "fdd1a9bd-83bb-566e-962c-77ae6a4daa88")
+		(uuid "a6d69de9-d6d5-5209-9630-7508eb30cec4")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -6506,12 +6514,12 @@
 	(wire
 		(pts (xy 205.74 64.77) (xy 205.74 67.31))
 		(stroke (width 0) (type default))
-		(uuid "ea791e35-31a9-5b42-8414-c5a0a6efce5d")
+		(uuid "49c15fb2-239b-53f3-a07b-a6830ed0e104")
 	)
 	(wire
 		(pts (xy 205.74 74.93) (xy 205.74 77.47))
 		(stroke (width 0) (type default))
-		(uuid "49c15fb2-239b-53f3-a07b-a6830ed0e104")
+		(uuid "b216cb71-85fb-589d-beb9-f3d14f800ae2")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -6523,8 +6531,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "9ceef8d5-b8f6-51c8-91eb-f2878a4942e6")
-		(property "Reference" "#PWR197"
+		(uuid "ffce7429-0733-5af0-ae8d-c3e671173bea")
+		(property "Reference" "#PWR194"
 			(at 205.74 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -6569,12 +6577,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "339b1368-0f49-5e42-b980-73589b3b06c8")
+			(uuid "c7336604-2b74-5766-b2f2-997e1bab3707")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR197")
+					(reference "#PWR194")
 					(unit 1)
 				)
 			)
@@ -6583,7 +6591,7 @@
 	(wire
 		(pts (xy 251.46 64.77) (xy 205.74 64.77))
 		(stroke (width 0) (type default))
-		(uuid "b216cb71-85fb-589d-beb9-f3d14f800ae2")
+		(uuid "8ded1c20-ce79-5489-95e9-e0c11e9641c1")
 	)
 	(label "MOT_PWMB"
 		(at 250.19 59.69 180)
@@ -6591,7 +6599,7 @@
 			(font (size 1.27 1.27))
 			(justify right bottom)
 		)
-		(uuid "e3f88837-5122-5df8-b2b4-1047bc2c8c08")
+		(uuid "8b92f072-2d0e-54f1-ae78-5ed728b2e0fd")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -6676,12 +6684,12 @@
 	(wire
 		(pts (xy 195.58 59.69) (xy 195.58 62.23))
 		(stroke (width 0) (type default))
-		(uuid "af13d307-3362-5379-9daf-781c063a0b95")
+		(uuid "1fe344f8-47d6-57d2-9099-7fda2e8c3bd6")
 	)
 	(wire
 		(pts (xy 195.58 69.85) (xy 195.58 72.39))
 		(stroke (width 0) (type default))
-		(uuid "1fe344f8-47d6-57d2-9099-7fda2e8c3bd6")
+		(uuid "b56d0888-634f-58bb-bf79-9a2e3e5d5448")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -6693,8 +6701,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "de8c8a52-81e7-5e81-a0b0-7ac9cc1fe3ae")
-		(property "Reference" "#PWR198"
+		(uuid "cd02acfe-a662-503c-960c-15d1d29d322f")
+		(property "Reference" "#PWR195"
 			(at 195.58 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -6739,12 +6747,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "11eaac92-5eb5-5c46-8637-3be1e330c09a")
+			(uuid "9c7d3dfe-81a3-5a79-be15-7fe3a7c568b4")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR198")
+					(reference "#PWR195")
 					(unit 1)
 				)
 			)
@@ -6753,7 +6761,7 @@
 	(wire
 		(pts (xy 251.46 59.69) (xy 195.58 59.69))
 		(stroke (width 0) (type default))
-		(uuid "b56d0888-634f-58bb-bf79-9a2e3e5d5448")
+		(uuid "6d6cee59-f785-5d9f-8d37-eaebe8bd60c5")
 	)
 	(label "MOT_PWMA"
 		(at 250.19 57.15 180)
@@ -6761,7 +6769,7 @@
 			(font (size 1.27 1.27))
 			(justify right bottom)
 		)
-		(uuid "b0007fb3-f161-5ecf-b2fb-8a4ab4d5aa0c")
+		(uuid "8c4787cb-ed29-555e-accf-de9c35042be6")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -6846,12 +6854,12 @@
 	(wire
 		(pts (xy 185.42 57.15) (xy 185.42 59.69))
 		(stroke (width 0) (type default))
-		(uuid "d722249c-84fd-52d7-8d07-a303dc9b8499")
+		(uuid "980781aa-6d3e-54be-b948-5843d287398a")
 	)
 	(wire
 		(pts (xy 185.42 67.31) (xy 185.42 69.85))
 		(stroke (width 0) (type default))
-		(uuid "980781aa-6d3e-54be-b948-5843d287398a")
+		(uuid "dbce37a6-0f53-5ee7-875b-9442e0e1ebf5")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -6863,8 +6871,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "f7a9e28b-32a4-580c-87c9-d2514d14df5d")
-		(property "Reference" "#PWR199"
+		(uuid "f1c05d4a-d087-58c8-95e7-042b7b1dfbc7")
+		(property "Reference" "#PWR196"
 			(at 185.42 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -6909,12 +6917,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "41087e21-dde0-5219-8603-125703c14fa3")
+			(uuid "4106cbd8-3272-537f-a322-0db9e41cd2e1")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR199")
+					(reference "#PWR196")
 					(unit 1)
 				)
 			)
@@ -6923,7 +6931,7 @@
 	(wire
 		(pts (xy 251.46 57.15) (xy 185.42 57.15))
 		(stroke (width 0) (type default))
-		(uuid "dbce37a6-0f53-5ee7-875b-9442e0e1ebf5")
+		(uuid "a9f258ee-4c51-53cb-a1ac-fc204a0453ba")
 	)
 	(symbol
 		(lib_id "Device:C_Polarized")
@@ -7248,12 +7256,12 @@
 	(wire
 		(pts (xy 304.8 36.83) (xy 304.8 34.29))
 		(stroke (width 0) (type default))
-		(uuid "a9f258ee-4c51-53cb-a1ac-fc204a0453ba")
+		(uuid "d0005530-048f-562f-8dd1-d81d9a76ac96")
 	)
 	(wire
 		(pts (xy 304.8 34.29) (xy 304.8 31.75))
 		(stroke (width 0) (type default))
-		(uuid "d0005530-048f-562f-8dd1-d81d9a76ac96")
+		(uuid "cecfecd3-776d-55dc-a920-ad752a7de431")
 	)
 	(global_label "V_BUS"
 		(shape passive)
@@ -7263,7 +7271,7 @@
 			(font (size 1 1))
 			(justify left)
 		)
-		(uuid "4e0def78-8fa0-5886-8598-5005138f5d8d")
+		(uuid "531b97a5-7bc2-58a7-be8a-05d6091c2ed3")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 304.8 31.75 0)
 			(hide yes)
@@ -7278,38 +7286,38 @@
 		(at 304.8 34.29)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "cb0c6838-7a49-573e-a1f1-3c48a83e5899")
+		(uuid "6c4198e0-ca41-5835-95ef-e11721857e0c")
 	)
 	(wire
 		(pts (xy 320.04 36.83) (xy 320.04 34.29))
 		(stroke (width 0) (type default))
-		(uuid "2b393be1-169e-5027-ab11-06f0ef47b1c6")
+		(uuid "d5d35c96-f95b-590c-ae53-93ad12ec1195")
 	)
 	(wire
 		(pts (xy 304.8 34.29) (xy 320.04 34.29))
 		(stroke (width 0) (type default))
-		(uuid "d5d35c96-f95b-590c-ae53-93ad12ec1195")
+		(uuid "5967524e-e573-57db-b98d-1111fe3ad328")
 	)
 	(junction
 		(at 320.04 34.29)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "18c8360c-0d05-5336-bd71-82d66bfdecf9")
+		(uuid "64fd38be-41eb-550d-ad3f-5f3cdb50096f")
 	)
 	(wire
 		(pts (xy 335.28 36.83) (xy 335.28 34.29))
 		(stroke (width 0) (type default))
-		(uuid "fc050009-140a-564c-8945-91e3bd9e01f5")
+		(uuid "22b8681e-b30a-59cb-940a-f1fe6d62e302")
 	)
 	(wire
 		(pts (xy 320.04 34.29) (xy 335.28 34.29))
 		(stroke (width 0) (type default))
-		(uuid "22b8681e-b30a-59cb-940a-f1fe6d62e302")
+		(uuid "0f5cdb87-e891-54e2-a4bf-4c3c0b96bbff")
 	)
 	(wire
 		(pts (xy 350.52 36.83) (xy 350.52 31.75))
 		(stroke (width 0) (type default))
-		(uuid "0f5cdb87-e891-54e2-a4bf-4c3c0b96bbff")
+		(uuid "eb8fcb92-bd2d-5591-92fb-14a27ff13133")
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -7321,8 +7329,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "6675dc65-49a7-5a50-8a2c-504a26b2ad2a")
-		(property "Reference" "#PWR200"
+		(uuid "9ceef8d5-b8f6-51c8-91eb-f2878a4942e6")
+		(property "Reference" "#PWR197"
 			(at 350.52 31.75 0)
 			(hide yes)
 			(show_name no)
@@ -7367,12 +7375,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "c761ea44-98d6-5f8e-8944-252ed0df1e0a")
+			(uuid "339b1368-0f49-5e42-b980-73589b3b06c8")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR200")
+					(reference "#PWR197")
 					(unit 1)
 				)
 			)
@@ -7381,7 +7389,7 @@
 	(wire
 		(pts (xy 304.8 44.45) (xy 304.8 46.99))
 		(stroke (width 0) (type default))
-		(uuid "eb8fcb92-bd2d-5591-92fb-14a27ff13133")
+		(uuid "f48edffb-105e-5ee7-99f6-f346e2b3a0e5")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -7393,8 +7401,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "6bfe2806-4b6f-5678-bf48-bede8fff70d2")
-		(property "Reference" "#PWR201"
+		(uuid "de8c8a52-81e7-5e81-a0b0-7ac9cc1fe3ae")
+		(property "Reference" "#PWR198"
 			(at 304.8 46.99 0)
 			(hide yes)
 			(show_name no)
@@ -7439,12 +7447,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "1b28c5cc-4cc5-58d7-b647-2768d49205b3")
+			(uuid "11eaac92-5eb5-5c46-8637-3be1e330c09a")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR201")
+					(reference "#PWR198")
 					(unit 1)
 				)
 			)
@@ -7453,7 +7461,7 @@
 	(wire
 		(pts (xy 320.04 44.45) (xy 320.04 46.99))
 		(stroke (width 0) (type default))
-		(uuid "f48edffb-105e-5ee7-99f6-f346e2b3a0e5")
+		(uuid "a5bbc5cd-06ee-5bab-ad11-08fa963c0912")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -7465,8 +7473,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "92841052-3d64-581a-b104-2a3f848f8a53")
-		(property "Reference" "#PWR202"
+		(uuid "f7a9e28b-32a4-580c-87c9-d2514d14df5d")
+		(property "Reference" "#PWR199"
 			(at 320.04 46.99 0)
 			(hide yes)
 			(show_name no)
@@ -7511,12 +7519,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "314d63de-827e-51ce-a5e9-14288ad2de3e")
+			(uuid "41087e21-dde0-5219-8603-125703c14fa3")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR202")
+					(reference "#PWR199")
 					(unit 1)
 				)
 			)
@@ -7525,7 +7533,7 @@
 	(wire
 		(pts (xy 335.28 44.45) (xy 335.28 46.99))
 		(stroke (width 0) (type default))
-		(uuid "a5bbc5cd-06ee-5bab-ad11-08fa963c0912")
+		(uuid "86bc459d-3d9e-54a6-9d72-8be748d4e7a4")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -7537,8 +7545,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "73a21648-a6cc-5d42-9e6d-6733852eb3c6")
-		(property "Reference" "#PWR203"
+		(uuid "6675dc65-49a7-5a50-8a2c-504a26b2ad2a")
+		(property "Reference" "#PWR200"
 			(at 335.28 46.99 0)
 			(hide yes)
 			(show_name no)
@@ -7583,12 +7591,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "2bff7875-c891-554c-ba7d-9bdab23565ab")
+			(uuid "c761ea44-98d6-5f8e-8944-252ed0df1e0a")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR203")
+					(reference "#PWR200")
 					(unit 1)
 				)
 			)
@@ -7597,7 +7605,7 @@
 	(wire
 		(pts (xy 350.52 44.45) (xy 350.52 46.99))
 		(stroke (width 0) (type default))
-		(uuid "86bc459d-3d9e-54a6-9d72-8be748d4e7a4")
+		(uuid "2897b756-bb56-5fd4-b67e-c9a60b8bc82b")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -7609,8 +7617,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "67a5cad0-5d60-58be-800a-79e71e36de03")
-		(property "Reference" "#PWR204"
+		(uuid "6bfe2806-4b6f-5678-bf48-bede8fff70d2")
+		(property "Reference" "#PWR201"
 			(at 350.52 46.99 0)
 			(hide yes)
 			(show_name no)
@@ -7655,12 +7663,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "5aa823aa-c8dd-56a4-9568-6263dc5dfce2")
+			(uuid "1b28c5cc-4cc5-58d7-b647-2768d49205b3")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR204")
+					(reference "#PWR201")
 					(unit 1)
 				)
 			)
@@ -7673,14 +7681,14 @@
 			(font (size 1.27 1.27))
 			(justify left top)
 		)
-		(uuid "673fce23-7e5f-5197-a4c1-2f22c22054df")
+		(uuid "5b12d74e-6064-5011-bd0b-3e82380f0b07")
 	)
 	(rectangle
 		(start 180.34 15.24)
 		(end 365.76 100.33)
 		(stroke (width 0.15) (type dash))
 		(fill (type none))
-		(uuid "7a2a1c41-5823-5290-ac38-32ba0fef31a3")
+		(uuid "83a7a9aa-a54e-56e4-b94d-519ae26bde82")
 	)
 	(text "Motor driver TB6612FNG (VM = V_BUS)"
 		(exclude_from_sim no)
@@ -7689,7 +7697,7 @@
 			(font (size 2 2) (bold yes))
 			(justify left top)
 		)
-		(uuid "557cf9f3-496b-5aef-9cf2-d59332e5807e")
+		(uuid "7bac7543-6aa2-57af-9f2e-4c80241613c2")
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x06")
@@ -7784,7 +7792,7 @@
 	(wire
 		(pts (xy 391.16 29.21) (xy 388.62 29.21))
 		(stroke (width 0) (type default))
-		(uuid "ed224413-f46d-5b85-83fa-a48c8f7ff253")
+		(uuid "a9fd67d9-bc25-5fe3-a653-7a4f5dbe2779")
 	)
 	(label "MOTA_P"
 		(at 388.62 29.21 180)
@@ -7792,12 +7800,12 @@
 			(font (size 1.27 1.27))
 			(justify right bottom)
 		)
-		(uuid "3a746d77-c8a9-5b80-994e-42a658b6f901")
+		(uuid "bc34a37f-2088-5a2c-a6a1-65cacdb3dec4")
 	)
 	(wire
 		(pts (xy 391.16 31.75) (xy 388.62 31.75))
 		(stroke (width 0) (type default))
-		(uuid "4b63e3e6-e775-5a85-af17-75493d7e7a8d")
+		(uuid "99d85990-e7c8-5e7c-8071-fbf3b93cde44")
 	)
 	(label "MOTA_N"
 		(at 388.62 31.75 180)
@@ -7805,12 +7813,12 @@
 			(font (size 1.27 1.27))
 			(justify right bottom)
 		)
-		(uuid "1b2386dd-c190-5970-b65b-35789a10ae6d")
+		(uuid "2045649d-e5ac-5abe-a35c-1a776273ab31")
 	)
 	(wire
 		(pts (xy 391.16 34.29) (xy 388.62 34.29))
 		(stroke (width 0) (type default))
-		(uuid "c58b85ee-41c8-58e9-b8f2-7fae9e5b6980")
+		(uuid "087e6f61-7b63-5a81-965b-f89e49934a6b")
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -7822,8 +7830,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "998bcdf5-85ce-53d8-8cae-0f729d0b151b")
-		(property "Reference" "#PWR205"
+		(uuid "92841052-3d64-581a-b104-2a3f848f8a53")
+		(property "Reference" "#PWR202"
 			(at 388.62 34.29 0)
 			(hide yes)
 			(show_name no)
@@ -7868,12 +7876,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "39afc7ea-e3c6-54b6-8761-176018642b39")
+			(uuid "314d63de-827e-51ce-a5e9-14288ad2de3e")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR205")
+					(reference "#PWR202")
 					(unit 1)
 				)
 			)
@@ -7882,7 +7890,7 @@
 	(wire
 		(pts (xy 391.16 36.83) (xy 388.62 36.83))
 		(stroke (width 0) (type default))
-		(uuid "087e6f61-7b63-5a81-965b-f89e49934a6b")
+		(uuid "2f9816a8-2216-53fc-bc0a-5d9af874a664")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -7894,8 +7902,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "848f08f3-dae5-57c2-aab6-4578c6eecfe2")
-		(property "Reference" "#PWR206"
+		(uuid "73a21648-a6cc-5d42-9e6d-6733852eb3c6")
+		(property "Reference" "#PWR203"
 			(at 388.62 36.83 0)
 			(hide yes)
 			(show_name no)
@@ -7941,12 +7949,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "65884799-fdfb-5eb4-815a-52a6b8a2fc74")
+			(uuid "2bff7875-c891-554c-ba7d-9bdab23565ab")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR206")
+					(reference "#PWR203")
 					(unit 1)
 				)
 			)
@@ -7955,7 +7963,7 @@
 	(wire
 		(pts (xy 391.16 39.37) (xy 388.62 39.37))
 		(stroke (width 0) (type default))
-		(uuid "2f9816a8-2216-53fc-bc0a-5d9af874a664")
+		(uuid "6edec6a9-63bf-5040-8037-034f9fe01415")
 	)
 	(label "ENCA_A_CONN"
 		(at 388.62 39.37 180)
@@ -7963,12 +7971,12 @@
 			(font (size 1.27 1.27))
 			(justify right bottom)
 		)
-		(uuid "b25ce3e0-44c9-5440-bd6a-9527d24f9398")
+		(uuid "54e0f2db-f0f7-5ecd-b736-cae9813014b2")
 	)
 	(wire
 		(pts (xy 391.16 41.91) (xy 388.62 41.91))
 		(stroke (width 0) (type default))
-		(uuid "deda4472-2c6c-5aa5-a2e3-ff8d3d270df0")
+		(uuid "a47a72fd-aa6f-5173-9b33-60247d277110")
 	)
 	(label "ENCA_B_CONN"
 		(at 388.62 41.91 180)
@@ -7976,7 +7984,7 @@
 			(font (size 1.27 1.27))
 			(justify right bottom)
 		)
-		(uuid "a264abb5-a4a9-5feb-b24a-ce150c709a9c")
+		(uuid "bc6f4000-aef6-585b-b89e-9b07a26d6d54")
 	)
 	(symbol
 		(lib_id "Connector:Screw_Terminal_01x02")
@@ -8059,7 +8067,7 @@
 	(wire
 		(pts (xy 386.08 54.61) (xy 383.54 54.61))
 		(stroke (width 0) (type default))
-		(uuid "4f492f34-29b8-537a-95c5-b9056d9850fb")
+		(uuid "5e3cb638-19dc-5904-aa53-d5d4e7781c03")
 	)
 	(label "MOTA_P"
 		(at 383.54 54.61 180)
@@ -8067,12 +8075,12 @@
 			(font (size 1.27 1.27))
 			(justify right bottom)
 		)
-		(uuid "be46e6d7-804c-5953-bc99-63e3d7f91617")
+		(uuid "e248ae58-58aa-5f59-85c6-1af34c17ae61")
 	)
 	(wire
 		(pts (xy 386.08 57.15) (xy 383.54 57.15))
 		(stroke (width 0) (type default))
-		(uuid "13f2f600-1f3c-548e-b119-654af415270a")
+		(uuid "8fa1b908-46c8-5ea3-b625-24d8864b51a5")
 	)
 	(label "MOTA_N"
 		(at 383.54 57.15 180)
@@ -8080,7 +8088,7 @@
 			(font (size 1.27 1.27))
 			(justify right bottom)
 		)
-		(uuid "5e0dd613-ffd4-5801-9ac4-ba11ce4ffd72")
+		(uuid "8aa712db-3782-5c13-b623-f51105ab8e32")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -8241,7 +8249,7 @@
 	(wire
 		(pts (xy 422.91 27.94) (xy 420.37 27.94))
 		(stroke (width 0) (type default))
-		(uuid "316b0179-7837-5444-95d8-dbf5bb19123d")
+		(uuid "97b85453-7064-5359-a89e-e9d24dac41cd")
 	)
 	(label "ENCA_A_CONN"
 		(at 420.37 27.94 180)
@@ -8249,12 +8257,12 @@
 			(font (size 1.27 1.27))
 			(justify right bottom)
 		)
-		(uuid "16febf23-da12-5fe6-bb44-3eb185e4e997")
+		(uuid "5d7ed5f9-575d-59de-b4e6-b039d22dff82")
 	)
 	(wire
 		(pts (xy 422.91 35.56) (xy 420.37 35.56))
 		(stroke (width 0) (type default))
-		(uuid "670f2096-5e3d-52b5-80b9-236a1e0ca48a")
+		(uuid "9ff93172-b52d-5e79-9778-c9d2ebf60f8c")
 	)
 	(label "ENCA_B_CONN"
 		(at 420.37 35.56 180)
@@ -8262,12 +8270,12 @@
 			(font (size 1.27 1.27))
 			(justify right bottom)
 		)
-		(uuid "87f017b5-fa25-58fb-bad5-cd822309d422")
+		(uuid "ce8f52b9-021b-56b8-a005-7d9f7bf1a246")
 	)
 	(wire
 		(pts (xy 430.53 27.94) (xy 433.07 27.94))
 		(stroke (width 0) (type default))
-		(uuid "1d984788-f6c8-5a64-bbdc-0437b350c819")
+		(uuid "6f75bf6a-918b-5c94-83a2-46dd420551ff")
 	)
 	(label "ENCA_A"
 		(at 433.07 27.94 0)
@@ -8275,12 +8283,12 @@
 			(font (size 1.27 1.27))
 			(justify left bottom)
 		)
-		(uuid "9e8270c2-c415-5e00-ac5b-132a9810d57e")
+		(uuid "ebb872e7-c72c-55fa-9b5f-f1db721afd19")
 	)
 	(wire
 		(pts (xy 430.53 35.56) (xy 433.07 35.56))
 		(stroke (width 0) (type default))
-		(uuid "0054da15-74a0-50cf-b14b-a1deb4900c63")
+		(uuid "b8a6795f-a535-5d6c-94b7-c9d0105ada65")
 	)
 	(label "ENCA_B"
 		(at 433.07 35.56 0)
@@ -8288,7 +8296,7 @@
 			(font (size 1.27 1.27))
 			(justify left bottom)
 		)
-		(uuid "585d5400-788f-579d-b23f-4eb4c17b4f20")
+		(uuid "e748ce39-ca8f-5ff7-a255-290d10404cf9")
 	)
 	(symbol
 		(lib_id "Power_Protection:USBLC6-2SC6")
@@ -8385,7 +8393,7 @@
 	(wire
 		(pts (xy 421.64 59.69) (xy 419.1 59.69))
 		(stroke (width 0) (type default))
-		(uuid "f8b21fa9-a041-5052-aa0c-4a77bb422008")
+		(uuid "558ffba2-a77e-519e-b256-970b246cfea4")
 	)
 	(label "ENCA_A_CONN"
 		(at 419.1 59.69 180)
@@ -8393,12 +8401,12 @@
 			(font (size 1.27 1.27))
 			(justify right bottom)
 		)
-		(uuid "91bc376f-8b40-54de-aa89-afbbebc9ec9e")
+		(uuid "21d4b164-4e53-5f70-8224-d81c6ea4ac6b")
 	)
 	(wire
 		(pts (xy 426.72 67.31) (xy 426.72 69.85))
 		(stroke (width 0) (type default))
-		(uuid "d0d667e4-0cbe-5d24-9b23-2499e573944b")
+		(uuid "72f2ed3a-8602-5b26-a95d-80700ab8c81b")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -8410,8 +8418,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "b9fd8aa2-e3d5-5ca9-97e7-98c41c1423d5")
-		(property "Reference" "#PWR207"
+		(uuid "67a5cad0-5d60-58be-800a-79e71e36de03")
+		(property "Reference" "#PWR204"
 			(at 426.72 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -8456,12 +8464,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "0bf50d6f-5c49-5fa2-9faf-8fc7ed00da90")
+			(uuid "5aa823aa-c8dd-56a4-9568-6263dc5dfce2")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR207")
+					(reference "#PWR204")
 					(unit 1)
 				)
 			)
@@ -8470,7 +8478,7 @@
 	(wire
 		(pts (xy 421.64 62.23) (xy 419.1 62.23))
 		(stroke (width 0) (type default))
-		(uuid "72f2ed3a-8602-5b26-a95d-80700ab8c81b")
+		(uuid "129ed7f0-9e85-55c6-91c7-0da594717878")
 	)
 	(label "ENCA_B_CONN"
 		(at 419.1 62.23 180)
@@ -8478,12 +8486,12 @@
 			(font (size 1.27 1.27))
 			(justify right bottom)
 		)
-		(uuid "1588504f-47bf-526b-bac5-9c5e06445043")
+		(uuid "759bebd9-c613-5a55-aeaf-9d9847b8e3da")
 	)
 	(wire
 		(pts (xy 431.8 62.23) (xy 434.34 62.23))
 		(stroke (width 0) (type default))
-		(uuid "57846e3e-e915-545b-be79-74db4749ef63")
+		(uuid "6dfc8b91-4a5f-5ae1-babe-f906b62331e9")
 	)
 	(label "ENCA_B_CONN"
 		(at 434.34 62.23 0)
@@ -8491,12 +8499,12 @@
 			(font (size 1.27 1.27))
 			(justify left bottom)
 		)
-		(uuid "f019725e-f051-5952-a4ac-419d93bf90db")
+		(uuid "01e4aeab-d1b3-58d6-9fc5-1168b0a8da40")
 	)
 	(wire
 		(pts (xy 426.72 54.61) (xy 426.72 52.07))
 		(stroke (width 0) (type default))
-		(uuid "49e703fd-d090-5e99-9db4-d9c7dc2c7333")
+		(uuid "d555eeed-933f-504b-bf9f-1658b679dcc0")
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -8508,8 +8516,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "742b0f0c-f9d5-52d1-959e-64595891e0b6")
-		(property "Reference" "#PWR208"
+		(uuid "998bcdf5-85ce-53d8-8cae-0f729d0b151b")
+		(property "Reference" "#PWR205"
 			(at 426.72 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -8554,12 +8562,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "561f8fa2-49af-5f2e-85ff-2447a0e75bd6")
+			(uuid "39afc7ea-e3c6-54b6-8761-176018642b39")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR208")
+					(reference "#PWR205")
 					(unit 1)
 				)
 			)
@@ -8568,7 +8576,7 @@
 	(wire
 		(pts (xy 431.8 59.69) (xy 434.34 59.69))
 		(stroke (width 0) (type default))
-		(uuid "d555eeed-933f-504b-bf9f-1658b679dcc0")
+		(uuid "30d96be0-abc2-539b-a29c-2c18f62966de")
 	)
 	(label "ENCA_A_CONN"
 		(at 434.34 59.69 0)
@@ -8576,7 +8584,7 @@
 			(font (size 1.27 1.27))
 			(justify left bottom)
 		)
-		(uuid "39c3dc14-25d0-5d10-9700-edbf1b63367d")
+		(uuid "2d5c951e-0f29-5f3c-9dac-4612f7977456")
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -8741,7 +8749,7 @@
 	(wire
 		(pts (xy 408.94 92.71) (xy 408.94 90.17))
 		(stroke (width 0) (type default))
-		(uuid "335ab252-0104-55cf-9bf0-8d76d48f2c26")
+		(uuid "f1099ebf-ea30-5e00-b4e9-5df8c96330d0")
 	)
 	(label "ENCA_A"
 		(at 408.94 90.17 90)
@@ -8749,12 +8757,12 @@
 			(font (size 1.27 1.27))
 			(justify left bottom)
 		)
-		(uuid "cad457b2-4ab5-5d5c-8314-e58fdc3c282d")
+		(uuid "46bb3863-d0d3-5a82-bd0c-198ce76279f3")
 	)
 	(wire
 		(pts (xy 424.18 92.71) (xy 424.18 90.17))
 		(stroke (width 0) (type default))
-		(uuid "f914ccd1-36d6-571e-9b16-d093da872da1")
+		(uuid "1fad23ec-ccd6-594f-b1e4-ef945a6feeb8")
 	)
 	(label "ENCA_B"
 		(at 424.18 90.17 90)
@@ -8762,12 +8770,12 @@
 			(font (size 1.27 1.27))
 			(justify left bottom)
 		)
-		(uuid "94d72fe7-b319-5624-bf70-7e3abbc8df78")
+		(uuid "51794a38-3df4-5030-afe1-df861daf6b3a")
 	)
 	(wire
 		(pts (xy 408.94 100.33) (xy 408.94 102.87))
 		(stroke (width 0) (type default))
-		(uuid "eab709df-6c08-504a-a1f8-b9646cc652fe")
+		(uuid "4e12c8ae-091a-5892-bd53-e2352f0c4b14")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -8779,8 +8787,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "a81c25e4-4feb-5e7a-96bf-495032ffca71")
-		(property "Reference" "#PWR209"
+		(uuid "848f08f3-dae5-57c2-aab6-4578c6eecfe2")
+		(property "Reference" "#PWR206"
 			(at 408.94 102.87 0)
 			(hide yes)
 			(show_name no)
@@ -8825,12 +8833,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "1ecd51f2-268e-55fe-b31b-9965781bf9e7")
+			(uuid "65884799-fdfb-5eb4-815a-52a6b8a2fc74")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR209")
+					(reference "#PWR206")
 					(unit 1)
 				)
 			)
@@ -8839,7 +8847,7 @@
 	(wire
 		(pts (xy 424.18 100.33) (xy 424.18 102.87))
 		(stroke (width 0) (type default))
-		(uuid "4e12c8ae-091a-5892-bd53-e2352f0c4b14")
+		(uuid "099a4964-81cd-5091-94f5-dd0773d48129")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -8851,8 +8859,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "a12f033b-e0de-5c8d-8400-26c32c17bee7")
-		(property "Reference" "#PWR210"
+		(uuid "b9fd8aa2-e3d5-5ca9-97e7-98c41c1423d5")
+		(property "Reference" "#PWR207"
 			(at 424.18 102.87 0)
 			(hide yes)
 			(show_name no)
@@ -8897,12 +8905,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "85ef6617-e8b4-5365-b42d-3bf4c891642e")
+			(uuid "0bf50d6f-5c49-5fa2-9faf-8fc7ed00da90")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR210")
+					(reference "#PWR207")
 					(unit 1)
 				)
 			)
@@ -8913,7 +8921,7 @@
 		(end 452.12 115.22)
 		(stroke (width 0.15) (type dash))
 		(fill (type none))
-		(uuid "51672e30-51e8-5a60-959f-caa187dec0e5")
+		(uuid "8a373ca4-26da-589f-ad88-29dfd76c7507")
 	)
 	(text "Motor A + encoder"
 		(exclude_from_sim no)
@@ -8922,7 +8930,7 @@
 			(font (size 2 2) (bold yes))
 			(justify left top)
 		)
-		(uuid "32f70ae0-6488-5eed-a70a-0e3ab1effee0")
+		(uuid "ba662c33-5ea9-5cf6-a794-b2fc6fafa34d")
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x06")
@@ -9017,7 +9025,7 @@
 	(wire
 		(pts (xy 477.52 29.21) (xy 474.98 29.21))
 		(stroke (width 0) (type default))
-		(uuid "7ceac46c-521c-5d48-8461-5683b5eaa07b")
+		(uuid "c23e71ec-78c6-5f49-baab-f2d802485259")
 	)
 	(label "MOTB_P"
 		(at 474.98 29.21 180)
@@ -9025,12 +9033,12 @@
 			(font (size 1.27 1.27))
 			(justify right bottom)
 		)
-		(uuid "b615ffe3-de2f-5765-8926-7d168b1535e7")
+		(uuid "4f1b6ebb-f14f-5e97-9181-780b768ccce2")
 	)
 	(wire
 		(pts (xy 477.52 31.75) (xy 474.98 31.75))
 		(stroke (width 0) (type default))
-		(uuid "4e02cc8d-0777-53db-8688-5b36bd3aacda")
+		(uuid "a331244f-30a6-5c71-9a91-2108073cb180")
 	)
 	(label "MOTB_N"
 		(at 474.98 31.75 180)
@@ -9038,12 +9046,12 @@
 			(font (size 1.27 1.27))
 			(justify right bottom)
 		)
-		(uuid "31fd458c-38fa-5d11-8761-0c81490525db")
+		(uuid "bf3b0d8d-d87a-5416-bf4d-849bffe450df")
 	)
 	(wire
 		(pts (xy 477.52 34.29) (xy 474.98 34.29))
 		(stroke (width 0) (type default))
-		(uuid "849996a1-b863-5362-b33d-0e9451ead06c")
+		(uuid "abc2f09c-5f13-510a-964d-0b5f4d1ce76f")
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -9055,8 +9063,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "2e6d81e1-f4e4-5305-9bbe-abc88069bb6e")
-		(property "Reference" "#PWR211"
+		(uuid "742b0f0c-f9d5-52d1-959e-64595891e0b6")
+		(property "Reference" "#PWR208"
 			(at 474.98 34.29 0)
 			(hide yes)
 			(show_name no)
@@ -9101,12 +9109,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "11a09a7f-47e8-5790-b780-3e300196ba58")
+			(uuid "561f8fa2-49af-5f2e-85ff-2447a0e75bd6")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR211")
+					(reference "#PWR208")
 					(unit 1)
 				)
 			)
@@ -9115,7 +9123,7 @@
 	(wire
 		(pts (xy 477.52 36.83) (xy 474.98 36.83))
 		(stroke (width 0) (type default))
-		(uuid "abc2f09c-5f13-510a-964d-0b5f4d1ce76f")
+		(uuid "b8ca0a76-5dd3-5062-a83a-f9065dbb82f1")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -9127,8 +9135,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "fa8e601b-6242-52b4-94e4-30060676db8f")
-		(property "Reference" "#PWR212"
+		(uuid "a81c25e4-4feb-5e7a-96bf-495032ffca71")
+		(property "Reference" "#PWR209"
 			(at 474.98 36.83 0)
 			(hide yes)
 			(show_name no)
@@ -9174,12 +9182,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "fc3ba234-aec6-554d-9cdf-4b410055dd47")
+			(uuid "1ecd51f2-268e-55fe-b31b-9965781bf9e7")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR212")
+					(reference "#PWR209")
 					(unit 1)
 				)
 			)
@@ -9188,7 +9196,7 @@
 	(wire
 		(pts (xy 477.52 39.37) (xy 474.98 39.37))
 		(stroke (width 0) (type default))
-		(uuid "b8ca0a76-5dd3-5062-a83a-f9065dbb82f1")
+		(uuid "9467cec4-8302-5e65-a344-29e237620638")
 	)
 	(label "ENCB_A_CONN"
 		(at 474.98 39.37 180)
@@ -9196,12 +9204,12 @@
 			(font (size 1.27 1.27))
 			(justify right bottom)
 		)
-		(uuid "20ccd7d8-e029-578e-bf0a-4019ea545c84")
+		(uuid "9974eabe-08ce-553a-b59e-5f5b80659cba")
 	)
 	(wire
 		(pts (xy 477.52 41.91) (xy 474.98 41.91))
 		(stroke (width 0) (type default))
-		(uuid "20339f0f-b810-5845-bba7-7debcc0ae1a5")
+		(uuid "317859a2-3535-59f3-8242-2ef1161bbc26")
 	)
 	(label "ENCB_B_CONN"
 		(at 474.98 41.91 180)
@@ -9209,7 +9217,7 @@
 			(font (size 1.27 1.27))
 			(justify right bottom)
 		)
-		(uuid "b7da3403-d09d-504c-8186-413f6ca25d1c")
+		(uuid "7902915a-3f01-5acd-9915-8899238d13ac")
 	)
 	(symbol
 		(lib_id "Connector:Screw_Terminal_01x02")
@@ -9292,7 +9300,7 @@
 	(wire
 		(pts (xy 472.44 54.61) (xy 469.9 54.61))
 		(stroke (width 0) (type default))
-		(uuid "77d88e68-2ef6-57bf-84f2-11b38f0324af")
+		(uuid "887f5ab7-db97-57c0-bee3-1be0fdd255e5")
 	)
 	(label "MOTB_P"
 		(at 469.9 54.61 180)
@@ -9300,12 +9308,12 @@
 			(font (size 1.27 1.27))
 			(justify right bottom)
 		)
-		(uuid "58c31959-4de2-5036-bd6a-2ef56b8f9c6c")
+		(uuid "b58d9c56-486c-5a71-bcf5-2b4e491a6e5e")
 	)
 	(wire
 		(pts (xy 472.44 57.15) (xy 469.9 57.15))
 		(stroke (width 0) (type default))
-		(uuid "2dc69f8e-65ce-52f2-bcb2-8835f5a217a5")
+		(uuid "a0879e8d-f021-5a64-ab8a-cab1fb069640")
 	)
 	(label "MOTB_N"
 		(at 469.9 57.15 180)
@@ -9313,7 +9321,7 @@
 			(font (size 1.27 1.27))
 			(justify right bottom)
 		)
-		(uuid "7e92a35f-94a2-544e-98ab-10e5326e72a2")
+		(uuid "12183870-d9e1-55fe-9ebf-0e52d3eaf5a6")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -9474,7 +9482,7 @@
 	(wire
 		(pts (xy 509.27 27.94) (xy 506.73 27.94))
 		(stroke (width 0) (type default))
-		(uuid "88926c6e-8a5c-573e-b895-2f1542200421")
+		(uuid "49163a11-2d11-5ce9-8454-ecbd17a167e3")
 	)
 	(label "ENCB_A_CONN"
 		(at 506.73 27.94 180)
@@ -9482,12 +9490,12 @@
 			(font (size 1.27 1.27))
 			(justify right bottom)
 		)
-		(uuid "d737b2a0-aabf-5f58-ba22-e009d70de5c8")
+		(uuid "82eb669e-3eeb-56f1-937e-6dc26148ca03")
 	)
 	(wire
 		(pts (xy 509.27 35.56) (xy 506.73 35.56))
 		(stroke (width 0) (type default))
-		(uuid "d99f4cf0-679a-5702-8c0b-8f7db7319afa")
+		(uuid "5bc07b78-449d-5714-bd3b-41d37c2078eb")
 	)
 	(label "ENCB_B_CONN"
 		(at 506.73 35.56 180)
@@ -9495,12 +9503,12 @@
 			(font (size 1.27 1.27))
 			(justify right bottom)
 		)
-		(uuid "84ef48c1-4b2b-5946-8c53-43938df8b4fb")
+		(uuid "f7a7db0e-5717-5b3c-97e5-df1b0e03c27b")
 	)
 	(wire
 		(pts (xy 516.89 27.94) (xy 519.43 27.94))
 		(stroke (width 0) (type default))
-		(uuid "af2bb92d-20bd-5b3f-a93f-f2eb19c6e3d6")
+		(uuid "c0768de2-1647-5d82-9d7c-f6cdfb1fe293")
 	)
 	(label "ENCB_A"
 		(at 519.43 27.94 0)
@@ -9508,12 +9516,12 @@
 			(font (size 1.27 1.27))
 			(justify left bottom)
 		)
-		(uuid "5f4e5ee9-267f-560e-afb1-4eac0d41222d")
+		(uuid "1714f507-4ccd-58fc-b50b-ecf086bb2a9d")
 	)
 	(wire
 		(pts (xy 516.89 35.56) (xy 519.43 35.56))
 		(stroke (width 0) (type default))
-		(uuid "cd6207e7-bf2e-57db-bbdf-3cb8cb052edd")
+		(uuid "762d77f3-439f-55b7-af7f-ba106ae0ff77")
 	)
 	(label "ENCB_B"
 		(at 519.43 35.56 0)
@@ -9521,7 +9529,7 @@
 			(font (size 1.27 1.27))
 			(justify left bottom)
 		)
-		(uuid "3de332dc-ba90-5621-9962-04f6c5e49dfd")
+		(uuid "5fa59827-c5c7-5dcd-b59c-d84cf806b43b")
 	)
 	(symbol
 		(lib_id "Power_Protection:USBLC6-2SC6")
@@ -9618,7 +9626,7 @@
 	(wire
 		(pts (xy 508 59.69) (xy 505.46 59.69))
 		(stroke (width 0) (type default))
-		(uuid "d43b17e3-fa6c-55f1-a59d-169e0f3d382f")
+		(uuid "4cb78a4d-40a8-5588-90ee-a37cb32e6296")
 	)
 	(label "ENCB_A_CONN"
 		(at 505.46 59.69 180)
@@ -9626,12 +9634,12 @@
 			(font (size 1.27 1.27))
 			(justify right bottom)
 		)
-		(uuid "0d0b91a6-2fac-5f95-ae0e-fcb52246f48f")
+		(uuid "75aed7eb-b912-5a23-b7a0-145ae31d672c")
 	)
 	(wire
 		(pts (xy 513.08 67.31) (xy 513.08 69.85))
 		(stroke (width 0) (type default))
-		(uuid "4dd02ac2-704d-5a57-81df-391034685260")
+		(uuid "e4aeb6a3-1c2d-5f89-961d-531cb5221f31")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -9643,8 +9651,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "4cfd5536-0a73-5332-bb06-1e3dd6ab1a61")
-		(property "Reference" "#PWR213"
+		(uuid "a12f033b-e0de-5c8d-8400-26c32c17bee7")
+		(property "Reference" "#PWR210"
 			(at 513.08 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -9689,12 +9697,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "6e23f8d3-0753-5698-a322-9e0ae27d2694")
+			(uuid "85ef6617-e8b4-5365-b42d-3bf4c891642e")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR213")
+					(reference "#PWR210")
 					(unit 1)
 				)
 			)
@@ -9703,7 +9711,7 @@
 	(wire
 		(pts (xy 508 62.23) (xy 505.46 62.23))
 		(stroke (width 0) (type default))
-		(uuid "e4aeb6a3-1c2d-5f89-961d-531cb5221f31")
+		(uuid "d715573c-05a1-570e-a37d-2800ea53eb8a")
 	)
 	(label "ENCB_B_CONN"
 		(at 505.46 62.23 180)
@@ -9711,12 +9719,12 @@
 			(font (size 1.27 1.27))
 			(justify right bottom)
 		)
-		(uuid "eec646fd-d905-5c78-bb66-157cb917d543")
+		(uuid "01781c45-0146-5c05-86d0-06d45cc87ac6")
 	)
 	(wire
 		(pts (xy 518.16 62.23) (xy 520.7 62.23))
 		(stroke (width 0) (type default))
-		(uuid "c6e4f7ca-1b02-5cdb-b520-31f8a5023a43")
+		(uuid "27c55306-fdc3-5b08-8b4e-899c364d25c2")
 	)
 	(label "ENCB_B_CONN"
 		(at 520.7 62.23 0)
@@ -9724,12 +9732,12 @@
 			(font (size 1.27 1.27))
 			(justify left bottom)
 		)
-		(uuid "8d16e7b6-353f-5954-8379-af94ebc3c2ad")
+		(uuid "66e7d64f-a56c-5b89-867b-ed75d7884544")
 	)
 	(wire
 		(pts (xy 513.08 54.61) (xy 513.08 52.07))
 		(stroke (width 0) (type default))
-		(uuid "6c0e422b-98f9-5370-9620-8550502aa359")
+		(uuid "7c303ee8-624a-5bdc-9d62-db7602a45b5d")
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -9741,8 +9749,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "1aa374e9-2355-52dd-8321-e9e15f2b0878")
-		(property "Reference" "#PWR214"
+		(uuid "2e6d81e1-f4e4-5305-9bbe-abc88069bb6e")
+		(property "Reference" "#PWR211"
 			(at 513.08 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -9787,12 +9795,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "f428c486-63e0-5341-9ef6-a29137db38f0")
+			(uuid "11a09a7f-47e8-5790-b780-3e300196ba58")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR214")
+					(reference "#PWR211")
 					(unit 1)
 				)
 			)
@@ -9801,7 +9809,7 @@
 	(wire
 		(pts (xy 518.16 59.69) (xy 520.7 59.69))
 		(stroke (width 0) (type default))
-		(uuid "7c303ee8-624a-5bdc-9d62-db7602a45b5d")
+		(uuid "36b9eb05-55ad-501f-96d2-3bfbcff9e7d3")
 	)
 	(label "ENCB_A_CONN"
 		(at 520.7 59.69 0)
@@ -9809,7 +9817,7 @@
 			(font (size 1.27 1.27))
 			(justify left bottom)
 		)
-		(uuid "cadf6c13-888c-5ace-a978-d13313e5efe6")
+		(uuid "b12b1647-b45b-5540-a66e-58ed1c28e61f")
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -9974,7 +9982,7 @@
 	(wire
 		(pts (xy 495.3 92.71) (xy 495.3 90.17))
 		(stroke (width 0) (type default))
-		(uuid "e1a4a52c-4722-53cf-8de9-6d7fa0d29cab")
+		(uuid "f4f22764-d707-5d7b-a02f-d3e6ec5fa5fa")
 	)
 	(label "ENCB_A"
 		(at 495.3 90.17 90)
@@ -9982,12 +9990,12 @@
 			(font (size 1.27 1.27))
 			(justify left bottom)
 		)
-		(uuid "f2a4c7e2-efa0-578b-80a9-e3ddab715e81")
+		(uuid "1a855d35-b1f5-530d-b4c4-8067ea2c5211")
 	)
 	(wire
 		(pts (xy 510.54 92.71) (xy 510.54 90.17))
 		(stroke (width 0) (type default))
-		(uuid "cfd99b81-5d07-5f0f-be21-d1fc41b76b28")
+		(uuid "59e26684-d827-5905-a368-58ae956e56d4")
 	)
 	(label "ENCB_B"
 		(at 510.54 90.17 90)
@@ -9995,12 +10003,12 @@
 			(font (size 1.27 1.27))
 			(justify left bottom)
 		)
-		(uuid "438c9a37-f987-5a1e-bd41-fddaf9ac023e")
+		(uuid "5597acb9-fe10-59af-9815-f4b5c1e1ebc3")
 	)
 	(wire
 		(pts (xy 495.3 100.33) (xy 495.3 102.87))
 		(stroke (width 0) (type default))
-		(uuid "cda874ce-4f6a-5c3a-bb2e-a5f959413d73")
+		(uuid "0ba85d0e-19d6-59d2-8c5c-034eaa8f9d64")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -10012,8 +10020,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "daa00896-4f34-51dd-ab01-bd579a90bbfd")
-		(property "Reference" "#PWR215"
+		(uuid "fa8e601b-6242-52b4-94e4-30060676db8f")
+		(property "Reference" "#PWR212"
 			(at 495.3 102.87 0)
 			(hide yes)
 			(show_name no)
@@ -10058,12 +10066,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "8da0e27e-fb9e-54d3-b82d-f7b487452a39")
+			(uuid "fc3ba234-aec6-554d-9cdf-4b410055dd47")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR215")
+					(reference "#PWR212")
 					(unit 1)
 				)
 			)
@@ -10072,7 +10080,7 @@
 	(wire
 		(pts (xy 510.54 100.33) (xy 510.54 102.87))
 		(stroke (width 0) (type default))
-		(uuid "0ba85d0e-19d6-59d2-8c5c-034eaa8f9d64")
+		(uuid "6840f03e-61d3-5b5b-8e60-0f9ffaa688aa")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -10084,8 +10092,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "1ca725fa-2fce-5d19-aa46-80fc779a9c79")
-		(property "Reference" "#PWR216"
+		(uuid "4cfd5536-0a73-5332-bb06-1e3dd6ab1a61")
+		(property "Reference" "#PWR213"
 			(at 510.54 102.87 0)
 			(hide yes)
 			(show_name no)
@@ -10130,12 +10138,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "4557619a-c869-554d-a88d-bd7be057165a")
+			(uuid "6e23f8d3-0753-5698-a322-9e0ae27d2694")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR216")
+					(reference "#PWR213")
 					(unit 1)
 				)
 			)
@@ -10146,7 +10154,7 @@
 		(end 538.48 115.22)
 		(stroke (width 0.15) (type dash))
 		(fill (type none))
-		(uuid "2588e05a-8467-5815-8f1b-4677f6831462")
+		(uuid "dec0e5f1-722e-5001-8f8a-c39a3b275b11")
 	)
 	(text "Motor B + encoder"
 		(exclude_from_sim no)
@@ -10155,7 +10163,7 @@
 			(font (size 2 2) (bold yes))
 			(justify left top)
 		)
-		(uuid "8c0143c5-ef92-5c8e-98a3-324ae29e1bc8")
+		(uuid "8db2530c-6e93-5362-855f-6eb3133be27d")
 	)
 	(symbol
 		(lib_id "74xGxx:74AHCT1G125")
@@ -10247,7 +10255,7 @@
 	(wire
 		(pts (xy 25.4 158.75) (xy 22.86 158.75))
 		(stroke (width 0) (type default))
-		(uuid "7457c9ca-0f85-55e5-b8e3-694e28585ff9")
+		(uuid "87c784e7-c891-56bb-b1b9-2a6ec8578c0e")
 	)
 	(label "DXL_TX"
 		(at 22.86 158.75 180)
@@ -10255,12 +10263,12 @@
 			(font (size 1.27 1.27))
 			(justify right bottom)
 		)
-		(uuid "eee23117-9193-5075-b69d-a8b61147e55e")
+		(uuid "a901f470-f26c-5cee-9ce5-f805e4eb8fff")
 	)
 	(wire
 		(pts (xy 35.56 168.91) (xy 35.56 171.45))
 		(stroke (width 0) (type default))
-		(uuid "bc2abb4f-449b-548a-8996-bfd3e9475219")
+		(uuid "053cb709-98ce-5e20-8c38-7dcdd63a4f2d")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -10272,8 +10280,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "6b633493-08cf-528d-a10b-a4da469dcb36")
-		(property "Reference" "#PWR217"
+		(uuid "1aa374e9-2355-52dd-8321-e9e15f2b0878")
+		(property "Reference" "#PWR214"
 			(at 35.56 171.45 0)
 			(hide yes)
 			(show_name no)
@@ -10318,12 +10326,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "778d46b4-7d0b-5839-8804-7f1a2dcbd04a")
+			(uuid "f428c486-63e0-5341-9ef6-a29137db38f0")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR217")
+					(reference "#PWR214")
 					(unit 1)
 				)
 			)
@@ -10332,7 +10340,7 @@
 	(wire
 		(pts (xy 35.56 148.59) (xy 35.56 146.05))
 		(stroke (width 0) (type default))
-		(uuid "053cb709-98ce-5e20-8c38-7dcdd63a4f2d")
+		(uuid "a7dee74b-9258-5d68-892f-5bc66dac0f4b")
 	)
 	(symbol
 		(lib_id "power:+5V")
@@ -10344,8 +10352,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "4a096ffd-f2b6-57fd-a44a-3198f95e91b6")
-		(property "Reference" "#PWR218"
+		(uuid "daa00896-4f34-51dd-ab01-bd579a90bbfd")
+		(property "Reference" "#PWR215"
 			(at 35.56 146.05 0)
 			(hide yes)
 			(show_name no)
@@ -10390,12 +10398,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "e5ce207d-2607-5a78-9f39-e9fd09ed8ad7")
+			(uuid "8da0e27e-fb9e-54d3-b82d-f7b487452a39")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR218")
+					(reference "#PWR215")
 					(unit 1)
 				)
 			)
@@ -10484,7 +10492,7 @@
 	(wire
 		(pts (xy 40.64 138.43) (xy 40.64 135.89))
 		(stroke (width 0) (type default))
-		(uuid "a7dee74b-9258-5d68-892f-5bc66dac0f4b")
+		(uuid "aeed3e41-6d3a-5c7d-ace7-52b36f50e7f6")
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -10496,8 +10504,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "2644a125-b453-5d76-9ca4-ce53d1b2ecdb")
-		(property "Reference" "#PWR219"
+		(uuid "1ca725fa-2fce-5d19-aa46-80fc779a9c79")
+		(property "Reference" "#PWR216"
 			(at 40.64 135.89 0)
 			(hide yes)
 			(show_name no)
@@ -10542,12 +10550,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "4efd2522-feab-58c6-b786-8a13fcffabe3")
+			(uuid "4557619a-c869-554d-a88d-bd7be057165a")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR219")
+					(reference "#PWR216")
 					(unit 1)
 				)
 			)
@@ -10556,7 +10564,7 @@
 	(wire
 		(pts (xy 40.64 148.59) (xy 40.64 146.05))
 		(stroke (width 0) (type default))
-		(uuid "aeed3e41-6d3a-5c7d-ace7-52b36f50e7f6")
+		(uuid "d40205ab-aefd-55ff-bc78-5830af72ca57")
 	)
 	(label "DXL_DIR"
 		(at 40.64 147.32 0)
@@ -10564,7 +10572,7 @@
 			(font (size 1.27 1.27))
 			(justify left bottom)
 		)
-		(uuid "29084414-1524-59ed-8782-fba55a9ae38e")
+		(uuid "de93a97d-02f1-5900-a50e-6195def4be26")
 	)
 	(label "DXL_DATA"
 		(at 54.61 158.75 0)
@@ -10572,7 +10580,7 @@
 			(font (size 1.27 1.27))
 			(justify left bottom)
 		)
-		(uuid "de93a97d-02f1-5900-a50e-6195def4be26")
+		(uuid "5ce8f123-0fa5-5e75-836e-e1a9888b4c7b")
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
@@ -10723,7 +10731,7 @@
 	(wire
 		(pts (xy 78.74 148.59) (xy 78.74 146.05))
 		(stroke (width 0) (type default))
-		(uuid "1653c483-3dd2-5517-8197-af9d462eef05")
+		(uuid "5677de22-9d1f-57e3-9f63-d605d2497859")
 	)
 	(symbol
 		(lib_id "power:+5V")
@@ -10735,8 +10743,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "7a624a02-bceb-54cc-b162-feaf5511805e")
-		(property "Reference" "#PWR220"
+		(uuid "6b633493-08cf-528d-a10b-a4da469dcb36")
+		(property "Reference" "#PWR217"
 			(at 78.74 146.05 0)
 			(hide yes)
 			(show_name no)
@@ -10781,12 +10789,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "ce7ff899-35b2-5a4a-aecd-72c471ee7157")
+			(uuid "778d46b4-7d0b-5839-8804-7f1a2dcbd04a")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR220")
+					(reference "#PWR217")
 					(unit 1)
 				)
 			)
@@ -10795,23 +10803,23 @@
 	(wire
 		(pts (xy 78.74 158.75) (xy 78.74 156.21))
 		(stroke (width 0) (type default))
-		(uuid "5677de22-9d1f-57e3-9f63-d605d2497859")
+		(uuid "0d208c7f-3754-5d99-9582-6f31b190201a")
 	)
 	(wire
 		(pts (xy 53.34 158.75) (xy 71.12 158.75))
 		(stroke (width 0) (type default))
-		(uuid "0d208c7f-3754-5d99-9582-6f31b190201a")
+		(uuid "9a2bc0f8-e7ef-5e30-904d-41d9db26c617")
 	)
 	(wire
 		(pts (xy 71.12 158.75) (xy 78.74 158.75))
 		(stroke (width 0) (type default))
-		(uuid "9a2bc0f8-e7ef-5e30-904d-41d9db26c617")
+		(uuid "6f468a3e-058c-578d-a6d0-93d171fed4df")
 	)
 	(junction
 		(at 71.12 158.75)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "70342341-d270-511e-aec0-4a296a92b5f5")
+		(uuid "cc9418ea-5b35-591c-b909-23e882fe0648")
 	)
 	(symbol
 		(lib_id "74xGxx:74LVC1G34")
@@ -10902,12 +10910,12 @@
 	)
 	(no_connect
 		(at 40.64 214.63)
-		(uuid "956e096d-45ac-529f-a67e-e799219a6cc7")
+		(uuid "79819258-6af8-5007-a034-3060aacb6d17")
 	)
 	(wire
 		(pts (xy 27.94 204.47) (xy 25.4 204.47))
 		(stroke (width 0) (type default))
-		(uuid "b70b2293-e6fd-5acf-a456-05bddc982ab0")
+		(uuid "31c5b016-db82-5342-91bd-0d941d2c5ba4")
 	)
 	(label "DXL_DATA"
 		(at 25.4 204.47 180)
@@ -10915,12 +10923,12 @@
 			(font (size 1.27 1.27))
 			(justify right bottom)
 		)
-		(uuid "55362819-21fd-50e6-a8e4-aefe4fe91a6d")
+		(uuid "85aa6bfc-5f8b-511c-9915-f25432ff3798")
 	)
 	(wire
 		(pts (xy 38.1 214.63) (xy 38.1 217.17))
 		(stroke (width 0) (type default))
-		(uuid "96046b98-793e-5686-b824-74894e3a0f9f")
+		(uuid "6829b913-dec1-5bb6-b097-59a29e8fb00a")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -10932,8 +10940,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "5160219b-3b34-5306-88aa-e0cf4256fb7e")
-		(property "Reference" "#PWR221"
+		(uuid "4a096ffd-f2b6-57fd-a44a-3198f95e91b6")
+		(property "Reference" "#PWR218"
 			(at 38.1 217.17 0)
 			(hide yes)
 			(show_name no)
@@ -10978,12 +10986,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "5c44421d-ef34-5278-b8db-06d3d8275c0e")
+			(uuid "e5ce207d-2607-5a78-9f39-e9fd09ed8ad7")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR221")
+					(reference "#PWR218")
 					(unit 1)
 				)
 			)
@@ -10992,7 +11000,7 @@
 	(wire
 		(pts (xy 55.88 204.47) (xy 58.42 204.47))
 		(stroke (width 0) (type default))
-		(uuid "6829b913-dec1-5bb6-b097-59a29e8fb00a")
+		(uuid "363db893-f0c6-563d-8b7c-96517342963c")
 	)
 	(label "DXL_RX"
 		(at 58.42 204.47 0)
@@ -11000,12 +11008,12 @@
 			(font (size 1.27 1.27))
 			(justify left bottom)
 		)
-		(uuid "046912b1-4345-543e-847c-3efe3406de5b")
+		(uuid "9649937b-ab00-5982-bf6e-bb492b8d6bb1")
 	)
 	(wire
 		(pts (xy 38.1 194.31) (xy 38.1 191.77))
 		(stroke (width 0) (type default))
-		(uuid "b3a80621-c270-5ddb-b905-600c64f574c8")
+		(uuid "5dc874c5-e278-5624-843e-28b7fdd1dc71")
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -11017,8 +11025,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "458f3695-a2b5-5d37-b21e-e51b6e6e6f3d")
-		(property "Reference" "#PWR222"
+		(uuid "2644a125-b453-5d76-9ca4-ce53d1b2ecdb")
+		(property "Reference" "#PWR219"
 			(at 38.1 191.77 0)
 			(hide yes)
 			(show_name no)
@@ -11063,12 +11071,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "7427940b-bd0a-5de9-82b9-c2d17facd2d8")
+			(uuid "4efd2522-feab-58c6-b786-8a13fcffabe3")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR222")
+					(reference "#PWR219")
 					(unit 1)
 				)
 			)
@@ -11237,7 +11245,7 @@
 	(wire
 		(pts (xy 93.98 140.97) (xy 93.98 138.43))
 		(stroke (width 0) (type default))
-		(uuid "5dc874c5-e278-5624-843e-28b7fdd1dc71")
+		(uuid "2ce75bea-76cb-551c-a2a3-7a97c850f4a1")
 	)
 	(symbol
 		(lib_id "power:+5V")
@@ -11249,8 +11257,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "e15df07a-8baf-5b85-99a7-70d84aa9f099")
-		(property "Reference" "#PWR223"
+		(uuid "7a624a02-bceb-54cc-b162-feaf5511805e")
+		(property "Reference" "#PWR220"
 			(at 93.98 138.43 0)
 			(hide yes)
 			(show_name no)
@@ -11295,12 +11303,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "723b5328-f18b-506f-9fff-fa7782f82c39")
+			(uuid "ce7ff899-35b2-5a4a-aecd-72c471ee7157")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR223")
+					(reference "#PWR220")
 					(unit 1)
 				)
 			)
@@ -11309,7 +11317,7 @@
 	(wire
 		(pts (xy 109.22 140.97) (xy 109.22 138.43))
 		(stroke (width 0) (type default))
-		(uuid "2ce75bea-76cb-551c-a2a3-7a97c850f4a1")
+		(uuid "3cea2659-05dd-55ec-aa67-049515a4aa67")
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -11321,8 +11329,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "70859f8c-4d44-5175-8c15-30042abed330")
-		(property "Reference" "#PWR224"
+		(uuid "5160219b-3b34-5306-88aa-e0cf4256fb7e")
+		(property "Reference" "#PWR221"
 			(at 109.22 138.43 0)
 			(hide yes)
 			(show_name no)
@@ -11367,12 +11375,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "66184344-b213-58df-814b-a89b06bddd4b")
+			(uuid "5c44421d-ef34-5278-b8db-06d3d8275c0e")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR224")
+					(reference "#PWR221")
 					(unit 1)
 				)
 			)
@@ -11381,7 +11389,7 @@
 	(wire
 		(pts (xy 93.98 148.59) (xy 93.98 151.13))
 		(stroke (width 0) (type default))
-		(uuid "3cea2659-05dd-55ec-aa67-049515a4aa67")
+		(uuid "b3eca24d-1032-590e-ac96-6ec6eee70153")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -11393,8 +11401,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "04e586a1-248a-5485-81e3-56fc1797d131")
-		(property "Reference" "#PWR225"
+		(uuid "458f3695-a2b5-5d37-b21e-e51b6e6e6f3d")
+		(property "Reference" "#PWR222"
 			(at 93.98 151.13 0)
 			(hide yes)
 			(show_name no)
@@ -11439,12 +11447,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "adb5e49e-8d96-553e-b578-e3eed2205590")
+			(uuid "7427940b-bd0a-5de9-82b9-c2d17facd2d8")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR225")
+					(reference "#PWR222")
 					(unit 1)
 				)
 			)
@@ -11453,7 +11461,7 @@
 	(wire
 		(pts (xy 109.22 148.59) (xy 109.22 151.13))
 		(stroke (width 0) (type default))
-		(uuid "b3eca24d-1032-590e-ac96-6ec6eee70153")
+		(uuid "0d72b4fe-5509-5bf0-8f1f-11be70c5c489")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -11465,8 +11473,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "7c429abe-0d7d-5581-a387-82e439658699")
-		(property "Reference" "#PWR226"
+		(uuid "e15df07a-8baf-5b85-99a7-70d84aa9f099")
+		(property "Reference" "#PWR223"
 			(at 109.22 151.13 0)
 			(hide yes)
 			(show_name no)
@@ -11511,12 +11519,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "8d52b469-317c-5127-9e61-4bf76fff713a")
+			(uuid "723b5328-f18b-506f-9fff-fa7782f82c39")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR226")
+					(reference "#PWR223")
 					(unit 1)
 				)
 			)
@@ -11529,7 +11537,7 @@
 			(font (size 1.27 1.27))
 			(justify left top)
 		)
-		(uuid "84c3c2c8-d01a-585e-b7e0-c322ed20a097")
+		(uuid "ba83705a-d2bc-5abd-a5ec-bebb27ffcf5d")
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x03")
@@ -11615,7 +11623,7 @@
 	(wire
 		(pts (xy 170.18 135.89) (xy 167.64 135.89))
 		(stroke (width 0) (type default))
-		(uuid "3705f697-de59-57e0-b913-943e938b537c")
+		(uuid "a73057d8-77a1-56c6-a737-ac8b68d7e8e1")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -11627,8 +11635,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "334a3941-8116-5af4-a823-39d5ea6ec820")
-		(property "Reference" "#PWR227"
+		(uuid "70859f8c-4d44-5175-8c15-30042abed330")
+		(property "Reference" "#PWR224"
 			(at 167.64 135.89 0)
 			(hide yes)
 			(show_name no)
@@ -11674,12 +11682,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "172ee804-9997-5f5f-86f6-75cbb8f241c8")
+			(uuid "66184344-b213-58df-814b-a89b06bddd4b")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR227")
+					(reference "#PWR224")
 					(unit 1)
 				)
 			)
@@ -11688,7 +11696,7 @@
 	(wire
 		(pts (xy 170.18 138.43) (xy 167.64 138.43))
 		(stroke (width 0) (type default))
-		(uuid "a73057d8-77a1-56c6-a737-ac8b68d7e8e1")
+		(uuid "afd46dd7-b89b-50e4-8d40-9455c56391fb")
 	)
 	(global_label "V_DXL"
 		(shape passive)
@@ -11698,7 +11706,7 @@
 			(font (size 1 1))
 			(justify right)
 		)
-		(uuid "727689ce-95fc-56e0-9029-4923a1aabf70")
+		(uuid "8ccd1c09-aa86-5499-9716-774a66b477f5")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 167.64 138.43 0)
 			(hide yes)
@@ -11712,7 +11720,7 @@
 	(wire
 		(pts (xy 170.18 140.97) (xy 157.48 140.97))
 		(stroke (width 0) (type default))
-		(uuid "53168f3b-4eb9-561a-aeb6-ddb3ab87abd9")
+		(uuid "80380ada-f1f0-5a26-b499-6d9ff45686f4")
 	)
 	(label "DXL_DATA"
 		(at 157.48 140.97 180)
@@ -11720,7 +11728,7 @@
 			(font (size 1.27 1.27))
 			(justify right bottom)
 		)
-		(uuid "35ddd617-c46e-572c-9aff-f44c26227089")
+		(uuid "d99c6372-4417-5b11-98da-b5c361ef3293")
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x03")
@@ -11806,7 +11814,7 @@
 	(wire
 		(pts (xy 170.18 153.67) (xy 167.64 153.67))
 		(stroke (width 0) (type default))
-		(uuid "e89640e6-44a3-54e4-b81d-3da9463cddd7")
+		(uuid "e0a901a0-5a91-5c6a-ad07-d1588a770bc8")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -11818,8 +11826,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "91703224-12be-58db-8e06-e82a26c2162f")
-		(property "Reference" "#PWR228"
+		(uuid "04e586a1-248a-5485-81e3-56fc1797d131")
+		(property "Reference" "#PWR225"
 			(at 167.64 153.67 0)
 			(hide yes)
 			(show_name no)
@@ -11865,12 +11873,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "195e9356-cc04-563c-b15a-b0db1633e1d8")
+			(uuid "adb5e49e-8d96-553e-b578-e3eed2205590")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR228")
+					(reference "#PWR225")
 					(unit 1)
 				)
 			)
@@ -11879,7 +11887,7 @@
 	(wire
 		(pts (xy 170.18 156.21) (xy 167.64 156.21))
 		(stroke (width 0) (type default))
-		(uuid "e0a901a0-5a91-5c6a-ad07-d1588a770bc8")
+		(uuid "39d1624f-ac65-5825-b3e3-31dd4f856dfd")
 	)
 	(global_label "V_DXL"
 		(shape passive)
@@ -11889,7 +11897,7 @@
 			(font (size 1 1))
 			(justify right)
 		)
-		(uuid "2ee7615d-104d-5307-8578-30700f545789")
+		(uuid "4c8b67da-9af5-5f2f-a76a-585f804d2274")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 167.64 156.21 0)
 			(hide yes)
@@ -11903,7 +11911,7 @@
 	(wire
 		(pts (xy 170.18 158.75) (xy 157.48 158.75))
 		(stroke (width 0) (type default))
-		(uuid "e52e0ff1-f1b0-5248-8e98-2ab5c2b91cc3")
+		(uuid "e323fe0d-85b4-5989-98ae-34f84814773d")
 	)
 	(label "DXL_DATA"
 		(at 157.48 158.75 180)
@@ -11911,7 +11919,7 @@
 			(font (size 1.27 1.27))
 			(justify right bottom)
 		)
-		(uuid "1d9e8e7f-575c-519e-bdae-773c744acfac")
+		(uuid "3f5007ec-da2b-5f76-8bc9-522ac30c810c")
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x03")
@@ -11997,7 +12005,7 @@
 	(wire
 		(pts (xy 170.18 171.45) (xy 167.64 171.45))
 		(stroke (width 0) (type default))
-		(uuid "b5f333a1-8072-5c59-9ae0-c65aa5e39316")
+		(uuid "ea95f04b-74f7-5f20-a318-db57bd9c9a54")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -12009,8 +12017,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "21a3ca4a-d263-5319-bc25-b4c1b618d239")
-		(property "Reference" "#PWR229"
+		(uuid "7c429abe-0d7d-5581-a387-82e439658699")
+		(property "Reference" "#PWR226"
 			(at 167.64 171.45 0)
 			(hide yes)
 			(show_name no)
@@ -12056,12 +12064,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "df08e18e-ab4d-5691-be09-4e963fb7cba2")
+			(uuid "8d52b469-317c-5127-9e61-4bf76fff713a")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR229")
+					(reference "#PWR226")
 					(unit 1)
 				)
 			)
@@ -12070,7 +12078,7 @@
 	(wire
 		(pts (xy 170.18 173.99) (xy 167.64 173.99))
 		(stroke (width 0) (type default))
-		(uuid "ea95f04b-74f7-5f20-a318-db57bd9c9a54")
+		(uuid "664a5bf5-0dda-5409-a6f8-829e08a7c601")
 	)
 	(global_label "V_DXL"
 		(shape passive)
@@ -12080,7 +12088,7 @@
 			(font (size 1 1))
 			(justify right)
 		)
-		(uuid "73142e81-b0c1-5f43-87ca-a800d684a64e")
+		(uuid "905fc45c-0d12-5a0f-a2f0-1aecd72ea084")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 167.64 173.99 0)
 			(hide yes)
@@ -12094,7 +12102,7 @@
 	(wire
 		(pts (xy 170.18 176.53) (xy 157.48 176.53))
 		(stroke (width 0) (type default))
-		(uuid "e971ec1c-dde7-5049-b375-a47212030097")
+		(uuid "1bdb115a-209c-5ecc-ade3-dcc32ef525f9")
 	)
 	(label "DXL_DATA"
 		(at 157.48 176.53 180)
@@ -12102,14 +12110,14 @@
 			(font (size 1.27 1.27))
 			(justify right bottom)
 		)
-		(uuid "8d4c04fa-6c2f-5cfa-be6e-76c2a4591a93")
+		(uuid "23af5a05-b4e7-5a27-89c1-a430bf0265ce")
 	)
 	(rectangle
 		(start 12.7 121.92)
 		(end 182.88 227.33)
 		(stroke (width 0.15) (type dash))
 		(fill (type none))
-		(uuid "724c65ad-855f-5190-8ce8-30aee587416a")
+		(uuid "1486a95a-ae19-5b4b-871a-b1a0ebdc9359")
 	)
 	(text "Dynamixel / Feetech port (half-duplex TTL, 5 V): 2x JST EH, 1x Molex 5264"
 		(exclude_from_sim no)
@@ -12118,7 +12126,7 @@
 			(font (size 2 2) (bold yes))
 			(justify left top)
 		)
-		(uuid "031d0a01-7a65-5c3a-8896-0669fb68dd3f")
+		(uuid "737dfde7-702b-5eee-9a5f-d3c29ff4e425")
 	)
 	(symbol
 		(lib_id "OfficeDeskSetup:VL53L7CX")
@@ -12248,7 +12256,7 @@
 	(wire
 		(pts (xy 213.36 143.51) (xy 210.82 143.51))
 		(stroke (width 0) (type default))
-		(uuid "24f2d85b-0720-5dea-b335-211e272b15b2")
+		(uuid "8a00f68f-367b-5f90-91a0-81b5dc125af7")
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -12260,8 +12268,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "e0f26254-7c7d-5443-98e9-2008dcfa2c34")
-		(property "Reference" "#PWR230"
+		(uuid "334a3941-8116-5af4-a823-39d5ea6ec820")
+		(property "Reference" "#PWR227"
 			(at 210.82 143.51 0)
 			(hide yes)
 			(show_name no)
@@ -12306,12 +12314,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "09da52c2-bf79-5d2f-a12a-de0450b7776c")
+			(uuid "172ee804-9997-5f5f-86f6-75cbb8f241c8")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR230")
+					(reference "#PWR227")
 					(unit 1)
 				)
 			)
@@ -12320,7 +12328,7 @@
 	(wire
 		(pts (xy 213.36 146.05) (xy 210.82 146.05))
 		(stroke (width 0) (type default))
-		(uuid "8a00f68f-367b-5f90-91a0-81b5dc125af7")
+		(uuid "8603be9b-dae8-5ad2-9292-e8e0cf94fed2")
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -12332,8 +12340,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "7097a235-7314-5fa1-9481-de0fc128cee6")
-		(property "Reference" "#PWR231"
+		(uuid "91703224-12be-58db-8e06-e82a26c2162f")
+		(property "Reference" "#PWR228"
 			(at 210.82 146.05 0)
 			(hide yes)
 			(show_name no)
@@ -12378,12 +12386,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "61659d55-1f83-52b8-ab05-7c7dcee5bb89")
+			(uuid "195e9356-cc04-563c-b15a-b0db1633e1d8")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR231")
+					(reference "#PWR228")
 					(unit 1)
 				)
 			)
@@ -12392,7 +12400,7 @@
 	(wire
 		(pts (xy 213.36 148.59) (xy 210.82 148.59))
 		(stroke (width 0) (type default))
-		(uuid "8603be9b-dae8-5ad2-9292-e8e0cf94fed2")
+		(uuid "12327db7-5aae-5579-9cc1-b5da0ad75fee")
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -12404,8 +12412,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "facbb34c-b3c3-59c1-a5d3-f8e2290a04c1")
-		(property "Reference" "#PWR232"
+		(uuid "21a3ca4a-d263-5319-bc25-b4c1b618d239")
+		(property "Reference" "#PWR229"
 			(at 210.82 148.59 0)
 			(hide yes)
 			(show_name no)
@@ -12450,12 +12458,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "35a3558a-ee33-59e5-92f8-5040df7f089b")
+			(uuid "df08e18e-ab4d-5691-be09-4e963fb7cba2")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR232")
+					(reference "#PWR229")
 					(unit 1)
 				)
 			)
@@ -12464,7 +12472,7 @@
 	(wire
 		(pts (xy 213.36 156.21) (xy 210.82 156.21))
 		(stroke (width 0) (type default))
-		(uuid "12327db7-5aae-5579-9cc1-b5da0ad75fee")
+		(uuid "7e94244d-b00e-5efa-9900-068d03989123")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -12476,8 +12484,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "a7a42e8f-ec61-52b2-8f3a-70ec88e426b5")
-		(property "Reference" "#PWR233"
+		(uuid "e0f26254-7c7d-5443-98e9-2008dcfa2c34")
+		(property "Reference" "#PWR230"
 			(at 210.82 156.21 0)
 			(hide yes)
 			(show_name no)
@@ -12523,12 +12531,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "cbda7704-fbad-5dbf-9f1c-e7e080903e7f")
+			(uuid "09da52c2-bf79-5d2f-a12a-de0450b7776c")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR233")
+					(reference "#PWR230")
 					(unit 1)
 				)
 			)
@@ -12537,7 +12545,7 @@
 	(wire
 		(pts (xy 213.36 158.75) (xy 210.82 158.75))
 		(stroke (width 0) (type default))
-		(uuid "7e94244d-b00e-5efa-9900-068d03989123")
+		(uuid "51da4279-7de7-548a-9f39-d2c1ca3bdea1")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -12549,8 +12557,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "56d9b298-d296-578e-96fb-e4bf93058cd8")
-		(property "Reference" "#PWR234"
+		(uuid "7097a235-7314-5fa1-9481-de0fc128cee6")
+		(property "Reference" "#PWR231"
 			(at 210.82 158.75 0)
 			(hide yes)
 			(show_name no)
@@ -12596,12 +12604,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "4d64b865-baa1-5d36-aa8a-301cdde70aea")
+			(uuid "61659d55-1f83-52b8-ab05-7c7dcee5bb89")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR234")
+					(reference "#PWR231")
 					(unit 1)
 				)
 			)
@@ -12610,7 +12618,7 @@
 	(wire
 		(pts (xy 213.36 161.29) (xy 210.82 161.29))
 		(stroke (width 0) (type default))
-		(uuid "51da4279-7de7-548a-9f39-d2c1ca3bdea1")
+		(uuid "52c6f248-b66d-5274-b484-1634b16c5ec2")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -12622,8 +12630,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "21e08dcb-0a0d-53a0-b82d-2fdb6ada2dae")
-		(property "Reference" "#PWR235"
+		(uuid "facbb34c-b3c3-59c1-a5d3-f8e2290a04c1")
+		(property "Reference" "#PWR232"
 			(at 210.82 161.29 0)
 			(hide yes)
 			(show_name no)
@@ -12669,12 +12677,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "7917aff8-3ea4-5f81-9b75-754e7804f0fa")
+			(uuid "35a3558a-ee33-59e5-92f8-5040df7f089b")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR235")
+					(reference "#PWR232")
 					(unit 1)
 				)
 			)
@@ -12683,7 +12691,7 @@
 	(wire
 		(pts (xy 238.76 143.51) (xy 241.3 143.51))
 		(stroke (width 0) (type default))
-		(uuid "52c6f248-b66d-5274-b484-1634b16c5ec2")
+		(uuid "4164ae8d-9025-5584-8614-8338ade03562")
 	)
 	(label "I2C2_SDA"
 		(at 241.3 143.51 0)
@@ -12691,12 +12699,12 @@
 			(font (size 1.27 1.27))
 			(justify left bottom)
 		)
-		(uuid "8dd95f2a-0628-5abe-9b78-7a3739718942")
+		(uuid "b765c02d-8b91-5c0a-b7ea-8a166247da66")
 	)
 	(wire
 		(pts (xy 238.76 146.05) (xy 241.3 146.05))
 		(stroke (width 0) (type default))
-		(uuid "f6d493cf-b987-56e5-a99d-ba49a0c3d424")
+		(uuid "8b580350-323f-5f90-bc7e-31157ed20c68")
 	)
 	(label "I2C2_SCL"
 		(at 241.3 146.05 0)
@@ -12704,12 +12712,12 @@
 			(font (size 1.27 1.27))
 			(justify left bottom)
 		)
-		(uuid "56e423e6-493f-5abc-8ddb-20e5cb189e44")
+		(uuid "e26f91f8-8fe5-5d38-a3a3-47f92226d576")
 	)
 	(wire
 		(pts (xy 238.76 153.67) (xy 241.3 153.67))
 		(stroke (width 0) (type default))
-		(uuid "5456e6b3-eb88-5b1b-b6bf-4f59d81d1965")
+		(uuid "8ed57ba0-af20-5a74-a732-80eccabc695d")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -12721,8 +12729,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "ec4f40ae-fe0e-531a-81dd-62679806add8")
-		(property "Reference" "#PWR236"
+		(uuid "a7a42e8f-ec61-52b2-8f3a-70ec88e426b5")
+		(property "Reference" "#PWR233"
 			(at 241.3 153.67 0)
 			(hide yes)
 			(show_name no)
@@ -12768,12 +12776,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "cb5d3286-f417-5de9-8666-455603c6eab8")
+			(uuid "cbda7704-fbad-5dbf-9f1c-e7e080903e7f")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR236")
+					(reference "#PWR233")
 					(unit 1)
 				)
 			)
@@ -12782,7 +12790,7 @@
 	(wire
 		(pts (xy 238.76 156.21) (xy 241.3 156.21))
 		(stroke (width 0) (type default))
-		(uuid "8ed57ba0-af20-5a74-a732-80eccabc695d")
+		(uuid "708b885a-f2e6-557c-971e-539ff70bd318")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -12794,8 +12802,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "5a7ffaac-d879-5cc6-a520-978393885161")
-		(property "Reference" "#PWR237"
+		(uuid "56d9b298-d296-578e-96fb-e4bf93058cd8")
+		(property "Reference" "#PWR234"
 			(at 241.3 156.21 0)
 			(hide yes)
 			(show_name no)
@@ -12841,12 +12849,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "c2ee2ec4-2bee-545b-a022-80d02c1c5f15")
+			(uuid "4d64b865-baa1-5d36-aa8a-301cdde70aea")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR237")
+					(reference "#PWR234")
 					(unit 1)
 				)
 			)
@@ -12855,7 +12863,7 @@
 	(wire
 		(pts (xy 238.76 158.75) (xy 241.3 158.75))
 		(stroke (width 0) (type default))
-		(uuid "708b885a-f2e6-557c-971e-539ff70bd318")
+		(uuid "352f3c0a-8345-529d-87d4-ce5ac54dac41")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -12867,8 +12875,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "803598cf-d2bc-593e-a0f0-419ec671797f")
-		(property "Reference" "#PWR238"
+		(uuid "21e08dcb-0a0d-53a0-b82d-2fdb6ada2dae")
+		(property "Reference" "#PWR235"
 			(at 241.3 158.75 0)
 			(hide yes)
 			(show_name no)
@@ -12914,12 +12922,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "f740c0aa-e736-57a6-a884-0bcc64390705")
+			(uuid "7917aff8-3ea4-5f81-9b75-754e7804f0fa")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR238")
+					(reference "#PWR235")
 					(unit 1)
 				)
 			)
@@ -12928,7 +12936,7 @@
 	(wire
 		(pts (xy 238.76 161.29) (xy 241.3 161.29))
 		(stroke (width 0) (type default))
-		(uuid "352f3c0a-8345-529d-87d4-ce5ac54dac41")
+		(uuid "ca4caf79-2d65-5974-96c3-d2a1cfac8740")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -12940,8 +12948,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "05aa4c84-d508-56cd-8b2b-88772a37d032")
-		(property "Reference" "#PWR239"
+		(uuid "ec4f40ae-fe0e-531a-81dd-62679806add8")
+		(property "Reference" "#PWR236"
 			(at 241.3 161.29 0)
 			(hide yes)
 			(show_name no)
@@ -12987,12 +12995,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "3090b692-9fa3-559b-87d6-a4db9c0aa8c7")
+			(uuid "cb5d3286-f417-5de9-8666-455603c6eab8")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR239")
+					(reference "#PWR236")
 					(unit 1)
 				)
 			)
@@ -13000,7 +13008,15 @@
 	)
 	(no_connect
 		(at 238.76 163.83)
-		(uuid "1a19aad0-a098-5ce6-986e-d03ee6194657")
+		(uuid "bf520ff3-ed7b-577e-ae0d-d8d11fac1eec")
+	)
+	(label "TOF_RST"
+		(at 212.09 153.67 180)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right bottom)
+		)
+		(uuid "54b8d28e-920d-5816-8fee-ea012cd5054a")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -13085,12 +13101,12 @@
 	(wire
 		(pts (xy 195.58 153.67) (xy 195.58 156.21))
 		(stroke (width 0) (type default))
-		(uuid "56be4dc3-2c25-50fa-a956-e10ac2c0f41c")
+		(uuid "5757ccf3-4677-56e9-a21a-2cde94b62996")
 	)
 	(wire
 		(pts (xy 195.58 163.83) (xy 195.58 166.37))
 		(stroke (width 0) (type default))
-		(uuid "abfb89ef-c593-5538-a64e-ea9f5096cfda")
+		(uuid "d98e00f3-cd17-5e66-bb3e-b726e7f28210")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -13102,8 +13118,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "ea2c8fa8-4888-5a62-bba7-2aea12f7dc95")
-		(property "Reference" "#PWR240"
+		(uuid "5a7ffaac-d879-5cc6-a520-978393885161")
+		(property "Reference" "#PWR237"
 			(at 195.58 166.37 0)
 			(hide yes)
 			(show_name no)
@@ -13148,12 +13164,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "f1bb67f5-b041-5623-b166-7603b622a76c")
+			(uuid "c2ee2ec4-2bee-545b-a022-80d02c1c5f15")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR240")
+					(reference "#PWR237")
 					(unit 1)
 				)
 			)
@@ -13162,7 +13178,7 @@
 	(wire
 		(pts (xy 213.36 153.67) (xy 195.58 153.67))
 		(stroke (width 0) (type default))
-		(uuid "5757ccf3-4677-56e9-a21a-2cde94b62996")
+		(uuid "c0b93672-cf59-580d-83f2-7c5ce4e1d258")
 	)
 	(label "TOF_INT"
 		(at 240.03 148.59 0)
@@ -13170,7 +13186,7 @@
 			(font (size 1.27 1.27))
 			(justify left bottom)
 		)
-		(uuid "4c94b03e-5699-58cb-b948-bcc4821899d7")
+		(uuid "6fcbc297-435b-5c14-93fc-c6f490993749")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -13255,7 +13271,7 @@
 	(wire
 		(pts (xy 254 138.43) (xy 254 135.89))
 		(stroke (width 0) (type default))
-		(uuid "c0b93672-cf59-580d-83f2-7c5ce4e1d258")
+		(uuid "68d9422a-fc5a-503e-adaf-414ea64d4413")
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -13267,8 +13283,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "90ee50dd-e29d-5d08-b9eb-8803211c2fad")
-		(property "Reference" "#PWR241"
+		(uuid "803598cf-d2bc-593e-a0f0-419ec671797f")
+		(property "Reference" "#PWR238"
 			(at 254 135.89 0)
 			(hide yes)
 			(show_name no)
@@ -13313,12 +13329,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "8829b53d-e360-526d-afb9-b1f8502f3d91")
+			(uuid "f740c0aa-e736-57a6-a884-0bcc64390705")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR241")
+					(reference "#PWR238")
 					(unit 1)
 				)
 			)
@@ -13327,12 +13343,20 @@
 	(wire
 		(pts (xy 254 148.59) (xy 254 146.05))
 		(stroke (width 0) (type default))
-		(uuid "f5511683-c499-56dc-a114-6627b5986618")
+		(uuid "9747e171-978c-59d7-aa47-9190748c2337")
 	)
 	(wire
 		(pts (xy 238.76 148.59) (xy 254 148.59))
 		(stroke (width 0) (type default))
-		(uuid "68d9422a-fc5a-503e-adaf-414ea64d4413")
+		(uuid "15707656-ef27-555c-8502-67c97758ba9a")
+	)
+	(label "TOF_LPN"
+		(at 212.09 151.13 180)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right bottom)
+		)
+		(uuid "7b6d2697-b952-5457-a4a0-f4f495e857b7")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -13417,7 +13441,7 @@
 	(wire
 		(pts (xy 195.58 140.97) (xy 195.58 138.43))
 		(stroke (width 0) (type default))
-		(uuid "9747e171-978c-59d7-aa47-9190748c2337")
+		(uuid "a14f72d7-a129-5f8d-be5f-6d5d46f575a3")
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -13429,8 +13453,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "3866279e-6a7a-5b69-94ce-9be0058e7f78")
-		(property "Reference" "#PWR242"
+		(uuid "05aa4c84-d508-56cd-8b2b-88772a37d032")
+		(property "Reference" "#PWR239"
 			(at 195.58 138.43 0)
 			(hide yes)
 			(show_name no)
@@ -13475,12 +13499,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "2a014d47-e8d1-5f1c-b0c8-34d39c8b6e4e")
+			(uuid "3090b692-9fa3-559b-87d6-a4db9c0aa8c7")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR242")
+					(reference "#PWR239")
 					(unit 1)
 				)
 			)
@@ -13489,12 +13513,20 @@
 	(wire
 		(pts (xy 195.58 151.13) (xy 195.58 148.59))
 		(stroke (width 0) (type default))
-		(uuid "15707656-ef27-555c-8502-67c97758ba9a")
+		(uuid "e8b32a50-ab9c-5f17-8fc5-cadc1e03c6ab")
 	)
 	(wire
 		(pts (xy 213.36 151.13) (xy 195.58 151.13))
 		(stroke (width 0) (type default))
-		(uuid "333a0d2f-43e3-572e-897f-f34833dc9540")
+		(uuid "c38bc73b-3065-5145-94be-ed30453c1b97")
+	)
+	(label "TOF_RSVD6"
+		(at 240.03 151.13 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left bottom)
+		)
+		(uuid "97e1a5ff-00b4-5e52-bcd8-da232a887205")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -13579,7 +13611,7 @@
 	(wire
 		(pts (xy 264.16 140.97) (xy 264.16 138.43))
 		(stroke (width 0) (type default))
-		(uuid "a14f72d7-a129-5f8d-be5f-6d5d46f575a3")
+		(uuid "5aab0774-5acb-532b-9ded-acb91a7acf96")
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -13591,8 +13623,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "110e7851-6c61-596e-b364-f04a15608ce5")
-		(property "Reference" "#PWR243"
+		(uuid "ea2c8fa8-4888-5a62-bba7-2aea12f7dc95")
+		(property "Reference" "#PWR240"
 			(at 264.16 138.43 0)
 			(hide yes)
 			(show_name no)
@@ -13637,12 +13669,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "a5b849dc-4b4f-5fad-95aa-ec9a17e34076")
+			(uuid "f1bb67f5-b041-5623-b166-7603b622a76c")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR243")
+					(reference "#PWR240")
 					(unit 1)
 				)
 			)
@@ -13651,12 +13683,12 @@
 	(wire
 		(pts (xy 264.16 151.13) (xy 264.16 148.59))
 		(stroke (width 0) (type default))
-		(uuid "e8b32a50-ab9c-5f17-8fc5-cadc1e03c6ab")
+		(uuid "110260e1-94b6-517d-b61a-d507a5f6e80c")
 	)
 	(wire
 		(pts (xy 238.76 151.13) (xy 264.16 151.13))
 		(stroke (width 0) (type default))
-		(uuid "c38bc73b-3065-5145-94be-ed30453c1b97")
+		(uuid "36bedb5e-d623-58f7-a97d-eb6fd3657a8e")
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -13981,7 +14013,7 @@
 	(wire
 		(pts (xy 279.4 140.97) (xy 279.4 138.43))
 		(stroke (width 0) (type default))
-		(uuid "858fdf64-de6e-5dc7-b2c6-08dbc73ae5b9")
+		(uuid "1d33e512-b8ea-5c62-807f-cb74c0353b1e")
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -13993,8 +14025,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "8edeb805-9052-55f7-8f63-82c3457289dc")
-		(property "Reference" "#PWR244"
+		(uuid "90ee50dd-e29d-5d08-b9eb-8803211c2fad")
+		(property "Reference" "#PWR241"
 			(at 279.4 138.43 0)
 			(hide yes)
 			(show_name no)
@@ -14039,12 +14071,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "307db1ac-c184-5f30-89ce-1c50c712e627")
+			(uuid "8829b53d-e360-526d-afb9-b1f8502f3d91")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR244")
+					(reference "#PWR241")
 					(unit 1)
 				)
 			)
@@ -14053,7 +14085,7 @@
 	(wire
 		(pts (xy 294.64 140.97) (xy 294.64 138.43))
 		(stroke (width 0) (type default))
-		(uuid "5aab0774-5acb-532b-9ded-acb91a7acf96")
+		(uuid "2e56523a-bd14-527d-a7cb-55584497f694")
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -14065,8 +14097,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "9525422f-47cf-557b-b68b-2ed6d1c65692")
-		(property "Reference" "#PWR245"
+		(uuid "3866279e-6a7a-5b69-94ce-9be0058e7f78")
+		(property "Reference" "#PWR242"
 			(at 294.64 138.43 0)
 			(hide yes)
 			(show_name no)
@@ -14111,12 +14143,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "72c46618-0a6a-5b1f-82e6-89d2b674fc06")
+			(uuid "2a014d47-e8d1-5f1c-b0c8-34d39c8b6e4e")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR245")
+					(reference "#PWR242")
 					(unit 1)
 				)
 			)
@@ -14125,7 +14157,7 @@
 	(wire
 		(pts (xy 309.88 140.97) (xy 309.88 138.43))
 		(stroke (width 0) (type default))
-		(uuid "110260e1-94b6-517d-b61a-d507a5f6e80c")
+		(uuid "dc861ff0-4da9-592c-a53a-3863ef01d032")
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -14137,8 +14169,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "d7652ef3-dc28-52ed-89ec-8bf64014c4ec")
-		(property "Reference" "#PWR246"
+		(uuid "110e7851-6c61-596e-b364-f04a15608ce5")
+		(property "Reference" "#PWR243"
 			(at 309.88 138.43 0)
 			(hide yes)
 			(show_name no)
@@ -14183,12 +14215,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "828e62c8-6454-558a-9218-434ee632c2bd")
+			(uuid "a5b849dc-4b4f-5fad-95aa-ec9a17e34076")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR246")
+					(reference "#PWR243")
 					(unit 1)
 				)
 			)
@@ -14197,7 +14229,7 @@
 	(wire
 		(pts (xy 325.12 140.97) (xy 325.12 138.43))
 		(stroke (width 0) (type default))
-		(uuid "36bedb5e-d623-58f7-a97d-eb6fd3657a8e")
+		(uuid "9879b8d9-6c58-5aca-8e27-b00fd0dbe963")
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -14209,8 +14241,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "24e873c2-52d8-5d11-8e35-a3e6eff19297")
-		(property "Reference" "#PWR247"
+		(uuid "8edeb805-9052-55f7-8f63-82c3457289dc")
+		(property "Reference" "#PWR244"
 			(at 325.12 138.43 0)
 			(hide yes)
 			(show_name no)
@@ -14255,12 +14287,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "8c96daa8-82ba-5ed0-b994-61a41e634aa9")
+			(uuid "307db1ac-c184-5f30-89ce-1c50c712e627")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR247")
+					(reference "#PWR244")
 					(unit 1)
 				)
 			)
@@ -14269,7 +14301,7 @@
 	(wire
 		(pts (xy 279.4 148.59) (xy 279.4 151.13))
 		(stroke (width 0) (type default))
-		(uuid "1d33e512-b8ea-5c62-807f-cb74c0353b1e")
+		(uuid "27c5b831-eb88-50dc-ba50-b490b43c1877")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -14281,8 +14313,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "f527cc91-8e6b-5fb7-860a-b2d5e4e7a564")
-		(property "Reference" "#PWR248"
+		(uuid "9525422f-47cf-557b-b68b-2ed6d1c65692")
+		(property "Reference" "#PWR245"
 			(at 279.4 151.13 0)
 			(hide yes)
 			(show_name no)
@@ -14327,12 +14359,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "e1712aa1-149f-5f9e-aac5-7e21b73b28c5")
+			(uuid "72c46618-0a6a-5b1f-82e6-89d2b674fc06")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR248")
+					(reference "#PWR245")
 					(unit 1)
 				)
 			)
@@ -14341,7 +14373,7 @@
 	(wire
 		(pts (xy 294.64 148.59) (xy 294.64 151.13))
 		(stroke (width 0) (type default))
-		(uuid "2e56523a-bd14-527d-a7cb-55584497f694")
+		(uuid "225a6cb3-3ee0-51fe-ba88-1f53139f5f01")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -14353,8 +14385,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "a468fad0-0dc9-54d1-b59b-9e3011300dca")
-		(property "Reference" "#PWR249"
+		(uuid "d7652ef3-dc28-52ed-89ec-8bf64014c4ec")
+		(property "Reference" "#PWR246"
 			(at 294.64 151.13 0)
 			(hide yes)
 			(show_name no)
@@ -14399,12 +14431,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "e5d7a9e3-a754-5191-b116-b5af24c066c7")
+			(uuid "828e62c8-6454-558a-9218-434ee632c2bd")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR249")
+					(reference "#PWR246")
 					(unit 1)
 				)
 			)
@@ -14413,7 +14445,7 @@
 	(wire
 		(pts (xy 309.88 148.59) (xy 309.88 151.13))
 		(stroke (width 0) (type default))
-		(uuid "dc861ff0-4da9-592c-a53a-3863ef01d032")
+		(uuid "44732193-464a-5938-8b15-95cba05e54d7")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -14425,8 +14457,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "c02f2334-270f-571e-95b9-073ec5edf57e")
-		(property "Reference" "#PWR250"
+		(uuid "24e873c2-52d8-5d11-8e35-a3e6eff19297")
+		(property "Reference" "#PWR247"
 			(at 309.88 151.13 0)
 			(hide yes)
 			(show_name no)
@@ -14471,12 +14503,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "975bb143-2d36-59e1-8620-d86bc72db365")
+			(uuid "8c96daa8-82ba-5ed0-b994-61a41e634aa9")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR250")
+					(reference "#PWR247")
 					(unit 1)
 				)
 			)
@@ -14485,7 +14517,7 @@
 	(wire
 		(pts (xy 325.12 148.59) (xy 325.12 151.13))
 		(stroke (width 0) (type default))
-		(uuid "9879b8d9-6c58-5aca-8e27-b00fd0dbe963")
+		(uuid "ecc2617a-fb78-59aa-9035-463afe46b2d6")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -14497,8 +14529,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "3c091b21-7757-50c5-8a8f-81481b4174b4")
-		(property "Reference" "#PWR251"
+		(uuid "f527cc91-8e6b-5fb7-860a-b2d5e4e7a564")
+		(property "Reference" "#PWR248"
 			(at 325.12 151.13 0)
 			(hide yes)
 			(show_name no)
@@ -14543,12 +14575,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "223a44bf-d84d-5ef9-b89b-d2ed6bcb58c1")
+			(uuid "e1712aa1-149f-5f9e-aac5-7e21b73b28c5")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR251")
+					(reference "#PWR248")
 					(unit 1)
 				)
 			)
@@ -14645,7 +14677,7 @@
 	(wire
 		(pts (xy 355.6 135.89) (xy 353.06 135.89))
 		(stroke (width 0) (type default))
-		(uuid "27c5b831-eb88-50dc-ba50-b490b43c1877")
+		(uuid "de268c87-cf67-5436-8ec8-2a5c652c0ad8")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -14657,8 +14689,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "42fb6d62-3280-5a14-a0ea-09d4d3186de9")
-		(property "Reference" "#PWR252"
+		(uuid "a468fad0-0dc9-54d1-b59b-9e3011300dca")
+		(property "Reference" "#PWR249"
 			(at 353.06 135.89 0)
 			(hide yes)
 			(show_name no)
@@ -14704,12 +14736,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "fcd2a6d2-d17b-5999-84df-ec5a0a70eff3")
+			(uuid "e5d7a9e3-a754-5191-b116-b5af24c066c7")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR252")
+					(reference "#PWR249")
 					(unit 1)
 				)
 			)
@@ -14718,7 +14750,7 @@
 	(wire
 		(pts (xy 355.6 138.43) (xy 353.06 138.43))
 		(stroke (width 0) (type default))
-		(uuid "225a6cb3-3ee0-51fe-ba88-1f53139f5f01")
+		(uuid "0f677815-55f2-5ee1-9b34-24649f420f0c")
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -14730,8 +14762,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "3d0ce2af-d82d-5589-983d-67b335f1fed1")
-		(property "Reference" "#PWR253"
+		(uuid "c02f2334-270f-571e-95b9-073ec5edf57e")
+		(property "Reference" "#PWR250"
 			(at 353.06 138.43 0)
 			(hide yes)
 			(show_name no)
@@ -14776,12 +14808,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "cb7d9a44-aca1-5dcc-897a-585cc90c8a93")
+			(uuid "975bb143-2d36-59e1-8620-d86bc72db365")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR253")
+					(reference "#PWR250")
 					(unit 1)
 				)
 			)
@@ -14790,7 +14822,7 @@
 	(wire
 		(pts (xy 355.6 140.97) (xy 353.06 140.97))
 		(stroke (width 0) (type default))
-		(uuid "44732193-464a-5938-8b15-95cba05e54d7")
+		(uuid "5d1ed3da-a36c-550d-820b-92146e5f77e7")
 	)
 	(label "I2C2_SDA"
 		(at 353.06 140.97 180)
@@ -14798,12 +14830,12 @@
 			(font (size 1.27 1.27))
 			(justify right bottom)
 		)
-		(uuid "c45915fc-ce44-515b-99ed-38b8e15bfd48")
+		(uuid "2f782082-b1f0-5139-9c6f-bf60c7017997")
 	)
 	(wire
 		(pts (xy 355.6 143.51) (xy 353.06 143.51))
 		(stroke (width 0) (type default))
-		(uuid "de268c87-cf67-5436-8ec8-2a5c652c0ad8")
+		(uuid "647cbacf-72b7-5d3c-aa27-58b13f62572e")
 	)
 	(label "I2C2_SCL"
 		(at 353.06 143.51 180)
@@ -14811,12 +14843,12 @@
 			(font (size 1.27 1.27))
 			(justify right bottom)
 		)
-		(uuid "bf5ebf97-a439-5df7-9141-695b59094d8b")
+		(uuid "2f8c02ae-26b2-5940-99ef-651d92646cfc")
 	)
 	(wire
 		(pts (xy 360.68 148.59) (xy 360.68 151.13))
 		(stroke (width 0) (type default))
-		(uuid "5d1ed3da-a36c-550d-820b-92146e5f77e7")
+		(uuid "0f87ca41-2838-5c67-ad91-5db118b43991")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -14828,8 +14860,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "6461daa2-cb46-52d2-86b4-5ba1dbdbd055")
-		(property "Reference" "#PWR254"
+		(uuid "3c091b21-7757-50c5-8a8f-81481b4174b4")
+		(property "Reference" "#PWR251"
 			(at 360.68 151.13 0)
 			(hide yes)
 			(show_name no)
@@ -14874,12 +14906,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "fcb3a708-bcb4-5d34-b006-29f74073af9c")
+			(uuid "223a44bf-d84d-5ef9-b89b-d2ed6bcb58c1")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR254")
+					(reference "#PWR251")
 					(unit 1)
 				)
 			)
@@ -14980,7 +15012,7 @@
 	(wire
 		(pts (xy 434.34 156.21) (xy 434.34 158.75))
 		(stroke (width 0) (type default))
-		(uuid "838781a7-4860-5cb7-8f6d-778ba6b7715e")
+		(uuid "ac200403-c3e6-588d-8a48-244bcf4ab494")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -14992,8 +15024,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "321715a1-80e5-5da1-943a-afb0539c4eac")
-		(property "Reference" "#PWR255"
+		(uuid "42fb6d62-3280-5a14-a0ea-09d4d3186de9")
+		(property "Reference" "#PWR252"
 			(at 434.34 158.75 0)
 			(hide yes)
 			(show_name no)
@@ -15038,12 +15070,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "a3606344-3827-55cb-ae74-d7cb754c322b")
+			(uuid "fcd2a6d2-d17b-5999-84df-ec5a0a70eff3")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR255")
+					(reference "#PWR252")
 					(unit 1)
 				)
 			)
@@ -15052,7 +15084,7 @@
 	(wire
 		(pts (xy 439.42 151.13) (xy 441.96 151.13))
 		(stroke (width 0) (type default))
-		(uuid "647cbacf-72b7-5d3c-aa27-58b13f62572e")
+		(uuid "8c9d634d-f6ea-5a46-b080-2c4a224f18ae")
 	)
 	(label "I2C2_SCL"
 		(at 441.96 151.13 0)
@@ -15060,12 +15092,12 @@
 			(font (size 1.27 1.27))
 			(justify left bottom)
 		)
-		(uuid "2f8c02ae-26b2-5940-99ef-651d92646cfc")
+		(uuid "0a9493c1-acb9-56bd-9e75-210edaecb0d3")
 	)
 	(wire
 		(pts (xy 434.34 143.51) (xy 434.34 140.97))
 		(stroke (width 0) (type default))
-		(uuid "0f87ca41-2838-5c67-ad91-5db118b43991")
+		(uuid "eda79771-9218-5511-8689-59309249f026")
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -15077,8 +15109,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "471512ab-feb4-5d9c-b832-7f94f6334cc2")
-		(property "Reference" "#PWR256"
+		(uuid "3d0ce2af-d82d-5589-983d-67b335f1fed1")
+		(property "Reference" "#PWR253"
 			(at 434.34 140.97 0)
 			(hide yes)
 			(show_name no)
@@ -15123,12 +15155,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "7b815c4b-e306-50ad-9cd3-83097cbaa447")
+			(uuid "cb7d9a44-aca1-5dcc-897a-585cc90c8a93")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR256")
+					(reference "#PWR253")
 					(unit 1)
 				)
 			)
@@ -15137,7 +15169,7 @@
 	(wire
 		(pts (xy 439.42 148.59) (xy 441.96 148.59))
 		(stroke (width 0) (type default))
-		(uuid "ac200403-c3e6-588d-8a48-244bcf4ab494")
+		(uuid "46bd3e80-39d7-55ed-8605-6e69b4a1c392")
 	)
 	(label "I2C2_SDA"
 		(at 441.96 148.59 0)
@@ -15145,7 +15177,7 @@
 			(font (size 1.27 1.27))
 			(justify left bottom)
 		)
-		(uuid "959f0c6a-8ad2-56b3-b8fc-d5bb0d467361")
+		(uuid "b3b69f3b-956b-5ca9-9e37-3cddc2b2e2b5")
 	)
 	(label "I2C2_SDA"
 		(at 427.99 148.59 180)
@@ -15153,7 +15185,7 @@
 			(font (size 1.27 1.27))
 			(justify right bottom)
 		)
-		(uuid "0a9493c1-acb9-56bd-9e75-210edaecb0d3")
+		(uuid "07e9f64a-9212-5bfb-8477-8a9541c94436")
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
@@ -15304,7 +15336,7 @@
 	(wire
 		(pts (xy 398.78 138.43) (xy 398.78 135.89))
 		(stroke (width 0) (type default))
-		(uuid "eda79771-9218-5511-8689-59309249f026")
+		(uuid "c1c0990e-3b84-50e7-9bf5-5f7210016564")
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -15316,8 +15348,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "99fb7d3e-0676-50b1-b771-4fbf8aa9bb78")
-		(property "Reference" "#PWR257"
+		(uuid "6461daa2-cb46-52d2-86b4-5ba1dbdbd055")
+		(property "Reference" "#PWR254"
 			(at 398.78 135.89 0)
 			(hide yes)
 			(show_name no)
@@ -15362,12 +15394,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "2b85b53b-61bd-52a6-babf-aff6a2e32041")
+			(uuid "fcb3a708-bcb4-5d34-b006-29f74073af9c")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR257")
+					(reference "#PWR254")
 					(unit 1)
 				)
 			)
@@ -15376,23 +15408,23 @@
 	(wire
 		(pts (xy 398.78 148.59) (xy 398.78 146.05))
 		(stroke (width 0) (type default))
-		(uuid "46bd3e80-39d7-55ed-8605-6e69b4a1c392")
+		(uuid "65de88d8-3649-5bc3-a5b8-6d4d755c4af7")
 	)
 	(wire
 		(pts (xy 429.26 148.59) (xy 411.48 148.59))
 		(stroke (width 0) (type default))
-		(uuid "c1421205-3b47-5332-9652-7c0bf5358002")
+		(uuid "ec2c042f-cd26-53d3-a1bf-8532ceb218b6")
 	)
 	(wire
 		(pts (xy 411.48 148.59) (xy 398.78 148.59))
 		(stroke (width 0) (type default))
-		(uuid "5bb6e1bd-f580-528f-be7e-ecece0387262")
+		(uuid "02268542-ee70-5f80-9c9f-557a2a393ce1")
 	)
 	(junction
 		(at 411.48 148.59)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "743fbaa6-0e0f-5b8e-b3d0-9c75860f84bb")
+		(uuid "0b9d50c0-cf26-5efc-ae6e-8dd271dc6dde")
 	)
 	(label "I2C2_SCL"
 		(at 427.99 151.13 180)
@@ -15400,7 +15432,7 @@
 			(font (size 1.27 1.27))
 			(justify right bottom)
 		)
-		(uuid "c8051107-798f-5163-862f-545be8a9886e")
+		(uuid "ab9eab95-e555-54a7-a8c0-350d723e3625")
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
@@ -15551,7 +15583,7 @@
 	(wire
 		(pts (xy 378.46 140.97) (xy 378.46 138.43))
 		(stroke (width 0) (type default))
-		(uuid "ec2c042f-cd26-53d3-a1bf-8532ceb218b6")
+		(uuid "10323fe4-0e04-5226-8b82-b814f5b92377")
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -15563,8 +15595,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "ddb29741-430f-55bc-ba55-b88074f12ad9")
-		(property "Reference" "#PWR258"
+		(uuid "321715a1-80e5-5da1-943a-afb0539c4eac")
+		(property "Reference" "#PWR255"
 			(at 378.46 138.43 0)
 			(hide yes)
 			(show_name no)
@@ -15609,12 +15641,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "ff9e7f41-64f3-56e1-a7d3-c5e5d635a4ea")
+			(uuid "a3606344-3827-55cb-ae74-d7cb754c322b")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/6d8d2dc9-8b0f-5602-b733-534218842a25"
-					(reference "#PWR258")
+					(reference "#PWR255")
 					(unit 1)
 				)
 			)
@@ -15623,30 +15655,30 @@
 	(wire
 		(pts (xy 378.46 151.13) (xy 378.46 148.59))
 		(stroke (width 0) (type default))
-		(uuid "02268542-ee70-5f80-9c9f-557a2a393ce1")
+		(uuid "41b2deeb-5d25-57a7-a21f-f9f58f79eaff")
 	)
 	(wire
 		(pts (xy 429.26 151.13) (xy 391.16 151.13))
 		(stroke (width 0) (type default))
-		(uuid "662ba5bd-d0f3-5a94-acf6-793524acbe56")
+		(uuid "f15bd101-9382-5f7a-a039-a0046c4d581a")
 	)
 	(wire
 		(pts (xy 391.16 151.13) (xy 378.46 151.13))
 		(stroke (width 0) (type default))
-		(uuid "2a69faf4-c1c7-5c35-ac5b-34b9ed9d7fcb")
+		(uuid "fe6d0a1e-c7ff-50df-87a1-31d81d6c304c")
 	)
 	(junction
 		(at 391.16 151.13)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "77dc8cd6-99eb-5e38-a296-7ffe325552c4")
+		(uuid "91bbc7ec-16bb-548a-9f36-92d40c98a74c")
 	)
 	(rectangle
 		(start 190.5 121.92)
 		(end 457.2 173.99)
 		(stroke (width 0.15) (type dash))
 		(fill (type none))
-		(uuid "9b7e06d8-15ff-50a2-85ef-2e8f5c227871")
+		(uuid "6d820269-8d8a-53e2-bfbb-21f1e7453407")
 	)
 	(text "VL53L7CX time-of-flight (I2C 2, 0x29), Qwiic"
 		(exclude_from_sim no)
@@ -15655,7 +15687,7 @@
 			(font (size 2 2) (bold yes))
 			(justify left top)
 		)
-		(uuid "b021331f-5882-5226-9846-f92792cefec2")
+		(uuid "1c1df467-9333-5e37-8da3-cebadd2d00b7")
 	)
 	(embedded_fonts no)
 )

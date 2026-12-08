@@ -586,13 +586,13 @@ def mcu_main(d, X):
                               7: 'SPI_SCLK', 8: 'SPI_MOSI', 9: 'TFT_DC', 10: 'I2S_BCLK', 11: 'MIC_SD', 12: 'I2S_LRCLK', 23: 'LINK_M2I',
                               24: 'I2S_DOUT', 25: 'TFT_CS', 26: 'LINK_I2M', 27: 'RGB_DIN', 28: 'MCP3008_CS'}, 'USB_MAIN', 'pcb')
 
-    b = sh.block('Main I2C bus: pull-ups, Qwiic')
+    b = sh.block('Main I2C bus: pull-ups')
     R(b, '2.2k', '+3V3', 'I2C_SDA')
     R(b, '2.2k', '+3V3', 'I2C_SCL')
     tp(b, 'I2C_SDA')
     tp(b, 'I2C_SCL')
     b.col()
-    qwiic(b, 'main', 'I2C_SDA', 'I2C_SCL')
+    b.skip_ref('J')         # the main bus's Qwiic (J9) made room for the AS5600 socket J42 (2026-12-08): later references stay
     b.col()
     esd(b, 'I2C_SDA', 'I2C_SCL')
 
@@ -842,8 +842,15 @@ def i2c_parts(d, X):
     esd(b, 'MUX4_SDA', 'MUX4_SCL')
     b.skip_ref('U')
     b.col()
-    for k, i in enumerate((5, 6)):      # AS5600 module (0x36) with a 1x4 male plug: GND, 3.3 V, SDA, SCL
-        conn(b, 'AS5600 ch %d' % i, ['GND', '+3V3', 'MUX%d_SDA' % i, 'MUX%d_SCL' % i], socket(4), flow=True, ref='J%d' % (42 + k))
+    # two AS5600 modules (0x36), each with a 1x4 male plug (GND, 3.3 V, SDA, SCL), side by side in one 2x4 socket where
+    # the main bus's Qwiic was: ch 5 in the row of odd pins, ch 6 in the row of even pins
+    pins = {}
+    for k, i in enumerate((5, 6)):
+        for n, net in enumerate(('GND', '+3V3', 'MUX%d_SDA' % i, 'MUX%d_SCL' % i)):
+            pins[str(2 * n + 1 + k)] = net
+    b.ic('Connector_Generic:Conn_02x04_Odd_Even', 'J', 'AS5600 ch 5/6', pins, flow=True, ref='J42',
+         fields=fields('Connector_PinSocket_2.54mm:PinSocket_2x04_P2.54mm_Vertical'))
+    for k, i in enumerate((5, 6)):
         esd(b, 'MUX%d_SDA' % i, 'MUX%d_SCL' % i, ref='U%d' % (49 + k))
     b.note('AS5600: fixed address 0x36, one module per channel.')
 
@@ -1029,8 +1036,8 @@ Nets that cross sheets have global labels; power rails: GND, +3V3, +5V (symbols)
 
 Main I2C bus (ESP 'main' GPIO2/3): 0x08 HUSB238, 0x10 VEML7700, 0x20 MCP23017, 0x36 AS5600, 0x38 AHT20, 0x40 INA226,
 0x41 PCA9685, 0x48 ADS1115, 0x6A LSM6DS3TR-C, 0x6B BQ25792, 0x71 TCA9548A (0x70 kept free: PCA9685 All-Call).
-Behind the TCA9548A: 0x6D WF100DPZ on ch 0-3; ch 4 Qwiic; 0x36 AS5600 modules on the headers of ch 5 and 6; ch 7 unused. I2C 2 (ESP 'io' GPIO2/3): 0x29 VL53L7CX
-+ Qwiic. Qwiic: 3 in all (main bus, TCA ch 4, I2C 2).
+Behind the TCA9548A: 0x6D WF100DPZ on ch 0-3; ch 4 Qwiic; 0x36 AS5600 modules in the 2x4 socket on ch 5 and 6; ch 7 unused. I2C 2 (ESP 'io' GPIO2/3): 0x29 VL53L7CX
++ Qwiic. Qwiic: 2 in all (TCA ch 4, I2C 2).
 
 The files are written by gen/make.py from gen/design.py. Values and pin numbers marked "verify" (see SCHEMATIC_NOTES.md)
 have to be checked against the datasheets before layout.""" % REV

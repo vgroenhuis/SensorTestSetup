@@ -734,6 +734,15 @@ def upright_text(rot, value):
     return ((2.3, -1.3, ta, just), (2.3, 1.3, ta, just))
 
 
+NAME_ALL = True     # every net keeps one label, also when all its pins are drawn on one wire: without a label KiCad
+                    # names the net after a pin (Net-(U10-~{Alert})) and the board's net names no longer match
+
+
+def more(d, net, drawn):
+    """Does this net get a label where `drawn` of its pins are wired together?"""
+    return NAME_ALL or d.pin_count.get(net, 99) > drawn
+
+
 def plain(net):
     """A signal net: not unconnected, not GND and not a supply."""
     return net != NC and net != 'GND' and net not in POWER_SYMBOLS and net not in SUPPLY
@@ -976,6 +985,8 @@ class Ic:
                 for p2, d2, n2 in got:
                     if d2 == (0, 1 if up else -1):
                         sh.wire(at_, p2)
+                        if q is not st[0] and NAME_ALL:         # the net between two parts of the column keeps its name
+                            sh.label(net, x, snap((at_[1] + p2[1]) / 2, 0.01), (1, 0))
                     elif q is st[-1]:
                         sh.attach(p2, d2, n2)
                     else:
@@ -987,7 +998,7 @@ class Ic:
             for q in st:
                 psym, nets, near, half, tw, other, olen = two(q, net)
                 reach += 2.54 + 2 * half
-                wide = max(wide, tw)
+                wide = max(wide, tw, sh.label_len(net) + 1 if q is not st[0] and NAME_ALL else 0)
                 net = other
             reach += olen
             return (x - 2.2, y - reach, x + wide, y - 0.7) if up else (x - 2.2, y + 0.7, x + wide, y + reach)
@@ -997,7 +1008,7 @@ class Ic:
             y = pt[1]
             n = len(tr.ups) + len(tr.downs) + len(tr.tps)
             jp = ends.get(num)
-            named = d.pin_count.get(tr.net, 99) > 1 + n + bool(tr.tail) + bool(jp)
+            named = more(d, tr.net, 1 + n + bool(tr.tail) + bool(jp))
             xk = lambda k: snap(pt[0] + s * k * 2.54, 0.01)
             k = 0
             tees = []
@@ -1066,7 +1077,7 @@ class Ic:
                 if to:      # beyond the label on the wire of the pin it runs back to
                     tt = self.att[tr.join]
                     pins_t = 2 + len(tt.ups) + len(tt.downs) + len(tt.tps) + bool(tt.tail)
-                    if d.pin_count.get(tt.net, 99) > pins_t and tt.net not in d.global_nets:
+                    if more(d, tt.net, pins_t) and tt.net not in d.global_nets:
                         k = max(k, math.ceil((1.27 + sh.label_len(tt.net)) / 2.54))
                 k1 = place(k, shapes)
                 if k1 is None:
@@ -1128,7 +1139,7 @@ class Ic:
                 up = dr[1] < 0
                 q = (tr.ups or tr.downs)[0]
                 room = stand_room(q, tr.net, pt[0], pt[1] + (0.7 if up else -0.7), up)
-                named = d.pin_count.get(tr.net, 99) > 2
+                named = more(d, tr.net, 2)
                 if named:
                     ly = snap(pt[1] + dr[1] * 1.27, 0.01)
                     room = (room[0], room[1], max(room[2], pt[0] + sh.label_len(tr.net) + 1), room[3])
@@ -1462,7 +1473,7 @@ def draw_strip(sh, parts, x, y, pitch=15.24, wrap=10, flip=None):
             mids.sort(key=lambda m: m[0][1])
             drawn[i] = (snap(cx, 2.54), mids, head[0] if head else None)
             net = ends(col)[0]
-            named = lambda n, pins: sh.d.pin_count.get(n, pins + 1) > pins      # more pins elsewhere: name the net
+            named = lambda n, pins: more(sh.d, n, pins)
             for m in range(len(mids) // 2):         # a label beside the wire between two parts
                 if (i, row + m + 1) not in kids and named(mids[2 * m][1], 2):
                     width = max(width, snap(sh.label_len(mids[2 * m][1]) + 5.08, 2.54))
@@ -1477,7 +1488,7 @@ def draw_strip(sh, parts, x, y, pitch=15.24, wrap=10, flip=None):
                 mid = snap((p1[1] + p2[1]) / 2, 1.27)
                 if not tee:
                     sh.wire(p1, p2)
-                    if sh.d.pin_count.get(net, 3) > 2:
+                    if more(sh.d, net, 2):
                         sh.label(net, p1[0], mid, (1, 0))
                     continue
                 yj = max(p1[1], min([mid] + [drawn[j][2][1] for j in tee]))
@@ -1495,7 +1506,7 @@ def draw_strip(sh, parts, x, y, pitch=15.24, wrap=10, flip=None):
                     if j != tee[-1]:
                         sh.junction(*corner)
                     at = corner
-                if sh.d.pin_count.get(net, 3 + len(tee)) > 2 + len(tee):
+                if more(sh.d, net, 2 + len(tee)):
                     sh.label(net, at[0], at[1], (1, 0))
         top.draw(sh)
         bot.draw(sh)
