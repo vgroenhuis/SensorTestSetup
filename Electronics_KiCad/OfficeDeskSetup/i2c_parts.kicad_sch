@@ -14311,7 +14311,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "LCSC" "C80757"
+		(property "LCSC" "C42422127"
 			(at 35.56 356.87 0)
 			(hide yes)
 			(show_name no)
@@ -14876,7 +14876,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "LCSC" "C80757"
+		(property "LCSC" "C42422127"
 			(at 35.56 384.81 0)
 			(hide yes)
 			(show_name no)

@@ -66,13 +66,16 @@ def main():
         parts = [r for r in csv.DictReader(f) if r['LCSC'].strip() and not r['DNP'].strip()]
     place = {r['Reference'] for r in parts}
     groups = collections.OrderedDict()
-    for r in parts:
-        groups.setdefault((r['Value'], r['Footprint'].split(':')[-1], r['LCSC'].strip()), []).append(r['Reference'])
+    for r in parts:                                  # one line per LCSC part: JLCPCB warns about a part on two lines
+        groups.setdefault(r['LCSC'].strip(), []).append(r)
     with open(os.path.join(out, NAME + '-bom.csv'), 'w', encoding='utf-8', newline='') as f:
         w = csv.writer(f)
         w.writerow(['Comment', 'Designator', 'Footprint', 'LCSC Part #'])
-        for (value, fp, lcsc), refs in groups.items():
-            w.writerow([value, ','.join(sorted(refs, key=natural)), fp, lcsc])
+        for lcsc, rows in groups.items():
+            values = list(collections.OrderedDict((r['Value'], 1) for r in rows))
+            w.writerow([' / '.join(values) if len(values) <= 3 else '%s (+%d more)' % (values[0], len(values) - 1),
+                        ','.join(sorted((r['Reference'] for r in rows), key=natural)),
+                        rows[0]['Footprint'].split(':')[-1], lcsc])
 
     pos = os.path.join(out, 'pos.csv')
     run('pcb', 'export', 'pos', '-o', pos, '--format', 'csv', '--units', 'mm', '--side', 'both', '--exclude-dnp', pcb)

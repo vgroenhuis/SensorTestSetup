@@ -113,7 +113,7 @@ PASSIVES = {
     'D': {'SS14': 'C2480', 'SS34': 'C8678'}, 'TVS': {'SMAJ5.0A': 'C19077523', 'SMBJ15A': 'C435932'},
     'NTC': {'10k B3435': 'C525660'}, 'FUSE': {'10A': 'C44479'},
 }
-LED_LCSC = {'red': 'C2286', 'green': 'C12624', 'yellow': 'C2287'}     # Kento KT-0603R/G/Y
+LED_LCSC = {'red': 'C2286', 'green': 'C12624', 'yellow': 'C965803'}   # Kento KT-0603R/G, XINGLIGHT XL-1608UYC-04
 
 
 def part_lcsc(kind, value):
@@ -774,7 +774,7 @@ def i2c_parts(d, X):
     b = sh.block('Touch: 2 TTP223 pads')
     for i in range(2):      # in place of BTN2/BTN3; AHLB high: output low when touched, like the buttons
         b.ic(X['TTP223'], 'U', 'TTP223-BA6', {'VDD': '+3V3', 'VSS': 'GND', 'AHLB': '+3V3', 'TOG': 'GND',
-                                              'I': 'TOUCH%d_PAD' % i, 'Q': 'TOUCH%d' % i}, fields=fields(FP['SOT236'], 'C80757'))
+                                              'I': 'TOUCH%d_PAD' % i, 'Q': 'TOUCH%d' % i}, fields=fields(FP['SOT236'], 'C42422127'))   # TTP223-BA6-TD (TDSEMIC); Tontek C80757: no stock 2026-12-08
     b.col()
     for i in range(2):
         b.ic(X['TOUCH'], 'E', 'TOUCH%d' % i, {'PAD': 'TOUCH%d_PAD' % i}, flow=True, fields=fields(FP['TOUCH']))
@@ -951,7 +951,7 @@ def sensors(d, X):
     C(b, '10uF 16V', 'AHT_VDD')
     b.col()
     b.ic(X['AS5600'], 'U', 'AS5600-ASOT', {'VDD5V': '+3V3', 'VDD3V3': '+3V3', 'DIR': 'GND', 'PGO': NC, 'GND': 'GND', 'SDA': 'I2C_SDA',
-                                           'SCL': 'I2C_SCL', 'OUT': 'AS5600_OUT'}, fields=fields(FP['SOIC8'], 'C55240803'))
+                                           'SCL': 'I2C_SCL', 'OUT': 'AS5600_OUT'}, fields=fields(FP['SOIC8'], 'C499458'))
     tp(b, 'AS5600_OUT')
     for _ in range(3):
         C(b, '100nF', '+3V3')
