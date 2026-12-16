@@ -1376,7 +1376,7 @@ IC_LABELS = [(r'74\w*1G(34|125)', 'BUF'), (r'ADS1115', 'ADS1115'), (r'AP63205', 
              (r'ITR20001', 'ITR20001'), (r'LM393', 'LM393'), (r'LSM6DS3', 'LSM6DS3'), (r'MCP23017', 'MCP23017'), (r'MCP23008', 'MCP23008'),
              (r'MCP3008', 'MCP3008'), (r'PCA9685', 'PCA9685'), (r'TB6612', 'TB6612'), (r'TCA9548', 'TCA9548'),
              (r'TPS25947', 'TPS25947'), (r'TPS54331', 'TPS54331'), (r'USBLC6', 'USBLC6'), (r'VEML7700', 'VEML7700'),
-             (r'VL53L7CX', 'VL53L7CX'), (r'WF100DP', 'WF100DP'), (r'MAX98357', 'MAX98357'), (r'MSM261', 'MIC')]
+             (r'VL53L7CX', 'VL53L7CX'), (r'WF100DP', 'WF100DP'), (r'MAX98357', 'MAX98357'), (r'MSM261|ICS-434', 'MIC')]
 
 
 def part_label(m, value, fpname):

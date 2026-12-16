@@ -686,7 +686,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "OfficeDeskSetup:MSM261S4030H0R"
+		(symbol "OfficeDeskSetup:ICS-43434"
 			(pin_names
 				(offset 1.016)
 			)
@@ -696,7 +696,7 @@
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "U"
-				(at -7.62 10.16 0)
+				(at -5.08 7.62 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -704,8 +704,8 @@
 					(justify left)
 				)
 			)
-			(property "Value" "MSM261S4030H0R"
-				(at -7.62 8.38 0)
+			(property "Value" "ICS-43434"
+				(at -5.08 5.84 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -713,7 +713,7 @@
 					(justify left)
 				)
 			)
-			(property "Footprint" "OfficeDeskSetup:MIC-SMD_8P-L4.0-W3.0-P1.00-BR"
+			(property "Footprint" "Sensor_Audio:InvenSense_ICS-43434-6_3.5x2.65mm"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -731,7 +731,7 @@
 					(font (size 1.27 1.27))
 				)
 			)
-			(property "Description" "I2S MEMS microphone, top port, 4 x 3 mm (pins from the LCSC symbol: verify against the datasheet)"
+			(property "Description" "I2S MEMS microphone, bottom port, 3.5 x 2.65 mm (pins from the KiCad symbol, verify against the datasheet: 1 WS, 2 L/R, 3 GND, 4 SCK, 5 VDD, 6 SD)"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -740,61 +740,19 @@
 					(font (size 1.27 1.27))
 				)
 			)
-			(symbol "MSM261S4030H0R_0_1"
+			(symbol "ICS-43434_0_1"
 				(rectangle
-					(start -7.62 7.62)
-					(end 7.62 -7.62)
+					(start -5.08 5.08)
+					(end 5.08 -5.08)
 					(stroke (width 0.254) (type default))
 					(fill (type background))
 				)
 			)
-			(symbol "MSM261S4030H0R_1_1"
+			(symbol "ICS-43434_1_1"
 				(pin power_in line
-					(at -10.16 5.08 0)
+					(at -7.62 2.54 0)
 					(length 2.54)
 					(name "VDD"
-						(effects
-							(font (size 1.27 1.27))
-						)
-					)
-					(number "8"
-						(effects
-							(font (size 1.27 1.27))
-						)
-					)
-				)
-				(pin power_in line
-					(at -10.16 2.54 0)
-					(length 2.54)
-					(name "GND"
-						(effects
-							(font (size 1.27 1.27))
-						)
-					)
-					(number "1"
-						(effects
-							(font (size 1.27 1.27))
-						)
-					)
-				)
-				(pin passive line
-					(at -10.16 0 0)
-					(length 2.54)
-					(name "CHIPEN"
-						(effects
-							(font (size 1.27 1.27))
-						)
-					)
-					(number "4"
-						(effects
-							(font (size 1.27 1.27))
-						)
-					)
-				)
-				(pin passive line
-					(at -10.16 -2.54 0)
-					(length 2.54)
-					(name "L/R"
 						(effects
 							(font (size 1.27 1.27))
 						)
@@ -805,38 +763,10 @@
 						)
 					)
 				)
-				(pin no_connect line
-					(at -10.16 -5.08 0)
+				(pin power_in line
+					(at -7.62 0 0)
 					(length 2.54)
-					(name "NC"
-						(effects
-							(font (size 1.27 1.27))
-						)
-					)
-					(number "2"
-						(effects
-							(font (size 1.27 1.27))
-						)
-					)
-				)
-				(pin passive line
-					(at 10.16 5.08 180)
-					(length 2.54)
-					(name "SCK"
-						(effects
-							(font (size 1.27 1.27))
-						)
-					)
-					(number "6"
-						(effects
-							(font (size 1.27 1.27))
-						)
-					)
-				)
-				(pin passive line
-					(at 10.16 2.54 180)
-					(length 2.54)
-					(name "WS"
+					(name "GND"
 						(effects
 							(font (size 1.27 1.27))
 						)
@@ -848,14 +778,56 @@
 					)
 				)
 				(pin passive line
-					(at 10.16 0 180)
+					(at -7.62 -2.54 0)
+					(length 2.54)
+					(name "L/R"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+					(number "2"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 2.54 180)
+					(length 2.54)
+					(name "SCK"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+					(number "4"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 0 180)
+					(length 2.54)
+					(name "WS"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+					(number "1"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 -2.54 180)
 					(length 2.54)
 					(name "SD"
 						(effects
 							(font (size 1.27 1.27))
 						)
 					)
-					(number "7"
+					(number "6"
 						(effects
 							(font (size 1.27 1.27))
 						)
@@ -3689,8 +3661,8 @@
 		(uuid "4797ba0e-27fb-55ef-b092-4d04cbdc153c")
 	)
 	(symbol
-		(lib_id "OfficeDeskSetup:MSM261S4030H0R")
-		(at 38.1 130.81 0)
+		(lib_id "OfficeDeskSetup:ICS-43434")
+		(at 35.56 128.27 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3708,7 +3680,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "MSM261S4030H0R"
+		(property "Value" "ICS-43434"
 			(at 30.48 122.43 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3717,8 +3689,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "OfficeDeskSetup:MIC-SMD_8P-L4.0-W3.0-P1.00-BR"
-			(at 38.1 130.81 0)
+		(property "Footprint" "Sensor_Audio:InvenSense_ICS-43434-6_3.5x2.65mm"
+			(at 35.56 128.27 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3727,7 +3699,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 38.1 130.81 0)
+			(at 35.56 128.27 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3735,8 +3707,8 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Description" "I2S MEMS microphone, top port, 4 x 3 mm (pins from the LCSC symbol: verify against the datasheet)"
-			(at 38.1 130.81 0)
+		(property "Description" "I2S MEMS microphone, bottom port, 3.5 x 2.65 mm (pins from the KiCad symbol, verify against the datasheet: 1 WS, 2 L/R, 3 GND, 4 SCK, 5 VDD, 6 SD)"
+			(at 35.56 128.27 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3744,38 +3716,32 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "LCSC" "C2840615"
-			(at 38.1 130.81 0)
+		(property "LCSC" "C5656610"
+			(at 35.56 128.27 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font (size 1.27 1.27))
 			)
-		)
-		(pin "8"
-			(uuid "45b90fb5-dff9-5caa-97ff-4a71fdabe94c")
-		)
-		(pin "1"
-			(uuid "28ebe7b1-b68f-5f19-98f4-9cddcc7620af")
-		)
-		(pin "4"
-			(uuid "3c076686-5466-5e63-b2cf-d417f8836912")
 		)
 		(pin "5"
-			(uuid "23e1828b-a2f0-58fa-8adb-44a8a0531f13")
+			(uuid "9cac6228-599a-53f7-a4ee-6ac3654a929b")
+		)
+		(pin "3"
+			(uuid "cc16eccb-d84a-5eec-8555-30d4510662ec")
 		)
 		(pin "2"
-			(uuid "d095ff3d-c853-58d3-ad27-aa722f4f0a4c")
+			(uuid "da2cab05-1abf-52aa-866c-244af77c4bb4")
+		)
+		(pin "4"
+			(uuid "7ea5a2fc-977f-5a3e-b9fe-8c2e4cc0a56c")
+		)
+		(pin "1"
+			(uuid "1afd157f-95bd-55ba-8795-12d3bc2a2130")
 		)
 		(pin "6"
 			(uuid "cf5a8a60-6dca-551b-87a8-7657ff8e887b")
-		)
-		(pin "3"
-			(uuid "03617d05-85d4-5a10-814c-37e14e4b9ab2")
-		)
-		(pin "7"
-			(uuid "b884f684-1ae4-518a-a842-7152ad95146a")
 		)
 		(instances
 			(project "OfficeDeskSetup"
@@ -3937,8 +3903,8 @@
 		(uuid "ae6f3455-3ccf-5dee-96fe-24aaf7d7960e")
 	)
 	(symbol
-		(lib_id "power:+3V3")
-		(at 25.4 130.81 90)
+		(lib_id "power:GND")
+		(at 25.4 130.81 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3956,8 +3922,9 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Value" "+3V3"
-			(at 20.2 130.81 90)
+		(property "Value" "GND"
+			(at 20.7 130.81 90)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3982,7 +3949,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
 			(at 25.4 130.81 0)
 			(hide yes)
 			(show_name no)
@@ -4004,23 +3971,21 @@
 		)
 	)
 	(wire
-		(pts (xy 27.94 133.35) (xy 25.4 133.35))
+		(pts (xy 43.18 125.73) (xy 45.72 125.73))
 		(stroke (width 0) (type default))
 		(uuid "a9cea486-d95f-58c9-8f07-7792c27f4e2e")
 	)
-	(symbol
-		(lib_id "power:GND")
-		(at 25.4 133.35 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "a80a2f9d-292a-544b-98eb-b46d564a3e98")
-		(property "Reference" "#PWR530"
-			(at 25.4 133.35 0)
+	(global_label "I2S_BCLK"
+		(shape passive)
+		(at 45.72 125.73 0)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1 1))
+			(justify left)
+		)
+		(uuid "ca7d3b1d-a886-5e9a-9521-91aa4df0b524")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 45.72 125.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4028,66 +3993,15 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Value" "GND"
-			(at 20.7 133.35 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Footprint" ""
-			(at 25.4 133.35 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 25.4 133.35 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 25.4 133.35 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(pin "1"
-			(uuid "dc4da695-fc67-5bc7-93f5-2a4d01e595b2")
-		)
-		(instances
-			(project "OfficeDeskSetup"
-				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/4f98e428-563f-5062-ace5-80540bdbabf7"
-					(reference "#PWR530")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(no_connect
-		(at 27.94 135.89)
-		(uuid "e133cde7-f5ce-52ff-87dc-4ad79843bf7e")
 	)
 	(wire
-		(pts (xy 48.26 125.73) (xy 50.8 125.73))
+		(pts (xy 43.18 128.27) (xy 45.72 128.27))
 		(stroke (width 0) (type default))
 		(uuid "d4457e95-4347-5e10-9c6a-9dd32533ce17")
 	)
-	(global_label "I2S_BCLK"
+	(global_label "I2S_LRCLK"
 		(shape passive)
-		(at 50.8 125.73 0)
+		(at 45.72 128.27 0)
 		(fields_autoplaced yes)
 		(effects
 			(font (size 1 1))
@@ -4095,31 +4009,7 @@
 		)
 		(uuid "5ce58f28-6357-56fd-8f98-3e0cdb13182e")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 50.8 125.73 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-	)
-	(wire
-		(pts (xy 48.26 128.27) (xy 50.8 128.27))
-		(stroke (width 0) (type default))
-		(uuid "5749f033-e6e1-5f55-811c-4bcb70d4094f")
-	)
-	(global_label "I2S_LRCLK"
-		(shape passive)
-		(at 50.8 128.27 0)
-		(fields_autoplaced yes)
-		(effects
-			(font (size 1 1))
-			(justify left)
-		)
-		(uuid "43b98938-d6a3-5fb5-b1a1-6a14134ba792")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 50.8 128.27 0)
+			(at 45.72 128.27 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4130,7 +4020,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 50.8 137.16 0)
+		(at 45.72 137.16 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4140,7 +4030,7 @@
 		(dnp no)
 		(uuid "30a20512-6ada-56b4-8c43-b947b9ff5a12")
 		(property "Reference" "R146"
-			(at 53.1 135.86 0)
+			(at 48.02 135.86 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4149,7 +4039,7 @@
 			)
 		)
 		(property "Value" "100k"
-			(at 53.1 138.46 0)
+			(at 48.02 138.46 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4158,7 +4048,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 50.8 137.16 0)
+			(at 45.72 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4167,7 +4057,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 50.8 137.16 0)
+			(at 45.72 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4176,7 +4066,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 50.8 137.16 0)
+			(at 45.72 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4185,7 +4075,7 @@
 			)
 		)
 		(property "LCSC" "C25803"
-			(at 50.8 137.16 0)
+			(at 45.72 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4209,18 +4099,18 @@
 		)
 	)
 	(wire
-		(pts (xy 50.8 130.81) (xy 50.8 133.35))
+		(pts (xy 45.72 130.81) (xy 45.72 133.35))
 		(stroke (width 0) (type default))
-		(uuid "0e5d5fd8-25bc-5d33-aad7-40c05ddb7633")
+		(uuid "5749f033-e6e1-5f55-811c-4bcb70d4094f")
 	)
 	(wire
-		(pts (xy 50.8 140.97) (xy 50.8 143.51))
+		(pts (xy 45.72 140.97) (xy 45.72 143.51))
 		(stroke (width 0) (type default))
-		(uuid "eb598f21-6407-5dba-a2b4-5f601cc2cca1")
+		(uuid "3d9959d4-49f1-5d6a-bf20-827d773b5c91")
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 50.8 143.51 0)
+		(at 45.72 143.51 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4228,9 +4118,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "2c804642-5f9d-5055-8007-13cd1a0ceb81")
-		(property "Reference" "#PWR531"
-			(at 50.8 143.51 0)
+		(uuid "a80a2f9d-292a-544b-98eb-b46d564a3e98")
+		(property "Reference" "#PWR530"
+			(at 45.72 143.51 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4239,7 +4129,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 50.8 147.31 0)
+			(at 45.72 147.31 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4247,7 +4137,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 50.8 143.51 0)
+			(at 45.72 143.51 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4256,7 +4146,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 50.8 143.51 0)
+			(at 45.72 143.51 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4265,7 +4155,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 50.8 143.51 0)
+			(at 45.72 143.51 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4274,33 +4164,33 @@
 			)
 		)
 		(pin "1"
-			(uuid "6d8d11de-f264-508d-af4f-bcdf0241d0b7")
+			(uuid "dc4da695-fc67-5bc7-93f5-2a4d01e595b2")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/4f98e428-563f-5062-ace5-80540bdbabf7"
-					(reference "#PWR531")
+					(reference "#PWR530")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(wire
-		(pts (xy 63.5 130.81) (xy 66.04 130.81))
+		(pts (xy 58.42 130.81) (xy 60.96 130.81))
 		(stroke (width 0) (type default))
-		(uuid "d461322b-b040-5778-8a76-7b64a7da55e1")
+		(uuid "0e5d5fd8-25bc-5d33-aad7-40c05ddb7633")
 	)
 	(global_label "MIC_SD"
 		(shape passive)
-		(at 66.04 130.81 0)
+		(at 60.96 130.81 0)
 		(fields_autoplaced yes)
 		(effects
 			(font (size 1 1))
 			(justify left)
 		)
-		(uuid "8af55c32-9a2c-58bd-bc9b-857d3db54c0e")
+		(uuid "135d170f-d3ff-5663-926c-ad078b1d4c6b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 66.04 130.81 0)
+			(at 60.96 130.81 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4310,20 +4200,20 @@
 		)
 	)
 	(wire
-		(pts (xy 48.26 130.81) (xy 50.8 130.81))
+		(pts (xy 43.18 130.81) (xy 45.72 130.81))
 		(stroke (width 0) (type default))
-		(uuid "8a936e2c-f44a-5c3e-a51d-367820c9c7d9")
+		(uuid "d461322b-b040-5778-8a76-7b64a7da55e1")
 	)
 	(wire
-		(pts (xy 50.8 130.81) (xy 63.5 130.81))
+		(pts (xy 45.72 130.81) (xy 58.42 130.81))
 		(stroke (width 0) (type default))
-		(uuid "1170388a-72f5-5552-b1fe-aac32635c78e")
+		(uuid "7dbac3ab-0f11-55e5-8387-585cc522be3d")
 	)
 	(junction
-		(at 50.8 130.81)
+		(at 45.72 130.81)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "675368de-e4c4-5d1f-90c5-d90c8c414b01")
+		(uuid "de0d4716-bd07-568b-8598-86ceae92dc50")
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -4408,7 +4298,7 @@
 	(wire
 		(pts (xy 17.78 161.29) (xy 17.78 158.75))
 		(stroke (width 0) (type default))
-		(uuid "158ffa13-4641-5542-b00c-229452104678")
+		(uuid "1170388a-72f5-5552-b1fe-aac32635c78e")
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -4420,8 +4310,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "2dd4ab10-671a-5441-95f4-10249660917c")
-		(property "Reference" "#PWR532"
+		(uuid "2c804642-5f9d-5055-8007-13cd1a0ceb81")
+		(property "Reference" "#PWR531"
 			(at 17.78 158.75 0)
 			(hide yes)
 			(show_name no)
@@ -4466,12 +4356,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "38d75bec-8332-5bd0-ae52-c2fdb885fc89")
+			(uuid "6d8d11de-f264-508d-af4f-bcdf0241d0b7")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/4f98e428-563f-5062-ace5-80540bdbabf7"
-					(reference "#PWR532")
+					(reference "#PWR531")
 					(unit 1)
 				)
 			)
@@ -4480,7 +4370,7 @@
 	(wire
 		(pts (xy 17.78 168.91) (xy 17.78 171.45))
 		(stroke (width 0) (type default))
-		(uuid "3b59e57a-88e8-5675-aeb6-d5ac42520688")
+		(uuid "314a4abf-2091-52e9-a960-fbab6a8153c1")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -4492,8 +4382,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "3023ffc0-4b4f-5070-a6b8-fc120afe0e29")
-		(property "Reference" "#PWR533"
+		(uuid "2dd4ab10-671a-5441-95f4-10249660917c")
+		(property "Reference" "#PWR532"
 			(at 17.78 171.45 0)
 			(hide yes)
 			(show_name no)
@@ -4538,12 +4428,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "2a34ac9e-bbb6-55df-ad58-0eed8019e609")
+			(uuid "38d75bec-8332-5bd0-ae52-c2fdb885fc89")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/4f98e428-563f-5062-ace5-80540bdbabf7"
-					(reference "#PWR533")
+					(reference "#PWR532")
 					(unit 1)
 				)
 			)
@@ -4556,23 +4446,23 @@
 			(font (size 1.27 1.27))
 			(justify left top)
 		)
-		(uuid "7f9277c8-662b-578e-8e3a-46eaa840afaa")
+		(uuid "c0847863-72a9-54d3-be4b-ad961ddb7d02")
 	)
 	(rectangle
 		(start 12.7 109.22)
-		(end 125.1 195.26)
+		(end 121.3 195.26)
 		(stroke (width 0.15) (type dash))
 		(fill (type none))
-		(uuid "b7059c28-1783-56cf-9c68-589163ad9827")
+		(uuid "21f1a25c-501b-5793-bf88-51899db67a26")
 	)
-	(text "Microphone: MSM261S4030H0R (I2S, top port), left channel"
+	(text "Microphone: ICS-43434 (I2S, bottom port), left channel"
 		(exclude_from_sim no)
 		(at 13.97 110.49 0)
 		(effects
 			(font (size 2 2) (bold yes))
 			(justify left top)
 		)
-		(uuid "fc556b84-293b-537c-81a9-a07704c9e7a1")
+		(uuid "7f9277c8-662b-578e-8e3a-46eaa840afaa")
 	)
 	(embedded_fonts no)
 )

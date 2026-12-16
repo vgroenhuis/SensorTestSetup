@@ -41,8 +41,8 @@ FP.update({k: 'OfficeDeskSetup:' + v for k, v in dict(
     WF100DPZ='SOP-6_L7.0-W7.0-P2.54-LS10.3-TL', ITR20001='OPTO-TH_4P_ITR20001-T-F316', AHT20='SENSOR-SMD_L3.0-W3.0-P1.00-BR',
     VEML7700='SENSOR-SMD_EML7700-TT', TOGGLE='SW-TH_2MS1T1B1M1QES-5', TOGGLE2='SW-TH_2MD1T1B1M1QES-5',
     ROCKER='SW-TH_SS21-BBIWG2-B', DCJACK='DC-IN-TH_HX-DC007B-2.5', B3F='KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH',
-    STANDOFF='SCREW-SMD_BD5.6-D4.1-H10', BANANA='BananaHole_4.1mm_Pad', TOUCH='TouchPad_D11mm',
-    MIC='MIC-SMD_8P-L4.0-W3.0-P1.00-BR').items()})
+    STANDOFF='SCREW-SMD_BD5.6-D4.1-H10', BANANA='BananaHole_4.1mm_Pad', TOUCH='TouchPad_D11mm').items()})
+FP['MIC'] = 'Sensor_Audio:InvenSense_ICS-43434-6_3.5x2.65mm'   # bottom port: 0.5 mm sound hole in the footprint
 FP['TDSON8'] = 'Package_TO_SOT_SMD:TDSON-8-1'
 FP['SOT236'] = 'Package_TO_SOT_SMD:SOT-23-6'
 
@@ -208,9 +208,9 @@ def custom_symbols(lib):
                           description='12-bit magnetic rotary position sensor, I2C 0x36')
     s['ITR20001'] = lib.box('ITR20001/T', [(1, 'A', P), (2, 'K', P)], [(4, 'C', P), (3, 'E', P)], footprint=FP['ITR20001'],
                             description='Reflective optical sensor: IR LED and phototransistor (datasheet Rev 6: 1 A, 2 K, 3 E, 4 C)')
-    s['MIC'] = lib.box('MSM261S4030H0R', [(8, 'VDD', PW), (1, 'GND', PW), (4, 'CHIPEN', I), (5, 'L/R', I), (2, 'NC', NCT)],
-                       [(6, 'SCK', I), (3, 'WS', I), (7, 'SD', P)], footprint=FP['MIC'],
-                       description='I2S MEMS microphone, top port, 4 x 3 mm (pins from the LCSC symbol: verify against the datasheet)')
+    s['MIC'] = lib.box('ICS-43434', [(5, 'VDD', PW), (3, 'GND', PW), (2, 'L/R', I)],
+                       [(4, 'SCK', I), (1, 'WS', I), (6, 'SD', P)], footprint=FP['MIC'],
+                       description='I2S MEMS microphone, bottom port, 3.5 x 2.65 mm (pins from the KiCad symbol, verify against the datasheet: 1 WS, 2 L/R, 3 GND, 4 SCK, 5 VDD, 6 SD)')
     s['MLT8530'] = lib.box('MLT-8530', [(1, '+', P), (4, '-', P)], [(2, 'dummy', NCT), (3, 'dummy', NCT)], ref='BZ',
                            footprint=FP['MLT8530'], description='Magnetic buzzer 2.7 kHz, 16 ohm; coil on pads 1 (+) and 4 (-), pads 2 and 3 are dummies')
     s['SWDPDT'] = lib.box('SW_DPDT', [(2, 'COM1', P), (5, 'COM2', P)], [(1, '1 ON', P), (3, '1 OFF', P), (4, '2 ON', P), (6, '2 OFF', P)],
@@ -1014,9 +1014,10 @@ def audio(d, X):
                    '9 dB. 8 ohm speakers: about 1.4 W each at 5 V.')
         conn(b, 'SPEAKER ' + ch, ['SPEAKER_%s+' % ch, 'SPEAKER_%s-' % ch], FP['PH2'], ref=ref)    # after J39 (given)
 
-    b = sh.block('Microphone: MSM261S4030H0R (I2S, top port), left channel')
-    b.ic(X['MIC'], 'U', 'MSM261S4030H0R', {'VDD': '+3V3', 'GND': 'GND', 'CHIPEN': '+3V3', 'L/R': 'GND', 'NC': NC,
-                                            'SCK': 'I2S_BCLK', 'WS': 'I2S_LRCLK', 'SD': 'MIC_SD'}, fields=fields(FP['MIC'], 'C2840615'))
+    b = sh.block('Microphone: ICS-43434 (I2S, bottom port), left channel')
+    # MSM261S4030H0R (C2840615) had no stock 2026-12-09. Bottom port: the mic sits on B.Cu so the hole faces up.
+    b.ic(X['MIC'], 'U', 'ICS-43434', {'VDD': '+3V3', 'GND': 'GND', 'L/R': 'GND',
+                                       'SCK': 'I2S_BCLK', 'WS': 'I2S_LRCLK', 'SD': 'MIC_SD'}, fields=fields(FP['MIC'], 'C5656610'))
     C(b, '100nF', '+3V3')
     R(b, '100k', 'MIC_SD', 'GND')
     b.note('Shares BCLK and LRCLK with the amplifiers (one I2S\ncontroller, full duplex). SD is high impedance in\nthe right half-frame: the 100k holds it low.')
@@ -1032,7 +1033,7 @@ Sheets
   5  ESP32-C5 'io': motors, encoders, Dynamixel, VL53L7CX on its own I2C bus
   6  Main I2C bus: MCP23017 (LEDs, buttons, toggle switches), PCA9685 (servos, buzzer), TCA9548 (pressure, Qwiic, AS5600 headers)
   7  Sensors: MCP3008, ADS1115, IMU, AHT20, VEML7700, AS5600, HX711, HC-SR04, IR reflective, MH socket
-  8  Audio: 2x MAX98357A stereo I2S amplifier, MSM261S4030H0R I2S microphone (ESP 'main' GPIO10/11/12/24)
+  8  Audio: 2x MAX98357A stereo I2S amplifier, ICS-43434 I2S microphone (ESP 'main' GPIO10/11/12/24)
 
 Nets that cross sheets have global labels; power rails: GND, +3V3, +5V (symbols), V_BUS, V_SERVO, V_DXL (labels).
 

@@ -15,7 +15,7 @@ The schematic follows [`../PCB_SPEC.md`](../PCB_SPEC.md) (draft 0.7). It replace
 | `mcu_io.kicad_sch` | 5: ESP32-C5 'io', TB6612FNG with two motor ports, Dynamixel port, VL53L7CX |
 | `i2c_parts.kicad_sch` | 6: MCP23017, PCA9685 (servos, buzzer), TCA9548A (pressure sensors, Qwiic) |
 | `sensors.kicad_sch` | 7: MCP3008, ADS1115, pot, LDR, MH socket, IR sensor, IMU, AHT20, VEML7700, AS5600, HX711, HC-SR04 |
-| `audio.kicad_sch` | 8: 2× MAX98357A stereo I2S amplifier with speaker plugs, MSM261S4030H0R I2S microphone |
+| `audio.kicad_sch` | 8: 2× MAX98357A stereo I2S amplifier with speaker plugs, ICS-43434 I2S microphone |
 | `OfficeDeskSetup.kicad_sym`, `sym-lib-table` | Symbols drawn for this board (parts not in the KiCad library) |
 | `OfficeDeskSetup.pretty`, `.3dshapes`, `fp-lib-table` | Footprints and 3D models (VRML) imported from LCSC, see below |
 | `bom.csv` | Parts list with LCSC numbers, written with the schematic |
@@ -107,8 +107,8 @@ github.com/espressif/kicad-libraries. Regenerating overwrites the sheets: once t
   stay as on the routed boards.
 * **Audio** (sheet 8): two MAX98357A on +5V share BCLK (GPIO10), LRCLK (GPIO12) and DOUT (GPIO24); SD_MODE picks
   the channel (10 k to 3.3 V: left; 20 k / 10 k: right, about 1.0 V; internal 100 k pull-down *(verify)*);
-  GAIN_SLOT open (9 dB). Speaker plugs JST PH 2-pin (L+ L−, R+ R−). The top-port I2S microphone MSM261S4030H0R
-  (left channel, 100 k pull-down on SD) sends on GPIO11 (U0TXD: the ROM boot log shows up there while the mic is
+  GAIN_SLOT open (9 dB). Speaker plugs JST PH 2-pin (L+ L−, R+ R−). The bottom-port I2S microphone ICS-43434, on B.Cu so its
+  sound hole faces up (left channel, 100 k pull-down on SD) sends on GPIO11 (U0TXD: the ROM boot log shows up there while the mic is
   not clocked). One I2S controller in full duplex. Speaker plugs J40/J41 have given references (after J39). One block per channel, each amplifier by its own plug:
   left by ESP 'main' on the left edge, right on the right edge (only I2S and +5V cross the board, not the class-D
   outputs).
@@ -135,7 +135,7 @@ the footprints reference them). Each was checked against the datasheet, and the 
 | Toggle switch 2MS1T1B1M1QES-5 | C496169 | SW-TH_2MS1T1B1M1QES-5 | pad 2 (middle) is the common |
 | Power switch 2MD1T1B1M1QES-5 (DPDT) | C496170 | SW-TH_2MD1T1B1M1QES-5 | poles 1-2-3 and 4-5-6, commons 2 and 5 |
 | Inductor FXL0630-6R8-M (6.8 µH, 5 A / 6 A sat) | C167221 | IND-SMD_L7.0-W6.6 | 2 pads, 6.0 mm apart; replaces KiCad's Bourns SRP7028A footprint (that part is not stocked) |
-| MSM261S4030H0R I2S microphone (top port) | C2840615 | MIC-SMD_8P-L4.0-W3.0-P1.00-BR | own symbol from the LCSC one: 1 GND, 2 NC, 3 WS, 4 CHIPEN, 5 L/R, 6 SCK, 7 SD, 8 VDD; the datasheet could not be fetched: **verify pins and land pattern** |
+| ICS-43434 I2S microphone (bottom port, mounted on B.Cu) | C5656610 | Sensor_Audio:InvenSense_ICS-43434-6_3.5x2.65mm | KiCad footprint with the 0.5 mm sound hole; pins from the KiCad symbol: 1 WS, 2 L/R, 3 GND, 4 SCK, 5 VDD, 6 SD; the datasheet could not be fetched: **verify pins**. Replaces MSM261S4030H0R (C2840615, no stock 2026-12-09) |
 | Tact switch TS-1187A-B-A-B (5.1 × 5.1 mm) | C318884 | SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5 | pads renumbered 1, 1, 2, 2: LCSC's symbol joins pads 1–2 and 3–4 inside, the switch is between the pairs; replaces the TL3342 (out of stock) |
 | Inductor FXL1040-2R2-M (2.2 µH, 12 A / 18 A sat) | C167228 | IND-SMD_L11.5-W10.5 | 2 pads, 9.5 mm apart; 11.5 × 10 mm body, replaces the 10 × 10 SRP1038C footprint |
 | Rocker SS21-BBIWG2-B (DPST, black) | C6775929 | SW-TH_SS21-BBIWG2-B | slotted pads; poles 1–1A and 2–2A (own symbol `SW_DPST`) |
