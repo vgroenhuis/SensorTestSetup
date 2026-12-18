@@ -2280,8 +2280,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "1ac5175a-2947-58e5-954f-8d782d7b0ae2")
-		(property "Reference" "#PWR152"
+		(uuid "8e56f0de-7b31-5838-a408-dd8d1ffd1b54")
+		(property "Reference" "#PWR153"
 			(at 68.58 85.09 0)
 			(hide yes)
 			(show_name no)
@@ -2326,12 +2326,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "0cd1225d-5aff-5378-ad64-81f5a7dbf4e4")
+			(uuid "92231505-2944-58dc-b4e5-9872bcbf676c")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/adda822a-f955-5891-a788-2f841ce78265"
-					(reference "#PWR152")
+					(reference "#PWR153")
 					(unit 1)
 				)
 			)
@@ -2352,8 +2352,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "8e56f0de-7b31-5838-a408-dd8d1ffd1b54")
-		(property "Reference" "#PWR153"
+		(uuid "0697798c-c5f6-583e-965b-d958ddbfcbcb")
+		(property "Reference" "#PWR154"
 			(at 68.58 31.75 0)
 			(hide yes)
 			(show_name no)
@@ -2398,12 +2398,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "92231505-2944-58dc-b4e5-9872bcbf676c")
+			(uuid "2cb30495-8b1a-5e37-af97-18148e55ee4d")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/adda822a-f955-5891-a788-2f841ce78265"
-					(reference "#PWR153")
+					(reference "#PWR154")
 					(unit 1)
 				)
 			)
@@ -3355,8 +3355,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "0697798c-c5f6-583e-965b-d958ddbfcbcb")
-		(property "Reference" "#PWR154"
+		(uuid "5bb399cb-aab9-5dcd-ba1c-d7a3e83978c6")
+		(property "Reference" "#PWR155"
 			(at 132.08 36.83 0)
 			(hide yes)
 			(show_name no)
@@ -3401,12 +3401,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "2cb30495-8b1a-5e37-af97-18148e55ee4d")
+			(uuid "0815620b-88ab-5ab0-ac94-16c91c647d2a")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/adda822a-f955-5891-a788-2f841ce78265"
-					(reference "#PWR154")
+					(reference "#PWR155")
 					(unit 1)
 				)
 			)
@@ -3451,8 +3451,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "5bb399cb-aab9-5dcd-ba1c-d7a3e83978c6")
-		(property "Reference" "#PWR155"
+		(uuid "84ae5f32-b672-5a44-9da5-7eb97f7a92c4")
+		(property "Reference" "#PWR156"
 			(at 132.08 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -3497,12 +3497,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "0815620b-88ab-5ab0-ac94-16c91c647d2a")
+			(uuid "08454297-1353-5242-b7e8-137b47a0654a")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/adda822a-f955-5891-a788-2f841ce78265"
-					(reference "#PWR155")
+					(reference "#PWR156")
 					(unit 1)
 				)
 			)
@@ -3523,8 +3523,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "84ae5f32-b672-5a44-9da5-7eb97f7a92c4")
-		(property "Reference" "#PWR156"
+		(uuid "6971c46a-2fe5-50b4-87b8-e03f84192725")
+		(property "Reference" "#PWR157"
 			(at 147.32 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -3569,12 +3569,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "08454297-1353-5242-b7e8-137b47a0654a")
+			(uuid "bd9fc867-17a9-516e-9d05-06b252367f0e")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/adda822a-f955-5891-a788-2f841ce78265"
-					(reference "#PWR156")
+					(reference "#PWR157")
 					(unit 1)
 				)
 			)
@@ -3595,8 +3595,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "6971c46a-2fe5-50b4-87b8-e03f84192725")
-		(property "Reference" "#PWR157"
+		(uuid "ad0c2b91-74b2-5dbc-b47e-d46c4525283b")
+		(property "Reference" "#PWR158"
 			(at 162.56 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -3641,12 +3641,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "bd9fc867-17a9-516e-9d05-06b252367f0e")
+			(uuid "0ae0aecc-ac8b-538d-a27c-8a962181b3a6")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/adda822a-f955-5891-a788-2f841ce78265"
-					(reference "#PWR157")
+					(reference "#PWR158")
 					(unit 1)
 				)
 			)
@@ -3827,8 +3827,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "ad0c2b91-74b2-5dbc-b47e-d46c4525283b")
-		(property "Reference" "#PWR158"
+		(uuid "0ac66a39-4947-54ff-8b3a-808d1eb9d245")
+		(property "Reference" "#PWR159"
 			(at 132.08 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -3873,12 +3873,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "0ae0aecc-ac8b-538d-a27c-8a962181b3a6")
+			(uuid "4e0cb910-4d7d-5342-9d0a-5e4eedfe8a12")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/adda822a-f955-5891-a788-2f841ce78265"
-					(reference "#PWR158")
+					(reference "#PWR159")
 					(unit 1)
 				)
 			)
@@ -3899,8 +3899,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "0ac66a39-4947-54ff-8b3a-808d1eb9d245")
-		(property "Reference" "#PWR159"
+		(uuid "68668de7-a5a1-571d-b2e4-53926d1159b5")
+		(property "Reference" "#PWR160"
 			(at 147.32 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -3945,12 +3945,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "4e0cb910-4d7d-5342-9d0a-5e4eedfe8a12")
+			(uuid "6cbdc605-a14e-569f-9f49-290313253414")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/adda822a-f955-5891-a788-2f841ce78265"
-					(reference "#PWR159")
+					(reference "#PWR160")
 					(unit 1)
 				)
 			)
@@ -3971,8 +3971,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "68668de7-a5a1-571d-b2e4-53926d1159b5")
-		(property "Reference" "#PWR160"
+		(uuid "24095f93-2285-54e8-b796-d12e2f029afb")
+		(property "Reference" "#PWR161"
 			(at 132.08 92.71 0)
 			(hide yes)
 			(show_name no)
@@ -4017,12 +4017,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "6cbdc605-a14e-569f-9f49-290313253414")
+			(uuid "c9802878-0b79-5494-9bb1-d9d546e6b372")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/adda822a-f955-5891-a788-2f841ce78265"
-					(reference "#PWR160")
+					(reference "#PWR161")
 					(unit 1)
 				)
 			)
@@ -4043,8 +4043,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "24095f93-2285-54e8-b796-d12e2f029afb")
-		(property "Reference" "#PWR161"
+		(uuid "96cda33a-efad-50c8-bd19-96bd0544dbc1")
+		(property "Reference" "#PWR162"
 			(at 147.32 92.71 0)
 			(hide yes)
 			(show_name no)
@@ -4089,12 +4089,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "c9802878-0b79-5494-9bb1-d9d546e6b372")
+			(uuid "b551e3f9-ac3b-5deb-a250-e553239dc12f")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/adda822a-f955-5891-a788-2f841ce78265"
-					(reference "#PWR161")
+					(reference "#PWR162")
 					(unit 1)
 				)
 			)
@@ -4232,8 +4232,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "96cda33a-efad-50c8-bd19-96bd0544dbc1")
-		(property "Reference" "#PWR162"
+		(uuid "3c777fd1-f35c-5092-b73e-4092a2f1e136")
+		(property "Reference" "#PWR163"
 			(at 276.86 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -4278,12 +4278,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "b551e3f9-ac3b-5deb-a250-e553239dc12f")
+			(uuid "75862ef0-babf-5fef-a906-f6a7928e4987")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/adda822a-f955-5891-a788-2f841ce78265"
-					(reference "#PWR162")
+					(reference "#PWR163")
 					(unit 1)
 				)
 			)
@@ -4328,8 +4328,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "3c777fd1-f35c-5092-b73e-4092a2f1e136")
-		(property "Reference" "#PWR163"
+		(uuid "ef392900-c8c3-5792-ae10-a1d611e08be8")
+		(property "Reference" "#PWR164"
 			(at 276.86 34.29 0)
 			(hide yes)
 			(show_name no)
@@ -4374,12 +4374,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "75862ef0-babf-5fef-a906-f6a7928e4987")
+			(uuid "90f06115-7771-54f1-8c7e-91380e5baa6d")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/adda822a-f955-5891-a788-2f841ce78265"
-					(reference "#PWR163")
+					(reference "#PWR164")
 					(unit 1)
 				)
 			)
@@ -4570,8 +4570,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "ef392900-c8c3-5792-ae10-a1d611e08be8")
-		(property "Reference" "#PWR164"
+		(uuid "ea10724e-a6e6-57be-a3b8-cb057d040c09")
+		(property "Reference" "#PWR165"
 			(at 254 29.21 0)
 			(hide yes)
 			(show_name no)
@@ -4616,12 +4616,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "90f06115-7771-54f1-8c7e-91380e5baa6d")
+			(uuid "a6e3d81b-2f4b-5712-9c54-6a59a784b45b")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/adda822a-f955-5891-a788-2f841ce78265"
-					(reference "#PWR164")
+					(reference "#PWR165")
 					(unit 1)
 				)
 			)
@@ -4844,8 +4844,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "ea10724e-a6e6-57be-a3b8-cb057d040c09")
-		(property "Reference" "#PWR165"
+		(uuid "4991f1c0-2bba-5c10-809a-01547f74c1f5")
+		(property "Reference" "#PWR166"
 			(at 220.98 31.75 0)
 			(hide yes)
 			(show_name no)
@@ -4890,12 +4890,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "a6e3d81b-2f4b-5712-9c54-6a59a784b45b")
+			(uuid "0814c0b0-6166-5e9f-970e-e6903eb79230")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/adda822a-f955-5891-a788-2f841ce78265"
-					(reference "#PWR165")
+					(reference "#PWR166")
 					(unit 1)
 				)
 			)
@@ -5084,8 +5084,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "4991f1c0-2bba-5c10-809a-01547f74c1f5")
-		(property "Reference" "#PWR166"
+		(uuid "903c7a68-e8d6-58a2-bd48-8eb3e8a20e61")
+		(property "Reference" "#PWR167"
 			(at 76.2 135.89 0)
 			(hide yes)
 			(show_name no)
@@ -5131,12 +5131,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "0814c0b0-6166-5e9f-970e-e6903eb79230")
+			(uuid "c75d47de-6aca-5d3a-89cd-075493cdd488")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/adda822a-f955-5891-a788-2f841ce78265"
-					(reference "#PWR166")
+					(reference "#PWR167")
 					(unit 1)
 				)
 			)
@@ -5157,8 +5157,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "903c7a68-e8d6-58a2-bd48-8eb3e8a20e61")
-		(property "Reference" "#PWR167"
+		(uuid "8a1e6297-aed9-5437-9011-023b913044f3")
+		(property "Reference" "#PWR168"
 			(at 76.2 138.43 0)
 			(hide yes)
 			(show_name no)
@@ -5203,12 +5203,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "c75d47de-6aca-5d3a-89cd-075493cdd488")
+			(uuid "4fbdc8d7-91e0-5a0a-9475-4479691717a2")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/adda822a-f955-5891-a788-2f841ce78265"
-					(reference "#PWR167")
+					(reference "#PWR168")
 					(unit 1)
 				)
 			)
@@ -5353,8 +5353,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "8a1e6297-aed9-5437-9011-023b913044f3")
-		(property "Reference" "#PWR168"
+		(uuid "ad0406b7-5406-5fdb-8e9e-0d8ae836dc62")
+		(property "Reference" "#PWR169"
 			(at 71.12 166.37 0)
 			(hide yes)
 			(show_name no)
@@ -5399,12 +5399,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "4fbdc8d7-91e0-5a0a-9475-4479691717a2")
+			(uuid "050ac2b3-e3a6-54cb-9305-2dfbb0a043d2")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/adda822a-f955-5891-a788-2f841ce78265"
-					(reference "#PWR168")
+					(reference "#PWR169")
 					(unit 1)
 				)
 			)
@@ -5882,8 +5882,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "ad0406b7-5406-5fdb-8e9e-0d8ae836dc62")
-		(property "Reference" "#PWR169"
+		(uuid "7a58d32e-032d-59c7-8b66-c60dffd9cfb6")
+		(property "Reference" "#PWR170"
 			(at 182.88 158.75 0)
 			(hide yes)
 			(show_name no)
@@ -5928,12 +5928,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "050ac2b3-e3a6-54cb-9305-2dfbb0a043d2")
+			(uuid "55e66d06-fd2f-5103-9244-f893490aa732")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/adda822a-f955-5891-a788-2f841ce78265"
-					(reference "#PWR169")
+					(reference "#PWR170")
 					(unit 1)
 				)
 			)
@@ -5967,8 +5967,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "7a58d32e-032d-59c7-8b66-c60dffd9cfb6")
-		(property "Reference" "#PWR170"
+		(uuid "744ae318-db20-5c22-a09b-f95aa091a277")
+		(property "Reference" "#PWR171"
 			(at 182.88 138.43 0)
 			(hide yes)
 			(show_name no)
@@ -6013,12 +6013,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "55e66d06-fd2f-5103-9244-f893490aa732")
+			(uuid "a2c81e1e-8b36-5963-9b33-d40176aeaa2f")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/adda822a-f955-5891-a788-2f841ce78265"
-					(reference "#PWR170")
+					(reference "#PWR171")
 					(unit 1)
 				)
 			)
@@ -6119,8 +6119,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "744ae318-db20-5c22-a09b-f95aa091a277")
-		(property "Reference" "#PWR171"
+		(uuid "87481677-6450-5c1a-b3f5-f020930d548f")
+		(property "Reference" "#PWR172"
 			(at 165.1 173.99 0)
 			(hide yes)
 			(show_name no)
@@ -6165,12 +6165,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "a2c81e1e-8b36-5963-9b33-d40176aeaa2f")
+			(uuid "02dce9f3-a0fb-52cb-9a80-f4df098bdf91")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/adda822a-f955-5891-a788-2f841ce78265"
-					(reference "#PWR171")
+					(reference "#PWR172")
 					(unit 1)
 				)
 			)
@@ -6191,8 +6191,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "87481677-6450-5c1a-b3f5-f020930d548f")
-		(property "Reference" "#PWR172"
+		(uuid "4d453467-0713-55b2-bbf4-79eb2ceb3d58")
+		(property "Reference" "#PWR173"
 			(at 165.1 186.69 0)
 			(hide yes)
 			(show_name no)
@@ -6237,12 +6237,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "02dce9f3-a0fb-52cb-9a80-f4df098bdf91")
+			(uuid "e5f1a13e-dbc7-5f67-8877-e3aa99a72fc1")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/adda822a-f955-5891-a788-2f841ce78265"
-					(reference "#PWR172")
+					(reference "#PWR173")
 					(unit 1)
 				)
 			)
@@ -6543,8 +6543,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "4d453467-0713-55b2-bbf4-79eb2ceb3d58")
-		(property "Reference" "#PWR173"
+		(uuid "a0760bef-b8db-55ad-b4f2-264a111de663")
+		(property "Reference" "#PWR174"
 			(at 266.7 143.51 0)
 			(hide yes)
 			(show_name no)
@@ -6589,12 +6589,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "e5f1a13e-dbc7-5f67-8877-e3aa99a72fc1")
+			(uuid "9653b849-3fea-5600-8692-140d74c2743b")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/adda822a-f955-5891-a788-2f841ce78265"
-					(reference "#PWR173")
+					(reference "#PWR174")
 					(unit 1)
 				)
 			)
@@ -6690,8 +6690,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "a0760bef-b8db-55ad-b4f2-264a111de663")
-		(property "Reference" "#PWR174"
+		(uuid "c15a3de4-991f-5d32-be8b-f90f3b09ea25")
+		(property "Reference" "#PWR175"
 			(at 284.48 143.51 0)
 			(hide yes)
 			(show_name no)
@@ -6736,12 +6736,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "9653b849-3fea-5600-8692-140d74c2743b")
+			(uuid "1cf45e58-c212-59dd-b12d-3ac0e230cec3")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/adda822a-f955-5891-a788-2f841ce78265"
-					(reference "#PWR174")
+					(reference "#PWR175")
 					(unit 1)
 				)
 			)
@@ -6837,8 +6837,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "c15a3de4-991f-5d32-be8b-f90f3b09ea25")
-		(property "Reference" "#PWR175"
+		(uuid "e1e44600-9ebf-52f2-87a9-d1ee2e0096f9")
+		(property "Reference" "#PWR176"
 			(at 302.26 143.51 0)
 			(hide yes)
 			(show_name no)
@@ -6883,12 +6883,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "1cf45e58-c212-59dd-b12d-3ac0e230cec3")
+			(uuid "6db4e734-dd3f-595d-83aa-63e855b1610c")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/adda822a-f955-5891-a788-2f841ce78265"
-					(reference "#PWR175")
+					(reference "#PWR176")
 					(unit 1)
 				)
 			)
@@ -6984,8 +6984,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "e1e44600-9ebf-52f2-87a9-d1ee2e0096f9")
-		(property "Reference" "#PWR176"
+		(uuid "ffb7b26b-8598-5ab7-9d8b-5de2585c7075")
+		(property "Reference" "#PWR177"
 			(at 320.04 143.51 0)
 			(hide yes)
 			(show_name no)
@@ -7030,12 +7030,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "6db4e734-dd3f-595d-83aa-63e855b1610c")
+			(uuid "fe2abf18-d58a-5df9-8702-39b29324cc85")
 		)
 		(instances
 			(project "OfficeDeskSetup"
 				(path "/7d6f2201-bb16-433b-a012-f387f0c014ff/adda822a-f955-5891-a788-2f841ce78265"
-					(reference "#PWR176")
+					(reference "#PWR177")
 					(unit 1)
 				)
 			)

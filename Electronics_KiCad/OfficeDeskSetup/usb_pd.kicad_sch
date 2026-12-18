@@ -4206,7 +4206,7 @@
 			)
 		)
 	)
-	(text "VSET: close ONE jumper; all open = 20 V.\nResistor values: verify (HUSB238 datasheet).\nISET open = 3.25 A."
+	(text "VSET: close ONE jumper; all open = 20 V.\nResistor values: HUSB238 datasheet, Table 5.\nISET open = 3.25 A."
 		(exclude_from_sim no)
 		(at 142.24 71.12 0)
 		(effects
@@ -7815,7 +7815,7 @@
 			)
 		)
 	)
-	(text "Port 1: ESP main, port 2: ESP io.\nCrystal load capacitors: the CH334 has\nthem built in (verify), so DNP."
+	(text "Port 1: ESP main, port 2: ESP io.\nCrystal load capacitors: the CH334 has\nthem built in, so DNP."
 		(exclude_from_sim no)
 		(at 76.2 264.16 0)
 		(effects

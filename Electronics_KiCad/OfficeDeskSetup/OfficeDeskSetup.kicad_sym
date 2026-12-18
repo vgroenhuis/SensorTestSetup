@@ -375,7 +375,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Description" "3-5S Li-ion protector with cell balancing (pin numbers: verify)"
+		(property "Description" "3-5S Li-ion protector with cell balancing"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3855,7 +3855,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Description" "Digital gauge pressure sensor, I2C 0x6D (pin numbers: verify)"
+		(property "Description" "Digital gauge pressure sensor, I2C 0x6D (address: not in the datasheet)"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)

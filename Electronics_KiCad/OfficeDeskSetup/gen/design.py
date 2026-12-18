@@ -102,7 +102,7 @@ PASSIVES = {
           '1.1k': 'C22764', '1.91k': 'C22853', '2.2k': 'C4190', '3.24k': 'C22994', '4.53k': 'C25971', '4.7k': 'C23162',
           '5.1k': 'C23186', '5.23k': 'C23068', '6.04k': 'C25977', '7.87k': 'C23236', '10k': 'C25804', '10.2k': 'C22772',
           '13.7k': 'C22793', '14k': 'C22803', '20k': 'C4184', '29.4k': 'C22974', '30.1k': 'C23000', '47k': 'C25819',
-          '100k': 'C25803', '169k': 'C22817', '453k': 'C25818', '1M': 'C22935', '3.3M': 'C26096',
+          '100k': 'C25803', '169k': 'C22817', '390k': 'C23150', '453k': 'C25818', '1M': 'C22935', '3.3M': 'C26096',
           '10mR 2W': 'C192580', '5mR 1W': 'C393074'},          # Ralec RLM25 2 W / RLP25 3 W shunts
     'C': {'15pF': 'C1644', '47pF': 'C1671', '1nF': 'C1588', '1nF 50V': 'C1588', '10nF': 'C57112', '22nF': 'C21122',
           '47nF 50V': 'C1622', '100nF': 'C14663', '100nF 50V': 'C14663', '1uF': 'C15849', '1uF 25V': 'C15849',
@@ -185,7 +185,7 @@ def custom_symbols(lib):
                            [(24, 'CTRD', I), (23, 'CTRC', I), (22, 'PRES', I), (21, 'CBO', P), (20, 'CCFG', I), (19, 'VTB', P),
                             (18, 'TS', I), (17, 'OCDP', P), (16, 'CBI', I), (15, 'LPWR', P), (14, 'LD', I), (13, 'CHG', P)],
                            footprint=FP['TSSOP24'], datasheet='https://www.ti.com/lit/ds/symlink/bq77915.pdf',
-                           description='3-5S Li-ion protector with cell balancing (pin numbers: verify)')
+                           description='3-5S Li-ion protector with cell balancing')
     s['VL53L7CX'] = lib.box('VL53L7CX', [('B1', 'AVDD', PW), ('B7', 'AVDD', PW), ('A4', 'IOVDD', PW), ('A5', 'LPn', I), ('A1', 'I2C_RST', I),
                                          ('C1', 'GND', PW), ('C7', 'GND', PW), ('B4', 'THERMALPAD', PW)],
                             [('C3', 'SDA', P), ('C4', 'SCL', P), ('A3', 'INT', P), ('C2', 'RSVD6', P), ('A6', 'RSVD1', P), ('A7', 'RSVD2', P),
@@ -193,7 +193,7 @@ def custom_symbols(lib):
                             footprint=FP['VL53L7CX'], datasheet='https://www.st.com/resource/en/datasheet/vl53l7cx.pdf',
                             description='Time-of-flight 8x8 multizone sensor, 90 deg FoV (DS13865 Rev 8, Table 3)')
     s['WF100DPZ'] = lib.box('WF100DPZ', [(5, 'VDD', PW), (4, 'CSB', NCT), (6, 'NC', NCT), (1, 'GND', PW)], [(3, 'SDA', P), (2, 'SCL', P)],
-                            footprint=FP['WF100DPZ'], description='Digital gauge pressure sensor, I2C 0x6D (pin numbers: verify)')
+                            footprint=FP['WF100DPZ'], description='Digital gauge pressure sensor, I2C 0x6D (address: not in the datasheet)')
     s['TTP223'] = lib.box('TTP223-BA6', [(5, 'VDD', PW), (2, 'VSS', PW), (4, 'AHLB', I), (6, 'TOG', I)], [(3, 'I', P), (1, 'Q', P)],
                           footprint=FP['SOT236'], datasheet='https://www.lcsc.com/datasheet/C80757.pdf',
                           description='1-key capacitive touch detector (1 Q, 2 VSS, 3 I sense, 4 AHLB, 5 VDD, 6 TOG)')
@@ -260,7 +260,7 @@ def usb_and_pd(d, X):
     two(b, 'JPO', '9V', 'PD_VSET', 'PD_VSET_9')
     R(b, '6.04k', 'PD_VSET_9', 'GND')
     R(b, 'ISET', 'PD_ISET', 'GND', dnp=True)
-    b.note('VSET: close ONE jumper; all open = 20 V.\nResistor values: verify (HUSB238 datasheet).\nISET open = 3.25 A.')
+    b.note('VSET: close ONE jumper; all open = 20 V.\nResistor values: HUSB238 datasheet, Table 5.\nISET open = 3.25 A.')
     two(b, 'TVS', 'SMBJ22A', 'VBUS_PD', 'GND', lcsc='C10214')
     C(b, '1uF 35V', 'VBUS_PD', fp=FP['C0805'])
     C(b, '100nF 50V', 'VBUS_PD')
@@ -291,7 +291,7 @@ def usb_and_pd(d, X):
     C(b, '100nF', 'VBUS_PROG')
     C(b, '15pF', 'HUB_XI', dnp=True)
     C(b, '15pF', 'HUB_XO', dnp=True)
-    b.note('Port 1: ESP main, port 2: ESP io.\nCrystal load capacitors: the CH334 has\nthem built in (verify), so DNP.')
+    b.note('Port 1: ESP main, port 2: ESP io.\nCrystal load capacitors: the CH334 has\nthem built in, so DNP.')
 
 
 # ---------------------------------------------------------------------------------------------
@@ -319,7 +319,7 @@ def battery(d, X):
     two(b, 'L', '2.2uH 10A', 'CHG_SW1', 'CHG_SW2', fp=FP['L10'])
     two(b, 'C', '47nF 50V', 'CHG_BTST1', 'CHG_SW1')
     two(b, 'C', '47nF 50V', 'CHG_BTST2', 'CHG_SW2')
-    two(b, 'C', '1nF 50V', 'CHG_SDRV', 'BAT_P')
+    two(b, 'C', '1nF 50V', 'CHG_SDRV', 'GND')
     R(b, '13.7k', 'CHG_PROG', 'GND')
     R(b, '47k', 'CHG_REGN', 'CHG_ILIM')
     R(b, '100k', 'CHG_ILIM', 'GND')
@@ -345,7 +345,7 @@ def battery(d, X):
     C(b, '10uF 25V', 'BAT_P', fp=FP['C1206'])
     C(b, '10uF 25V', 'BAT_P', fp=FP['C1206'])
     C(b, '100nF 50V', 'BAT_P')
-    b.note('PROG 13.7k: 3 cells, 750 kHz (verify). ILIM_HIZ divider: about 3 A input limit (verify);\n'
+    b.note('PROG 13.7k: 3 cells, 750 kHz. ILIM_HIZ divider: about 3 A input limit;\n'
            'firmware sets the input current by source (PD contract, or 0.5 A on PROG).\n'
            'TS: 5.23k / 30.1k with a 10k NTC at the cells. CE low: charging enabled.\n'
            'CHARGE LED on REGN, so it also works with the board switched off.')
@@ -370,12 +370,12 @@ def battery(d, X):
     b.ic('Device:NetTie_2', 'NT', 'Kelvin SRN', {'1': 'BQ_SRN', '2': 'BQ_SRN_K'}, flow=True,
          fields=fields('NetTie:NetTie-2_SMD_Pad0.5mm', Tie='5mR 1W'))
     b.col()
-    b.ic(X['BQ77915'], 'U', 'BQ7791504PWR',
+    b.ic(X['BQ77915'], 'U', 'BQ7791501PWR',
          {'VDD': 'BQ_VDD', 'AVDD': 'BQ_AVDD', 'VC5': 'BQ_VC3', 'VC4': 'BQ_VC3', 'VC3': 'BQ_VC3', 'VC2': 'BQ_VC2', 'VC1': 'BQ_VC1',
           'VC0': 'BQ_VC0', 'VSS': 'BQ_VSS', 'SRP': 'BQ_VSS', 'SRN': 'BQ_SRN_K', 'DSG': 'BQ_DSG', 'CHG': 'BQ_CHG', 'LD': 'BQ_LD',
-          'LPWR': NC, 'CBI': 'BQ_VSS', 'OCDP': 'BQ_OCDP', 'TS': 'BQ_TS', 'VTB': 'BQ_VTB', 'CCFG': 'BQ_AVDD', 'CBO': NC,
-          'PRES': 'BQ_PRES', 'CTRC': 'BQ_VSS', 'CTRD': 'BQ_VSS'}, fields=fields(FP['TSSOP24'], 'C2873309'))
-    b.note('CCFG to AVDD: 3 cells; VC3..VC5 together (verify).\nCBI low: balancing on. Battery minus (BAT_N) is NOT GND:\nthe FETs sit between them.')
+          'LPWR': NC, 'CBI': 'BQ_VSS', 'OCDP': 'BQ_OCDP', 'TS': 'BQ_TS', 'VTB': 'BQ_VTB', 'CCFG': 'BQ_VSS', 'CBO': NC,
+          'PRES': 'BQ_PRES', 'CTRC': 'BQ_VSS', 'CTRD': 'BQ_VSS'}, fields=fields(FP['TSSOP24'], 'C2876947'))
+    b.note('CCFG to VSS: 3 cells; VC3..VC5 together.\nCBI low: balancing on. Battery minus (BAT_N) is NOT GND:\nthe FETs sit between them.')
     b.col()
     R(b, '1k', 'CELL3_TAP', 'BQ_VDD')
     R(b, '100R', 'CELL3_TAP', 'BQ_VC3')
@@ -389,7 +389,7 @@ def battery(d, X):
     two(b, 'C', '1uF', 'BQ_AVDD', 'BQ_VSS')
     R(b, '10k', 'BQ_VTB', 'BQ_TS')
     two(b, 'NTC', '10k B3435', 'BQ_TS', 'BQ_VSS')
-    R(b, '100k', 'BQ_PRES', 'BQ_VDD')
+    R(b, '10k', 'BQ_PRES', 'BQ_VDD')
     R(b, '100k', 'BQ_OCDP', 'BQ_VSS')
     b.col()
     two(b, 'R', '5mR 1W', 'BAT_N', 'BQ_SRN', fp=FP['R2512'])
@@ -399,7 +399,8 @@ def battery(d, X):
     R(b, '1M', 'BQ_CHG', 'BQ_CHG_G')
     R(b, '3.3M', 'BQ_CHG_G', 'GND')
     R(b, '453k', 'BQ_LD', 'GND')
-    b.note('Values after the BQ77905/15 reference circuit; cell filter,\nsense resistor, PRES and OCDP: verify for the -04 variant.')
+    R(b, '1M', 'BQ_DSG_G', 'BQ_SRN', ref='R154')
+    b.note('Variant -01: 4.25 V / 2.8 V per cell; with 5 mOhm: 7 A (180 ms),\n12 A, 24 A short circuit; charging 4 A; 70 / 50 degC.')
     for n in ('CELL1', 'CELL2', 'CELL3'):
         tp(b, n + '_TAP', n)
     tp(b, 'BQ_VSS', 'BAT_N')
@@ -444,10 +445,11 @@ def rails(d, X):
           'PG': NC, 'PGTH': 'GND', 'DVDT': 'VBUS_DVDT', 'ILM': 'VBUS_ILM'}, fields=fields(FP['TPS25947'], 'C3662789'))
     R(b, '665R', 'VBUS_ILM', 'GND')
     two(b, 'C', '10nF', 'VBUS_DVDT', 'GND')
-    two(b, 'JPO', 'OVCSEL', 'VBUS_OVCSEL', 'GND')
+    R(b, '390k', 'VBUS_OVCSEL', 'GND', ref='R151')
+    b.skip_ref('JP')        # was a solder jumper: the later references stay
     C(b, '1uF 25V', 'CHG_SYS')
     C(b, '1uF 25V', 'VBUS_SW')
-    b.note('ILM 665R: 5 A. OVCSEL: the setting for the\n13.8 V clamp (open or GND): verify.')
+    b.note('ILM 665R: 5 A. OVCSEL 390k to GND: output\nclamped at 13.8 V (open 5.7 V, GND 3.8 V).')
     b.col()
     b.ic(X['DCJACK'], 'J', 'DC 12V', {'PIN': 'DC_12V', 'SLEEVE': 'GND', 'MOUNT': 'GND'}, fields=fields(FP['DCJACK'], 'C17701683'))
     two(b, 'TVS', 'SMBJ15A', 'DC_12V', 'GND')
@@ -459,7 +461,8 @@ def rails(d, X):
           'PG': NC, 'PGTH': 'GND', 'DVDT': 'DC_DVDT', 'ILM': 'DC_ILM'}, fields=fields(FP['TPS25947'], 'C3662789'))
     R(b, '665R', 'DC_ILM', 'GND')
     two(b, 'C', '10nF', 'DC_DVDT', 'GND')
-    two(b, 'JPO', 'OVCSEL', 'DC_OVCSEL', 'GND')
+    R(b, '390k', 'DC_OVCSEL', 'GND', ref='R152')
+    b.skip_ref('JP')        # was a solder jumper: the later references stay
     b.note('12 V input: second eFuse (5 A) into VBUS_SW.\nBoth eFuses block reverse current.')
     b.ic('Mechanical:MountingHole_Pad', 'H', 'GND banana', {'1': 'GND'}, flow=True, fields=fields(FP['BANANA']), in_bom=False)
     b.col()
@@ -523,8 +526,9 @@ def rails(d, X):
     b.col()
     R(b, '1.1k', 'DXL_ILM', 'GND')
     R(b, '100k', 'DXL_EN', 'GND')
-    two(b, 'C', '22nF', 'DXL_DVDT', 'GND')
-    two(b, 'JPO', 'OVCSEL', 'DXL_OVCSEL', 'GND')
+    two(b, 'C', '10nF', 'DXL_DVDT', 'GND')
+    R(b, '390k', 'DXL_OVCSEL', 'GND', ref='R153')
+    b.skip_ref('JP')        # was a solder jumper: the later references stay
     C(b, '1uF 25V', 'V_BUS')
     C(b, '10uF 25V', 'V_DXL', fp=FP['C1206'])
     tp(b, 'V_DXL')

@@ -67,7 +67,7 @@ github.com/espressif/kicad-libraries. Regenerating overwrites the sheets: once t
   asleep; flip the plug (CC2) to charge with the switch off. Solder jumper JP4 (open) bypasses pole 2 if CC1 should
   never be switched. (Rev 0.1 had a DPDT toggle; both OFF contacts were unused, so DPST does.)
 * **12 V input** (rev 0.2): DC jack 5.5 × 2.1 mm (DC007B, C17701683, 7 A) with an SMBJ15A TVS, 10 µF + 1 µF, and a
-  second TPS259472 eFuse (5 A, ILM 665 Ω, DVDT 10 nF, OVCSEL jumper) from `DC_12V` into `VBUS_SW`, the same node as
+  second TPS259472 eFuse (5 A, ILM 665 Ω, DVDT 10 nF, OVCSEL 390 k: 13.8 V clamp) from `DC_12V` into `VBUS_SW`, the same node as
   the pack's eFuse output. **12 V takes priority**: 100 k / 100 k from DC_12V drives an AO3400A that pulls the pack
   eFuse's EN low, so with 12 V present V_BUS comes from the jack and the pack is not used. Both eFuses block reverse
   current. There is **no charging from 12 V** (the charger's inputs stay the two USB-C ports).
@@ -156,22 +156,27 @@ Also found by the pad check: the INA226 shunt used KiCad's 4-terminal `R_Shunt` 
 sense lines had no pads. Now a 2-terminal 2512 with two net ties (NT1, NT2) for the Kelvin sense lines: place them on
 the shunt's pads.
 
-## To verify against the datasheets before layout
+## Datasheet check (2026-12-18)
 
-The datasheets of ti.com, st.com and pololu.com could not be fetched from the environment used, so these come from
-the specification, distributor summaries and reference designs. Items are also marked "verify" on the sheets.
+**Errors found, fixed 2026-12-19:**
 
-| Part | What |
-| --- | --- |
-| TPS259472ARPW (custom symbol) | The ILM resistors (665 Ω for 5 A, 1.1 kΩ for 3 A); OVCSEL for the 13.8 V clamp |
-| BQ77915 (custom symbol) | Pin numbers 1–14 (15–24 confirmed); CCFG for 3 cells; VC3–VC5 tied; filter, gate and LD values; -04 thresholds |
-| BQ25792 | PROG 13.7 k (3S, 750 kHz); ILIM_HIZ divider; TS divider 5.23 k / 30.1 k; inductor 2.2 µH; input FET wiring now per Figure 7-4 (common source) |
-| HUSB238 | VSET resistors (14 k = 15 V, 10 k = 12 V, 6.04 k = 9 V, open = 20 V); ISET open = 3.25 A |
-| WF100DPZ | Supply at 3.3 V; CSB left open (I2C mode) |
-| TPS54331 (custom symbol) | Compensation (29.4 k, 1 nF, 47 pF) and the inductors: check with TI's design tool for 3.3 V and 5/6 V |
-| CH334R | Whether the crystal load capacitors are internal (fitted as DNP) |
-| AS5600 | 3.3 V mode (VDD5V and VDD3V3 tied) |
-| MCP23017 | GPA7/GPB7 output-only |
+| Part | Was | Now |
+| --- | --- | --- |
+| U7 BQ77915, CCFG (pin 20) | tied to AVDD: 4 cells (SLUSCU0L Table 9-7); the unused input would read as an empty cell | tied to VSS (`BQ_VSS`): 3 cells |
+| U7 BQ77915, variant | -04: overcurrent, short-circuit, open-wire and temperature protection disabled (Tables 6-1, 6-2) | BQ7791501PWR (C2876947): OV 4.25 V, UV 2.8 V; with 5 mOhm: OCD1 7 A, OCD2 12 A, SCD 24 A, charge 4 A |
+| U8, U9, U14 TPS259472, OVCSEL | open jumpers JP5, JP6, JP8: output clamped at 5.7 V; closed: 3.8 V (SLVSFC9C Table 7-1) | R151, R152, R153 = 390 k to GND: 13.8 V clamp |
+
+Also after TI's recommendations: U14 DVDT 10 nF (was 22 nF); R154 1 M gate-source on the discharge FET; PRES pull-up R21 10 k
+(was 100 k); C12 (SDRV, 1 nF) to GND (was BAT). **Left as they are:** BATP without the 100 Ohm series resistor (no room at U6);
+4.7 uF on VBUS (TI: 2x 10 uF) and 2x 10 uF on PMID (TI: 3x). Keep the charge current in firmware well below the protector's 4 A.
+
+**Confirmed from the manufacturer's datasheet:** BQ77915 pins 1-24, VC3-VC5 tied, CBI, CTRC/CTRD; TPS259472 pins, ILM 665 R = 5.0 A
+and 1.1 k = 3.0 A; TPS54331 3.3 V (same as TI's example) and V_SERVO values (5 V and 6 V; loop calculated, not measured); HUSB238
+pins, VSET and ISET; WF100DPZ pins (clockwise), CSB open, 1.8-5.5 V; CH334 crystal capacitors built in; AS5600 3.3 V mode.
+**From the BQ25798 datasheet** (the BQ25792 one could not be fetched; taken as the same): PROG 13.7 k, ILIM_HIZ 3.0 A, TS divider, pins.
+**From secondary sources only:** ICS-43434 pins, bottom port and sound hole (0.5 mm minimum); TTP223-BA6-TD pins; MAX98357A
+SD_MODE levels and pull-down; MCP23017 GPA7/GPB7 output-only (both are used as outputs). **Not found:** the WF100DPZ I2C address 0x6D
+in a manufacturer text.
 
 ## LCSC numbers
 
