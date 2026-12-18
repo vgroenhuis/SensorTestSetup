@@ -72,7 +72,7 @@ EDGE_ROWS = [
     ([('J=MOTOR A@Terminal', SCREW), 'J=MOTOR A@PH', ('J=MOTOR B@Terminal', SCREW), 'J=MOTOR B@PH'], 'top', None, 0.5, 0),
     # left edge (x = 0): Qwiic (main bus, TCA9548 ch 4, ToF bus) and the four pressure sensors
     (['J=Qwiic main', 'J=Qwiic ch 4', 'J=Qwiic io'], 'left', 13, 0.8, 270),
-    (['U=WF100DPZ 10BG S6 DT#%d' % i for i in range(1, 5)], 'left', None, 1.0, 0),
+    (['U=WF100DPZ %s S6 DT#%d' % (v, i) for v in ('10BG', '3BG') for i in (1, 2)], 'left', None, 1.0, 0),
     ([('J=TTP223 module', 90), ('J=SPEAKER L', 90), ('J=SOLENOIDS', 90)], 'left', None, 1.0, 0),   # across the edge: no room along it
     # right edge (x = W): servo banks and the 16-bit analog inputs (BANKS), PWM 9-15, Dynamixel; the MH and HC-SR04
     # sockets, their modules facing out (the HC-SR04 board, 45 mm wide, stands over the edge from y 110 to past
@@ -107,9 +107,9 @@ TFT_OUTLINE = (-67.05, -11.66, 2.05, 29.44)
 FIRST = ('Power switch', 'Motor driver', 'USB-C POWER', 'USB-C PROG', 'Input selection', "ESP32-C5 'main'", 'Amplifier L',
          'Amplifier R', 'Microphone', "ESP32-C5 'io'", 'PCA9685', 'V_SERVO buck',
          '3.3 V buck', '5 V buck',
-         'Buck-boost charger', '3S pack', 'TCA9548A', 'MCP23017', 'MCP3008', 'USB hub', 'IR reflective', 'VL53L7CX', 'AHT20',
+         'Buck-boost charger', '3S pack', 'TCA9548A', 'MCP23017', 'MCP3008', 'USB hub', 'IR reflective', 'VL53L5CX', 'AHT20',
          'LDR')
-UNCOVERED = ('IR reflective', 'AHT20', 'LDR', 'VL53L7CX', 'Film pressure', 'Microphone')   # blocks not under the TFT: sensors
+UNCOVERED = ('IR reflective', 'AHT20', 'LDR', 'VL53L5CX', 'Film pressure', 'Microphone')   # blocks not under the TFT: sensors
 WHOLE_UNCOVERED = ('Microphone',)  # small sensor blocks kept together, all of their parts out from under the TFT
 # in the other blocks only the tall parts keep out from under the TFT (and LEDs, which must be seen): headers, sockets,
 # switches, the buzzer, pots, electrolytics; the TFT block's own socket goes under it
@@ -213,7 +213,7 @@ FLOORPLAN = [
     # right: ESP 'io', ToF, TFT socket parts, Dynamixel, ADS1115, load cell, IR, HC-SR04, MH
     ("ESP32-C5 'io'", 185, 86, 'ESP32 IO'),
     ('TFT 2.4', 126, 100, 'TFT'),
-    ('VL53L7CX', 172, 110, 'TOF'),
+    ('VL53L5CX', 172, 110, 'TOF'),
     ('V_DXL', 196, 72, 'V_DXL'),
     ('Dynamixel', 198, 86, 'DYNAMIXEL'),
     ('ADS1115', 200, 90, 'ADC ADS1115'),
@@ -1376,7 +1376,7 @@ IC_LABELS = [(r'74\w*1G(34|125)', 'BUF'), (r'ADS1115', 'ADS1115'), (r'AP63205', 
              (r'ITR20001', 'ITR20001'), (r'LM393', 'LM393'), (r'LSM6DS3', 'LSM6DS3'), (r'MCP23017', 'MCP23017'), (r'MCP23008', 'MCP23008'),
              (r'MCP3008', 'MCP3008'), (r'PCA9685', 'PCA9685'), (r'TB6612', 'TB6612'), (r'TCA9548', 'TCA9548'),
              (r'TPS25947', 'TPS25947'), (r'TPS54331', 'TPS54331'), (r'USBLC6', 'USBLC6'), (r'VEML7700', 'VEML7700'),
-             (r'VL53L7CX', 'VL53L7CX'), (r'WF100DP', 'WF100DP'), (r'MAX98357', 'MAX98357'), (r'MSM261|ICS-434', 'MIC')]
+             (r'VL53L5CX', 'VL53L5CX'), (r'WF100DP', 'WF100DP'), (r'MAX98357', 'MAX98357'), (r'MSM261|ICS-434', 'MIC')]
 
 
 def part_label(m, value, fpname):

@@ -23,7 +23,7 @@ FP = dict(
     BTN='OfficeDeskSetup:SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5', TP='TestPoint:TestPoint_Pad_D1.5mm',
     JPO='Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm', JPB='Jumper:SolderJumper-2_P1.3mm_Bridged_RoundedPad1.0x1.5mm',
     JP3='Jumper:SolderJumper-3_P1.3mm_Bridged12_RoundedPad1.0x1.5mm', FUSE='Fuse:Fuse_Littelfuse-NANO2-451_453',
-    QWIIC='Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal', USBC='Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12',
+    QWIIC='Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal', USBC='OfficeDeskSetup:USB_C_Receptacle_HRO_TYPE-C-31-M-12',
     SCREW2='TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal',
     PH2='Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical', PH4='Connector_JST:JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical', PH6='Connector_JST:JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical',
     EH3='Connector_JST:JST_EH_B3B-EH-A_1x03_P2.50mm_Vertical', SPOX3='Connector_Molex:Molex_SPOX_5267-03A_1x03_P2.50mm_Vertical',
@@ -37,7 +37,7 @@ FP = dict(
 # footprints imported from LCSC/EasyEDA with easyeda2kicad into OfficeDeskSetup.pretty (+ .3dshapes); pads checked against
 # the datasheets (SCHEMATIC_NOTES.md, "Imported footprints")
 FP.update({k: 'OfficeDeskSetup:' + v for k, v in dict(
-    MLT8530='BUZ-SMD_4P-L8.5-W8.5-P8.50-BR', TPS25947='VQFN-10_L2.0-W2.0-P0.45-TL', VL53L7CX='LGA-16_L6.4-W3.0_VL53L5CXV0GC-1',
+    MLT8530='BUZ-SMD_4P-L8.5-W8.5-P8.50-BR', TPS25947='VQFN-10_L2.0-W2.0-P0.45-TL', VL53L5CX='LGA-16_L6.4-W3.0_VL53L5CXV0GC-1',
     WF100DPZ='SOP-6_L7.0-W7.0-P2.54-LS10.3-TL', ITR20001='OPTO-TH_4P_ITR20001-T-F316', AHT20='SENSOR-SMD_L3.0-W3.0-P1.00-BR',
     VEML7700='SENSOR-SMD_EML7700-TT', TOGGLE='SW-TH_2MS1T1B1M1QES-5', TOGGLE2='SW-TH_2MD1T1B1M1QES-5',
     ROCKER='SW-TH_SS21-BBIWG2-B', DCJACK='DC-IN-TH_HX-DC007B-2.5', B3F='KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH',
@@ -186,12 +186,12 @@ def custom_symbols(lib):
                             (18, 'TS', I), (17, 'OCDP', P), (16, 'CBI', I), (15, 'LPWR', P), (14, 'LD', I), (13, 'CHG', P)],
                            footprint=FP['TSSOP24'], datasheet='https://www.ti.com/lit/ds/symlink/bq77915.pdf',
                            description='3-5S Li-ion protector with cell balancing')
-    s['VL53L7CX'] = lib.box('VL53L7CX', [('B1', 'AVDD', PW), ('B7', 'AVDD', PW), ('A4', 'IOVDD', PW), ('A5', 'LPn', I), ('A1', 'I2C_RST', I),
+    s['VL53L5CX'] = lib.box('VL53L5CX', [('B1', 'AVDD', PW), ('B7', 'AVDD', PW), ('A4', 'IOVDD', PW), ('A5', 'LPn', I), ('A1', 'I2C_RST', I),
                                          ('C1', 'GND', PW), ('C7', 'GND', PW), ('B4', 'THERMALPAD', PW)],
                             [('C3', 'SDA', P), ('C4', 'SCL', P), ('A3', 'INT', P), ('C2', 'RSVD6', P), ('A6', 'RSVD1', P), ('A7', 'RSVD2', P),
                              ('C6', 'RSVD3', P), ('A2', 'RSVD4', P), ('C5', 'RSVD5', NCT)],
-                            footprint=FP['VL53L7CX'], datasheet='https://www.st.com/resource/en/datasheet/vl53l7cx.pdf',
-                            description='Time-of-flight 8x8 multizone sensor, 90 deg FoV (DS13865 Rev 8, Table 3)')
+                            footprint=FP['VL53L5CX'], datasheet='https://www.st.com/resource/en/datasheet/vl53l5cx.pdf',
+                            description='Time-of-flight 8x8 multizone sensor, 45 x 45 deg FoV, 65 deg diagonal (DS13754 Rev 13, Table 3)')
     s['WF100DPZ'] = lib.box('WF100DPZ', [(5, 'VDD', PW), (4, 'CSB', NCT), (6, 'NC', NCT), (1, 'GND', PW)], [(3, 'SDA', P), (2, 'SCL', P)],
                             footprint=FP['WF100DPZ'], description='Digital gauge pressure sensor, I2C 0x6D (address: not in the datasheet)')
     s['TTP223'] = lib.box('TTP223-BA6', [(5, 'VDD', PW), (2, 'VSS', PW), (4, 'AHLB', I), (6, 'TOG', I)], [(3, 'I', P), (1, 'Q', P)],
@@ -650,7 +650,7 @@ def mcu_io(d, X):
     b.ic('Driver_Motor:TB6612FNG', 'U', 'TB6612FNG',
          {'VM1': 'V_BUS', 'VM2': 'V_BUS', 'VM3': 'V_BUS', 'VCC': '+3V3', 'GND': 'GND', 'PGND1': 'GND', 'PGND2': 'GND', 'STBY': 'MOT_STBY',
           'PWMA': 'MOT_PWMA', 'AIN1': 'MOT_AIN1', 'AIN2': 'MOT_AIN2', 'PWMB': 'MOT_PWMB', 'BIN1': 'MOT_BIN1', 'BIN2': 'MOT_BIN2',
-          'AO1': 'MOTA_P', 'AO2': 'MOTA_N', 'BO1': 'MOTB_P', 'BO2': 'MOTB_N'}, fields=fields('Package_SO:SSOP-24_5.3x8.2mm_P0.65mm', 'C141517'))
+          'AO1': 'MOTA_P', 'AO2': 'MOTA_N', 'BO1': 'MOTB_P', 'BO2': 'MOTB_N'}, fields=fields('Package_SO:SSOP-24_5.3x8.2mm_P0.65mm', 'C88224'))
     b.col()
     for n in ('PWMA', 'PWMB', 'AIN1', 'AIN2', 'BIN1', 'BIN2'):
         R(b, '10k', 'MOT_' + n, 'GND')
@@ -692,18 +692,18 @@ def mcu_io(d, X):
     conn(b, 'ST3215', ['GND', 'V_DXL', 'DXL_DATA'], FP['SPOX3'], lcsc='C293315', ref='J39')
     tp(b, 'DXL_DATA')
 
-    b = sh.block('VL53L7CX time-of-flight (I2C 2, 0x29), Qwiic')
-    b.ic(X['VL53L7CX'], 'U', 'VL53L7CXV0GC/1',
+    b = sh.block('VL53L5CX time-of-flight (I2C 2, 0x29), Qwiic')
+    b.ic(X['VL53L5CX'], 'U', 'VL53L5CXV0GC/1',
          {'B1': '+3V3', 'B7': '+3V3', 'A4': '+3V3', 'A5': 'TOF_LPN', 'A1': 'TOF_RST', 'C1': 'GND', 'C7': 'GND', 'B4': 'GND',
           'C3': 'I2C2_SDA', 'C4': 'I2C2_SCL', 'A3': 'TOF_INT', 'C2': 'TOF_RSVD6', 'A6': 'GND', 'A7': 'GND', 'C6': 'GND', 'A2': 'GND',
-          'C5': NC}, fields=fields(FP['VL53L7CX'], 'C5270520'))
+          'C5': NC}, fields=fields(FP['VL53L5CX'], 'C3178303'))
     b.col()
     R(b, '2.2k', '+3V3', 'I2C2_SDA')
     R(b, '2.2k', '+3V3', 'I2C2_SCL')
     R(b, '47k', '+3V3', 'TOF_LPN')
     R(b, '47k', '+3V3', 'TOF_INT')
     R(b, '47k', 'TOF_RST', 'GND')
-    R(b, '47k', '+3V3', 'TOF_RSVD6')     # RSVD6 (C2): 47 k pull-up to IOVDD required (DS13865 Table 3)
+    R(b, '47k', '+3V3', 'TOF_RSVD6')     # RSVD6 (C2): 47 k pull-up to IOVDD required (DS13754 Table 3)
     C(b, '4.7uF', '+3V3')
     C(b, '100nF', '+3V3')
     C(b, '4.7uF', '+3V3')
@@ -836,12 +836,12 @@ def i2c_parts(d, X):
         R(b, '4.7k', '+3V3', 'MUX%d_SDA' % i, ref='R%d' % (147 + 2 * k))
         R(b, '4.7k', '+3V3', 'MUX%d_SCL' % i, ref='R%d' % (148 + 2 * k))
     b.col()
-    for i in range(4):
-        b.ic(X['WF100DPZ'], 'U', 'WF100DPZ 10BG S6 DT', {'VDD': '+3V3', 'GND': 'GND', 'SDA': 'MUX%d_SDA' % i, 'SCL': 'MUX%d_SCL' % i},
-             fields=fields(FP['WF100DPZ'], 'C22388673'))
+    for i in range(4):      # ch 0, 1: 10 bar; ch 2, 3: 3 bar (2026-12-19; the 5 bar version is DIP only)
+        b.ic(X['WF100DPZ'], 'U', 'WF100DPZ %s S6 DT' % ('10BG' if i < 2 else '3BG'), {'VDD': '+3V3', 'GND': 'GND', 'SDA': 'MUX%d_SDA' % i, 'SCL': 'MUX%d_SCL' % i},
+             fields=fields(FP['WF100DPZ'], 'C22388673' if i < 2 else 'C54525105'))
     for i in range(4):
         C(b, '100nF', '+3V3')
-    b.note('WF100DPZ: fixed address 0x6D.')
+    b.note('WF100DPZ: fixed address 0x6D.\nCh 0, 1: 10BG (10 bar); ch 2, 3: 3BG (3 bar).')
     b.col()
     qwiic(b, 'ch 4', 'MUX4_SDA', 'MUX4_SCL')
     b.skip_ref('J')
@@ -955,7 +955,7 @@ def sensors(d, X):
     C(b, '10uF 16V', 'AHT_VDD')
     b.col()
     b.ic(X['AS5600'], 'U', 'AS5600-ASOT', {'VDD5V': '+3V3', 'VDD3V3': '+3V3', 'DIR': 'GND', 'PGO': NC, 'GND': 'GND', 'SDA': 'I2C_SDA',
-                                           'SCL': 'I2C_SCL', 'OUT': 'AS5600_OUT'}, fields=fields(FP['SOIC8'], 'C499458'))
+                                           'SCL': 'I2C_SCL', 'OUT': 'AS5600_OUT'}, fields=fields(FP['SOIC8'], 'C55240803'))
     tp(b, 'AS5600_OUT')
     for _ in range(3):
         C(b, '100nF', '+3V3')
@@ -1034,7 +1034,7 @@ Sheets
   2  Battery 3S: charger with power path (BQ25792), protection and balancing (BQ77915)
   3  Power switch, V_BUS (eFuse, INA226), 3.3 V, 5 V, V_SERVO, V_DXL
   4  ESP32-C5 'main': Wi-Fi, web, TFT, SPI, main I2C bus
-  5  ESP32-C5 'io': motors, encoders, Dynamixel, VL53L7CX on its own I2C bus
+  5  ESP32-C5 'io': motors, encoders, Dynamixel, VL53L5CX on its own I2C bus
   6  Main I2C bus: MCP23017 (LEDs, buttons, toggle switches), PCA9685 (servos, buzzer), TCA9548 (pressure, Qwiic, AS5600 headers)
   7  Sensors: MCP3008, ADS1115, IMU, AHT20, VEML7700, AS5600, HX711, HC-SR04, IR reflective, MH socket
   8  Audio: 2x MAX98357A stereo I2S amplifier, ICS-43434 I2S microphone (ESP 'main' GPIO10/11/12/24)
@@ -1043,7 +1043,7 @@ Nets that cross sheets have global labels; power rails: GND, +3V3, +5V (symbols)
 
 Main I2C bus (ESP 'main' GPIO2/3): 0x08 HUSB238, 0x10 VEML7700, 0x20 MCP23017, 0x36 AS5600, 0x38 AHT20, 0x40 INA226,
 0x41 PCA9685, 0x48 ADS1115, 0x6A LSM6DS3TR-C, 0x6B BQ25792, 0x71 TCA9548A (0x70 kept free: PCA9685 All-Call).
-Behind the TCA9548A: 0x6D WF100DPZ on ch 0-3; ch 4 Qwiic; 0x36 AS5600 modules in the 2x4 socket on ch 5 and 6; ch 7 unused. I2C 2 (ESP 'io' GPIO2/3): 0x29 VL53L7CX
+Behind the TCA9548A: 0x6D WF100DPZ on ch 0-3; ch 4 Qwiic; 0x36 AS5600 modules in the 2x4 socket on ch 5 and 6; ch 7 unused. I2C 2 (ESP 'io' GPIO2/3): 0x29 VL53L5CX
 + Qwiic. Qwiic: 2 in all (TCA ch 4, I2C 2).
 
 The files are written by gen/make.py from gen/design.py. Values and pin numbers marked "verify" (see SCHEMATIC_NOTES.md)

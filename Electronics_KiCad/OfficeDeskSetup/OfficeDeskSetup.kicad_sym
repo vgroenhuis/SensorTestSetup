@@ -3506,7 +3506,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(symbol "VL53L7CX"
+	(symbol "VL53L5CX"
 		(pin_names
 			(offset 1.016)
 		)
@@ -3524,7 +3524,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "VL53L7CX"
+		(property "Value" "VL53L5CX"
 			(at -10.16 13.46 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3542,7 +3542,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Datasheet" "https://www.st.com/resource/en/datasheet/vl53l7cx.pdf"
+		(property "Datasheet" "https://www.st.com/resource/en/datasheet/vl53l5cx.pdf"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3551,7 +3551,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Description" "Time-of-flight 8x8 multizone sensor, 90 deg FoV (DS13865 Rev 8, Table 3)"
+		(property "Description" "Time-of-flight 8x8 multizone sensor, 45 x 45 deg FoV, 65 deg diagonal (DS13754 Rev 13, Table 3)"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3560,7 +3560,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(symbol "VL53L7CX_0_1"
+		(symbol "VL53L5CX_0_1"
 			(rectangle
 				(start -10.16 12.7)
 				(end 10.16 -12.7)
@@ -3568,7 +3568,7 @@
 				(fill (type background))
 			)
 		)
-		(symbol "VL53L7CX_1_1"
+		(symbol "VL53L5CX_1_1"
 			(pin power_in line
 				(at -12.7 10.16 0)
 				(length 2.54)

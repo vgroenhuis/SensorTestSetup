@@ -12,7 +12,7 @@ The schematic follows [`../PCB_SPEC.md`](../PCB_SPEC.md) (draft 0.7). It replace
 | `battery.kicad_sch` | 2: BQ25792 charger with input FETs, 3S pack, BQ77915 protection and balancing |
 | `rails.kicad_sch` | 3: power switch, V_BUS eFuse + INA226, 3.3 V, 5 V, V_SERVO, V_DXL, LEDs, exposed power |
 | `mcu_main.kicad_sch` | 4: ESP32-C5 'main', main I2C bus, TFT, link UART, RGB LED, mounting holes |
-| `mcu_io.kicad_sch` | 5: ESP32-C5 'io', TB6612FNG with two motor ports, Dynamixel port, VL53L7CX |
+| `mcu_io.kicad_sch` | 5: ESP32-C5 'io', TB6612FNG with two motor ports, Dynamixel port, VL53L5CX |
 | `i2c_parts.kicad_sch` | 6: MCP23017, PCA9685 (servos, buzzer), TCA9548A (pressure sensors, Qwiic) |
 | `sensors.kicad_sch` | 7: MCP3008, ADS1115, pot, LDR, MH socket, IR sensor, IMU, AHT20, VEML7700, AS5600, HX711, HC-SR04 |
 | `audio.kicad_sch` | 8: 2× MAX98357A stereo I2S amplifier with speaker plugs, ICS-43434 I2S microphone |
@@ -127,8 +127,8 @@ the footprints reference them). Each was checked against the datasheet, and the 
 | --- | --- | --- | --- |
 | MLT-8530 buzzer | C94599 | BUZ-SMD_4P-L8.5-W8.5-P8.50-BR | coil on pads 1 (+) and 4 (-), pads 2 and 3 dummy (Huaneng spec, 2017): own symbol, KiCad's buzzer put "-" on a dummy pad |
 | TPS259472ARPW | C3662789 | VQFN-10_L2.0-W2.0-P0.45-TL | TI datasheet Table 5-1: pin 10 is **ITIMER** (not AUXOFF, that is the TPS259470's pin 3), now open (fastest overcurrent response; it was tied to GND) |
-| VL53L7CX | C5270520 | LGA-16_L6.4-W3.0_VL53L5CXV0GC-1 | DS13865 Rev 8 Table 3: RSVD1-4 (A6, A7, C6, A2) to GND, RSVD5 (C5) open, RSVD6 (C2) 47 k pull-up; **C6 and C2 were left open** |
-| WF100DPZ | C22388673 | SOP-6_L7.0-W7.0-P2.54-LS10.3-TL | pins match the LCSC symbol |
+| VL53L5CX (2026-12-19, was VL53L7CX: no stock; same pins and land, 45° instead of 60° square FoV) | C3178303 | LGA-16_L6.4-W3.0_VL53L5CXV0GC-1 | DS13754 Rev 13 Table 3: RSVD1-4 (A6, A7, C6, A2) to GND, RSVD5 (C5) open, RSVD6 (C2) 47 k pull-up; **C6 and C2 were left open** |
+| WF100DPZ: U31, U32 (ch 0, 1) 10BG, 10 bar; U33, U34 (ch 2, 3) 3BG, 3 bar (2026-12-19; 5BG exists as DIP only) | C22388673, C54525105 | SOP-6_L7.0-W7.0-P2.54-LS10.3-TL | pins match the LCSC symbol |
 | ITR20001/T | C264269 | OPTO-TH_4P_ITR20001-T-F316 | Everlight Rev 6: 1 A, 2 K, **3 E, 4 C** (emitter and collector were swapped) |
 | AHT20 | C2757850 | SENSOR-SMD_L3.0-W3.0-P1.00-BR | Aosong V1.0 Table 5: 1 NC, 2 VDD, 3 SCL, 4 SDA, 5 GND, 6 NC (**the symbol was wrong**); land pattern as Figure 8; VDD through 330 R with 10 uF, as the datasheet asks |
 | VEML7700-TT | C1850416 | SENSOR-SMD_EML7700-TT | pins match the LCSC symbol |
@@ -142,6 +142,9 @@ the footprints reference them). Each was checked against the datasheet, and the 
 | DC jack DC007B-2.0 | C17701683 | DC-IN-TH_HX-DC007B-2.5 | pad 1 centre pin, pad 2 sleeve, the four tabs "3" to GND; the footprint of the 2.5 mm version has the same body and pads |
 | Omron B3F-4055 | C84931 | KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH | diagonal pins 1 and 4 used (own symbol `SW_B3F`) |
 | Standoff SMTSO30100CTJ (M3 × 10, SMD) | C2916370 | SCREW-SMD_BD5.6-D4.1-H10 | 6 mm pad with a 4.2 mm plated hole, pad "1" on GND |
+
+USB-C receptacle (J1, J2): KiCad's footprint copied to the project library with the shell slots 0.65 mm wide (were 0.6 mm, too
+thin for JLCDFM) and their pads 0.05 mm wider (2026-12-19).
 
 3D models only (the footprints stay KiCad's, the LCSC ones merge or renumber pins): the USB-C receptacle
 (`USB-C_SMD-TYPE-C-31-M-12_1.wrl`, offset 0, −1.4 mm, rotated 180°) and the RK09K pot (`RES-TH_RK09K1130A6S.wrl`,

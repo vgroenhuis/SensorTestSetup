@@ -368,7 +368,7 @@ Low stock (under ~100) is marked: enough for a few prototypes, order soon or res
 | 16-bit ADC (I2C) | ADS1115IDGSR | C37593 | 3842 | |
 | Load cell amplifier | HX711 | C6705483 | 124495 | |
 | Pressure ×4 | WF100DPZ 10BG S6 DT | C22388673 | **75** | 0–1 MPa, SMD; the 0–40 kPa version (1BG S6, C3001182, 340) is more sensitive for blowing |
-| Time-of-flight | VL53L7CXV0GC/1 | C5270520 | **31** | ~$11 |
+| Time-of-flight | VL53L5CXV0GC/1 (was VL53L7CX, no stock) | C3178303 | 1923 (2026-12-19) | ~$7 |
 | IMU | LSM6DS3TR-C | C967633 | 16104 | ~$1.32 (LSM6DSO: $3.99) |
 | Temperature, humidity | AHT20 | C2757850 | 28332 | ~$0.80 (a BME280 is ~$9, a BME688 ~$11.50; no barometer needed) |
 | Light | VEML7700-TT | C1850416 | 6114 | |
