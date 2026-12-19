@@ -12,7 +12,7 @@ schgen.SUPPLY |= {'VBUS_PD', 'VBUS_PROG', 'CHG_VBUS', 'CHG_PMID', 'CHG_SYS', 'BA
                   'V_DXL', 'DC_12V', 'V_SOL', 'CHG_REGN', 'HUB_3V3', 'HX_AVDD', 'MH_VCC', 'BQ_AVDD'}
 
 REV = '0.2'
-DATE = '2026-12-06'
+DATE = '2026-12-19'
 
 # footprints (KiCad standard libraries); '' = to be chosen at layout
 FP = dict(
