@@ -151,8 +151,8 @@ origin. `gen/jlc_place.json` holds [rotation, dx, dy] per LCSC part, fitted pad 
 name for C2286 and C5183448); `gen/jlc.py` applies it and names any part that is not in the table. C55240803 (U43) has no
 EasyEDA footprint: taken as the other SOIC-8 parts, **check it in the preview**. BT1-BT3: Keystone 1042, C5249310.
 
-WF100DPZ (U31-U34): no holes for the two corner pegs at pins 1 and 4 (user's decision, 2026-12-19). In JLCPCB's 3D models the
-pegs end 0.25 mm (3BG) and 0.85 mm (10BG) below the leads; not measured on a real part. In `jlc_place.json`
+WF100DPZ (U31-U34): no holes for the two corner pegs at pins 1 and 4: they do not reach below the leads (confirmed by the
+user, 2026-12-19). The datasheet is followed, not the two holes in JLCPCB's own footprint. In `jlc_place.json`
 the 18650 holder and the screw terminal fit both ways by their pads: turned by the peg holes and by the wire side.
 
 3D models only (the footprints stay KiCad's, the LCSC ones merge or renumber pins): the USB-C receptacle
