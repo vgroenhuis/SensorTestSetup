@@ -182,7 +182,13 @@ the shunt's pads.
 
 Also after TI's recommendations: U14 DVDT 10 nF (was 22 nF); R154 1 M gate-source on the discharge FET; PRES pull-up R21 10 k
 (was 100 k); C12 (SDRV, 1 nF) to GND (was BAT). **Left as they are:** BATP without the 100 Ohm series resistor (no room at U6);
-4.7 uF on VBUS (TI: 2x 10 uF) and 2x 10 uF on PMID (TI: 3x). Keep the charge current in firmware well below the protector's 4 A.
+the charger bulk and bypass capacitor changes are described below. Keep the charge current in firmware well below the protector's 4 A.
+
+**Charger revision after e167e00.** C133/C134 add 2 × 10 µF to CHG_VBUS alongside C13. C135 brings
+CHG_PMID to 3 × 10 µF. C136, C137 and C138 are additional 0402 100 nF bypass capacitors at U6 on PMID,
+SYS and VBUS respectively. Retain the original larger decouplers. Check actual capacitance under bias and
+input inrush before release. The root PCB contains the local placement, routing and zone edits. A fresh
+placement or autorouting run will lose these changes. Run those experiments on copies only.
 
 **Confirmed from the manufacturer's datasheet:** BQ77915 pins 1-24, VC3-VC5 tied, CBI, CTRC/CTRD; TPS259472 pins, ILM 665 R = 5.0 A
 and 1.1 k = 3.0 A; TPS54331 3.3 V (same as TI's example) and V_SERVO values (5 V and 6 V; loop calculated, not measured); HUSB238

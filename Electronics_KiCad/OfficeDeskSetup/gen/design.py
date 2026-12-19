@@ -54,6 +54,9 @@ def fet(b, s, g, d, note):
 
 
 def header(n):
+    # All 1x4 rows mate side by side on 2.54 mm centres in the servo and ADC banks.
+    if n == 4:
+        return 'OfficeDeskSetup:PinHeader_1x04_P2.54mm_Banked'
     return 'Connector_PinHeader_2.54mm:PinHeader_1x%02d_P2.54mm_Vertical' % n
 
 
@@ -345,6 +348,11 @@ def battery(d, X):
     C(b, '10uF 25V', 'BAT_P', fp=FP['C1206'])
     C(b, '10uF 25V', 'BAT_P', fp=FP['C1206'])
     C(b, '100nF 50V', 'BAT_P')
+    # Keep C13 and the remote decouplers. Add bulk capacitance and local HF bypass at U6.
+    for ref, net in [('C133', 'CHG_VBUS'), ('C134', 'CHG_VBUS'), ('C135', 'CHG_PMID')]:
+        C(b, '10uF 35V', net, fp=FP['C1206'], ref=ref)
+    for ref, net in [('C136', 'CHG_PMID'), ('C137', 'CHG_SYS'), ('C138', 'CHG_VBUS')]:
+        C(b, '100nF 50V', net, fp='Capacitor_SMD:C_0402_1005Metric', lcsc='C432917', ref=ref)
     b.note('PROG 13.7k: 3 cells, 750 kHz. ILIM_HIZ divider: about 3 A input limit;\n'
            'firmware sets the input current by source (PD contract, or 0.5 A on PROG).\n'
            'TS: 5.23k / 30.1k with a 10k NTC at the cells. CE low: charging enabled.\n'
