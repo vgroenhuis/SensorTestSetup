@@ -190,7 +190,7 @@ software reset otherwise), its backlight BLK on MCP23017 GPA7 (on/off only).
 | IMU LSM6DS3TR-C | I2C main | 0x6A (0x6B is the charger) | |
 | AHT20: temperature, humidity | I2C main | 0x38 | away from the regulators (self-heating); no barometer (none is cheap and in stock; the pressure demo is the WF100DPZ pair) |
 | VEML7700 light | I2C main | 0x10 | |
-| AS5600 magnetic angle + knob with magnet | I2C main | 0x36 | |
+| AS5600 magnetic angle + knob with magnet | TCA9548 ch 7 | 0x36 | not on the main bus: same address as the modules on ch 5 and 6 |
 | INA226 current / power, with a shunt resistor | I2C main | 0x40 | on V_BUS |
 | HX711 | GPIO ('main') | | load cell on a connector; RATE on a jumper (10/80 Hz) |
 | HC-SR04 | GPIO ('main') | | on a connector, level-shifted ECHO |
@@ -208,7 +208,7 @@ software reset otherwise), its backlight BLK on MCP23017 GPA7 (on/off only).
 | TFT 2.4" 240×320, ST7789 (Zhongjingyuan module: GND, VCC, SCL, SDA, RES, DC, CS, BLK) | SPI ('main') | | 8-pin female header, the module plugs in; mounting holes under it |
 | MCP23017 | I2C main | 0x20 | bank A: 4 LEDs, 2 toggle switches, GPA6 TTP223 module, GPA7 TFT backlight (output-only *(verify)*); bank B: 2 buttons, 2 touch pads, MH digital out, header; also V_DXL enable and PCA9685 OE |
 | PCA9685 | I2C main | **0x41** | 8 servo headers (ch 0–7); ch 8: buzzer through a MOSFET; ch 9–15 on a header; OE pulled high until firmware enables |
-| TCA9548 | I2C main | **0x71** | ch 0–3 pressure; ch 4 Qwiic connector; ch 5–7 unused |
+| TCA9548 | I2C main | **0x71** | ch 0–3 pressure; ch 4 Qwiic connector; ch 5, 6 AS5600 modules; ch 7 onboard AS5600 |
 | TB6612FNG | GPIO ('io') | | two motor ports (A: the gear motor; B: spare), VM = V_BUS, thermal copper |
 | Dynamixel XL430 port | UART ('io') | | as LynXP §11.3: 2× JST EH 3-pin (GND, V_DXL, DATA), DATA is **5 V TTL** (ROBOTIS: a level shifter for 3.3 V controllers): TX through a 74AHCT1G125 at 5 V (TTL inputs take 3.3 V), enabled by DIR (RTS, inverted in the UART if needed); RX through a 74LVC1G34 at 3.3 V (5 V-tolerant input); 10 kΩ pull-up on DATA to 5 V *(verify against the ROBOTIS communication circuit)* |
 | Feetech ST3215 port | the same bus | | Molex 5267-03A (SPOX) header for the servo's 5264 plug, on the Dynamixel nets (pin 1 GND, 2 V_DXL, 3 DATA, Feetech's order): Dynamixel or Feetech, not both at once (different protocols on one bus) |
@@ -218,8 +218,8 @@ software reset otherwise), its backlight BLK on MCP23017 GPA7 (on/off only).
 
 ### I2C addresses (main bus)
 
-0x08 HUSB238 · 0x10 VEML7700 · 0x20 MCP23017 · 0x21 MCP23008 (solenoids) · 0x36 AS5600 · 0x40 INA226 · 0x41 PCA9685 · 0x48 ADS1115 · 0x6A IMU ·
-0x6B charger · 0x70 (PCA9685 All-Call: kept free) · 0x71 TCA9548 · 0x38 AHT20. Behind the TCA9548: 0x6D ×4, 1 Qwiic.
+0x08 HUSB238 · 0x10 VEML7700 · 0x20 MCP23017 · 0x21 MCP23008 (solenoids) · 0x40 INA226 · 0x41 PCA9685 · 0x48 ADS1115 · 0x6A IMU ·
+0x6B charger · 0x70 (PCA9685 All-Call: kept free) · 0x71 TCA9548 · 0x38 AHT20. Behind the TCA9548: 0x6D ×4, 1 Qwiic, 0x36 ×3 (AS5600, ch 5–7).
 Second bus ('io'): 0x29 VL53L7CX + one Qwiic connector.
 
 The PCA9685 stays on the main bus, not behind the TCA9548: with the TCA9548 at 0x71 there is no clash, and behind the

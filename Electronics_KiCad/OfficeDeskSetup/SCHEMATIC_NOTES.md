@@ -84,7 +84,9 @@ github.com/espressif/kicad-libraries. Regenerating overwrites the sheets: once t
 * **Film pressure sensor (FSR)**: 2-pin socket at 2.54 mm for an upright sensor, between +3V3 and FSR_AO, 10 k from
   FSR_AO to GND. Solder jumper JP3 picks what reaches MCP3008 ch 7 (through 1 k): the FSR (default, pads 1–2) or the
   AIN 7 header (pads 2–3).
-* **TCA9548A**: ch 0–3 the four WF100DPZ (4.7 k pull-ups each), ch 4 Qwiic (10 k, ESD array), ch 5–7 unused.
+* **TCA9548A**: ch 0–3 the four WF100DPZ (4.7 k pull-ups each), ch 4 Qwiic (10 k, ESD array), ch 5 and 6 the AS5600
+  socket J42, ch 7 the onboard AS5600 U43 (4.7 k, R155/R156; 2026-12-19: all AS5600 are at 0x36, so none may sit on the main
+  bus). Switch on one of ch 5–7 at a time. The main bus to U29 and U39 runs past U43.
 * **Servo outputs** (rev 0.2): two banks of four at the right edge, each three 1×4 header rows (signal inside, V+,
   GND at the edge), so a servo plug spans the rows; black headers C42431808, rows marked S + G on the silkscreen.
 * **TFT standoffs**: four M3 × 10 SMD standoffs (SMTSO30100CTJ, C2916370, pad on GND) at the module's holes; the

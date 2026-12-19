@@ -818,11 +818,11 @@ def i2c_parts(d, X):
         R(b, '220R', 'PWM%d' % i, 'PWM%d_H' % i)
     conn(b, 'PWM 9-15', ['+5V', 'GND'] + ['PWM%d_H' % i for i in range(9, 16)], header(9))
 
-    b = sh.block('TCA9548A (0x71): pressure sensors on ch 0-3, Qwiic on ch 4, AS5600 headers on ch 5-6')
+    b = sh.block('TCA9548A (0x71): pressure sensors on ch 0-3, Qwiic on ch 4, AS5600 headers on ch 5-6, onboard AS5600 on ch 7')
     nets = {'VCC': '+3V3', 'GND': 'GND', 'SCL': 'I2C_SCL', 'SDA': 'I2C_SDA', 'A0': '+3V3', 'A1': 'GND', 'A2': 'GND', '~{RESET}': 'TCA_RESET'}
     for i in range(8):
-        nets['SD%d' % i] = 'MUX%d_SDA' % i if i < 7 else NC       # ch 7 unused
-        nets['SC%d' % i] = 'MUX%d_SCL' % i if i < 7 else NC
+        nets['SD%d' % i] = 'MUX%d_SDA' % i
+        nets['SC%d' % i] = 'MUX%d_SCL' % i
     b.ic('Interface_Expansion:TCA9548APWR', 'U', 'TCA9548APWR', nets, fields=fields(FP['TSSOP24'], 'C130026'))
     R(b, '10k', '+3V3', 'TCA_RESET')
     C(b, '100nF', '+3V3')
@@ -835,6 +835,8 @@ def i2c_parts(d, X):
     for k, i in enumerate((5, 6)):      # added 2026-12-08 for two AS5600 modules: references after the last ones in use
         R(b, '4.7k', '+3V3', 'MUX%d_SDA' % i, ref='R%d' % (147 + 2 * k))
         R(b, '4.7k', '+3V3', 'MUX%d_SCL' % i, ref='R%d' % (148 + 2 * k))
+    R(b, '4.7k', '+3V3', 'MUX7_SDA', ref='R155')      # the AS5600 on the board (2026-12-19): same address as the modules
+    R(b, '4.7k', '+3V3', 'MUX7_SCL', ref='R156')
     b.col()
     for i in range(4):      # ch 0, 1: 10 bar; ch 2, 3: 3 bar (2026-12-19; the 5 bar version is DIP only)
         b.ic(X['WF100DPZ'], 'U', 'WF100DPZ %s S6 DT' % ('10BG' if i < 2 else '3BG'), {'VDD': '+3V3', 'GND': 'GND', 'SDA': 'MUX%d_SDA' % i, 'SCL': 'MUX%d_SCL' % i},
@@ -947,20 +949,20 @@ def sensors(d, X):
     C(b, '100nF', '+3V3')
     C(b, '100nF', '+3V3')
 
-    b = sh.block('AHT20 (0x38), VEML7700 (0x10), AS5600 (0x36)')
+    b = sh.block('AHT20 (0x38), VEML7700 (0x10), AS5600 (0x36, mux ch 7)')
     b.ic(X['AHT20'], 'U', 'AHT20', {'VDD': 'AHT_VDD', 'GND': 'GND', 'SDA': 'I2C_SDA', 'SCL': 'I2C_SCL'}, fields=fields(FP['AHT20'], 'C2757850'))
     b.ic(X['VEML7700'], 'U', 'VEML7700-TT', {'VDD': '+3V3', 'GND': 'GND', 'SDA': 'I2C_SDA', 'SCL': 'I2C_SCL'},
          fields=fields(FP['VEML7700'], 'C1850416'))
     R(b, '330R', '+3V3', 'AHT_VDD')     # AHT20 datasheet: RC filter in VDD (330-390 R) and 10 uF at the sensor
     C(b, '10uF 16V', 'AHT_VDD')
     b.col()
-    b.ic(X['AS5600'], 'U', 'AS5600-ASOT', {'VDD5V': '+3V3', 'VDD3V3': '+3V3', 'DIR': 'GND', 'PGO': NC, 'GND': 'GND', 'SDA': 'I2C_SDA',
-                                           'SCL': 'I2C_SCL', 'OUT': 'AS5600_OUT'}, fields=fields(FP['SOIC8'], 'C55240803'))
+    b.ic(X['AS5600'], 'U', 'AS5600-ASOT', {'VDD5V': '+3V3', 'VDD3V3': '+3V3', 'DIR': 'GND', 'PGO': NC, 'GND': 'GND', 'SDA': 'MUX7_SDA',
+                                           'SCL': 'MUX7_SCL', 'OUT': 'AS5600_OUT'}, fields=fields(FP['SOIC8'], 'C55240803'))
     tp(b, 'AS5600_OUT')
     for _ in range(3):
         C(b, '100nF', '+3V3')
     C(b, '1uF', '+3V3')
-    b.note('AS5600 in 3.3 V mode: VDD5V and VDD3V3 together.\nDiametric magnet in the knob above the chip.')
+    b.note('AS5600 in 3.3 V mode: VDD5V and VDD3V3 together.\nDiametric magnet in the knob above the chip.\nOn TCA9548A ch 7: the main bus would clash with the modules on ch 5 and 6 (all 0x36).')
 
     b = sh.block('HX711 load cell amplifier')
     b.ic('Analog_ADC:HX711', 'U', 'HX711',
@@ -1041,9 +1043,9 @@ Sheets
 
 Nets that cross sheets have global labels; power rails: GND, +3V3, +5V (symbols), V_BUS, V_SERVO, V_DXL (labels).
 
-Main I2C bus (ESP 'main' GPIO2/3): 0x08 HUSB238, 0x10 VEML7700, 0x20 MCP23017, 0x36 AS5600, 0x38 AHT20, 0x40 INA226,
+Main I2C bus (ESP 'main' GPIO2/3): 0x08 HUSB238, 0x10 VEML7700, 0x20 MCP23017, 0x38 AHT20, 0x40 INA226,
 0x41 PCA9685, 0x48 ADS1115, 0x6A LSM6DS3TR-C, 0x6B BQ25792, 0x71 TCA9548A (0x70 kept free: PCA9685 All-Call).
-Behind the TCA9548A: 0x6D WF100DPZ on ch 0-3; ch 4 Qwiic; 0x36 AS5600 modules in the 2x4 socket on ch 5 and 6; ch 7 unused. I2C 2 (ESP 'io' GPIO2/3): 0x29 VL53L5CX
+Behind the TCA9548A: 0x6D WF100DPZ on ch 0-3; ch 4 Qwiic; 0x36 AS5600 modules in the 2x4 socket on ch 5 and 6, the onboard AS5600 on ch 7. I2C 2 (ESP 'io' GPIO2/3): 0x29 VL53L5CX
 + Qwiic. Qwiic: 2 in all (TCA ch 4, I2C 2).
 
 The files are written by gen/make.py from gen/design.py. Values and pin numbers marked "verify" (see SCHEMATIC_NOTES.md)
