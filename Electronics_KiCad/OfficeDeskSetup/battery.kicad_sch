@@ -9452,7 +9452,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Battery:BatteryHolder_Keystone_1042_1x18650"
+		(property "Footprint" "OfficeDeskSetup:BatteryHolder_18650_MYOUNG_B1BA002_Keystone_1042"
 			(at 17.78 184.15 0)
 			(hide yes)
 			(show_name no)
@@ -9479,7 +9479,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "LCSC" "C5249310"
+		(property "LCSC" "C2988620"
 			(at 17.78 184.15 0)
 			(hide yes)
 			(show_name no)
@@ -9488,7 +9488,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Note" "holder Keystone 1042 (SMD)"
+		(property "Note" "MYOUNG BH-18650-B1BA002 (SMD); alternate Keystone 1042 (C5249310)"
 			(at 17.78 184.15 0)
 			(hide yes)
 			(show_name no)
@@ -9660,7 +9660,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Battery:BatteryHolder_Keystone_1042_1x18650"
+		(property "Footprint" "OfficeDeskSetup:BatteryHolder_18650_MYOUNG_B1BA002_Keystone_1042"
 			(at 33.02 173.99 0)
 			(hide yes)
 			(show_name no)
@@ -9687,7 +9687,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "LCSC" "C5249310"
+		(property "LCSC" "C2988620"
 			(at 33.02 173.99 0)
 			(hide yes)
 			(show_name no)
@@ -9696,7 +9696,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Note" "holder Keystone 1042 (SMD)"
+		(property "Note" "MYOUNG BH-18650-B1BA002 (SMD); alternate Keystone 1042 (C5249310)"
 			(at 33.02 173.99 0)
 			(hide yes)
 			(show_name no)
@@ -9775,7 +9775,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Battery:BatteryHolder_Keystone_1042_1x18650"
+		(property "Footprint" "OfficeDeskSetup:BatteryHolder_18650_MYOUNG_B1BA002_Keystone_1042"
 			(at 48.26 173.99 0)
 			(hide yes)
 			(show_name no)
@@ -9802,7 +9802,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "LCSC" "C5249310"
+		(property "LCSC" "C2988620"
 			(at 48.26 173.99 0)
 			(hide yes)
 			(show_name no)
@@ -9811,7 +9811,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Note" "holder Keystone 1042 (SMD)"
+		(property "Note" "MYOUNG BH-18650-B1BA002 (SMD); alternate Keystone 1042 (C5249310)"
 			(at 48.26 173.99 0)
 			(hide yes)
 			(show_name no)

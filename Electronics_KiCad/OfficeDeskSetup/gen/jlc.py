@@ -1,6 +1,9 @@
 """Production files for JLCPCB / JLCDFM from the routed board (run with KiCad's Python, KiCad closed or the board saved):
 
-    "C:/Program Files/KiCad/10.0/bin/python.exe" gen/jlc.py [--out production]
+    "C:/Program Files/KiCad/10.0/bin/python.exe" gen/jlc.py [--out production] [--holder keystone]
+
+The default follows bom.csv (MYOUNG). The Keystone option changes both the BOM and placement
+rotation for BT1–BT3 and defaults to a separate production-keystone directory.
 
 Writes into the output folder:
     OfficeDeskSetup-gerbers.zip   Gerbers (Protel extensions) of the 4 copper layers, mask, paste, silk and outline,
@@ -37,11 +40,23 @@ def natural(ref):
 def main():
     here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     ap = argparse.ArgumentParser(description='Gerbers, drill files, BOM and CPL for JLCPCB.')
-    ap.add_argument('--out', default=os.path.join(here, 'production'))
+    ap.add_argument('--out')
+    ap.add_argument('--holder', choices=('myoung', 'keystone'), default='myoung',
+                    help='Select the 18650 holder for all three positions.')
     args = ap.parse_args()
     cli = os.path.join(os.path.dirname(sys.executable), 'kicad-cli.exe' if os.name == 'nt' else 'kicad-cli')
     pcb = os.path.join(here, NAME + '.kicad_pcb')
-    out = os.path.abspath(args.out)
+    folder = 'production-keystone' if args.holder == 'keystone' else 'production'
+    out = os.path.abspath(args.out or os.path.join(here, folder))
+    with open(os.path.join(here, 'bom.csv'), encoding='utf-8-sig', newline='') as f:
+        parts = [r for r in csv.DictReader(f) if r['LCSC'].strip() and not r['DNP'].strip()]
+    holders = [r for r in parts if r['Reference'] in ('BT1', 'BT2', 'BT3')]
+    if len(holders) != 3 or any(r['Footprint'] != 'OfficeDeskSetup:BatteryHolder_18650_MYOUNG_B1BA002_Keystone_1042'
+                                or r['LCSC'] != 'C2988620' for r in holders):
+        sys.exit('Expected three dual-footprint MYOUNG holders. Check bom.csv before exporting.')
+    if args.holder == 'keystone':
+        for r in holders:
+            r['LCSC'] = 'C5249310'
     gdir = os.path.join(out, 'gerbers')
     shutil.rmtree(gdir, ignore_errors=True)
     os.makedirs(gdir)
@@ -64,8 +79,6 @@ def main():
         for f in sorted(os.listdir(gdir)):
             z.write(os.path.join(gdir, f), f)
 
-    with open(os.path.join(here, 'bom.csv'), encoding='utf-8-sig', newline='') as f:
-        parts = [r for r in csv.DictReader(f) if r['LCSC'].strip() and not r['DNP'].strip()]
     place = {r['Reference'] for r in parts}
     groups = collections.OrderedDict()
     for r in parts:                                  # one line per LCSC part: JLCPCB warns about a part on two lines

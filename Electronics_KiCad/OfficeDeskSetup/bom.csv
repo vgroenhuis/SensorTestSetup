@@ -71,9 +71,9 @@ TP3,CHG_SYS,TestPoint:TestPoint_Pad_D1.5mm,,,battery,
 TP4,BAT_P,TestPoint:TestPoint_Pad_D1.5mm,,,battery,
 TP5,CHG_INT,TestPoint:TestPoint_Pad_D1.5mm,,,battery,
 TP6,CHG_REGN,TestPoint:TestPoint_Pad_D1.5mm,,,battery,
-BT1,18650,Battery:BatteryHolder_Keystone_1042_1x18650,C5249310,,battery,holder Keystone 1042 (SMD)
-BT2,18650,Battery:BatteryHolder_Keystone_1042_1x18650,C5249310,,battery,holder Keystone 1042 (SMD)
-BT3,18650,Battery:BatteryHolder_Keystone_1042_1x18650,C5249310,,battery,holder Keystone 1042 (SMD)
+BT1,18650,OfficeDeskSetup:BatteryHolder_18650_MYOUNG_B1BA002_Keystone_1042,C2988620,,battery,MYOUNG BH-18650-B1BA002 (SMD); alternate Keystone 1042 (C5249310)
+BT2,18650,OfficeDeskSetup:BatteryHolder_18650_MYOUNG_B1BA002_Keystone_1042,C2988620,,battery,MYOUNG BH-18650-B1BA002 (SMD); alternate Keystone 1042 (C5249310)
+BT3,18650,OfficeDeskSetup:BatteryHolder_18650_MYOUNG_B1BA002_Keystone_1042,C2988620,,battery,MYOUNG BH-18650-B1BA002 (SMD); alternate Keystone 1042 (C5249310)
 F1,10A,Fuse:Fuse_Littelfuse-NANO2-451_453,C44479,,battery,
 NT1,CELL1 tap,NetTie:NetTie-2_SMD_Pad0.5mm,,,battery,
 NT2,CELL2 tap,NetTie:NetTie-2_SMD_Pad0.5mm,,,battery,

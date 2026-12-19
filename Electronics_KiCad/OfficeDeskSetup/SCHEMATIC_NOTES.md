@@ -151,7 +151,27 @@ thin for JLCDFM) and their pads 0.05 mm wider (2026-12-19).
 JLCPCB placement file (2026-12-19): JLCPCB places its own EasyEDA footprints, with other zero rotations and the pad centre as
 origin. `gen/jlc_place.json` holds [rotation, dx, dy] per LCSC part, fitted pad by pad against the EasyEDA footprints (by pin
 name for C2286 and C5183448); `gen/jlc.py` applies it and names any part that is not in the table. C55240803 (U43) has no
-EasyEDA footprint: taken as the other SOIC-8 parts, **check it in the preview**. BT1-BT3: Keystone 1042, C5249310.
+EasyEDA footprint: taken as the other SOIC-8 parts, **check it in the preview**.
+
+### BT1–BT3 dual 18650 holder
+
+The default is [MYOUNG BH-18650-B1BA002 (C2988620)](https://www.lcsc.com/product-detail/C2988620.html).
+The [Keystone 1042 (C5249310)](https://www.keyelco.com/product.cfm/product_id/918) remains an assembly option.
+Use KiCad's Python to run `gen/jlc.py` for MYOUNG or `gen/jlc.py --holder keystone` for the alternate.
+Outputs default to `production/` and `production-keystone/` respectively. Use each BOM with its matching CPL.
+The underlying schematic, board and source BOM always describe the default. The 3D model shows Keystone.
+
+The project footprint is derived from KiCad's BatteryHolder_Keystone_1042_1x18650. In component-side coordinates
+the 2.70 × 2.40 mm non-plated slot at (−35.985, −8) spans the locating centres at x = −36.13 and −35.84 mm.
+The two Ø3.45 mm Keystone holes stay in place. The existing 7.50 × 6.50 mm pads at ±39.69 mm are shared.
+The [MYOUNG drawing](https://www.lcsc.com/datasheet/C2988620.pdf) recommends 7.77 × 7.35 mm pads at
+±39.63 mm. The shared lands are smaller to preserve USB and power clearances. Confirm tab wetting, mechanical
+retention, cell fit, contact heating at the intended load and the short slot with the assembler before release.
+
+KiCad pad 1 is positive. The MYOUNG EasyEDA part marks pad 2 positive, adjacent to the locating peg.
+Align the positive end and peg, not the supplier pad numbers. With the board viewed through from the front,
+BT1 and BT3 have positive on the right, BT2 on the left. The MYOUNG placement correction is +90°,
+Keystone +180°. Check all three placements against the polarity marks in the assembly preview.
 
 WF100DPZ (U31-U34): no holes for the two corner pegs at pins 1 and 4: they do not reach below the leads (confirmed by the
 user, 2026-12-19). The datasheet is followed, not the two holes in JLCPCB's own footprint. In `jlc_place.json`

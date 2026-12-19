@@ -32,7 +32,7 @@ FP = dict(
     SOT235='Package_TO_SOT_SMD:SOT-23-5', SOT353='Package_TO_SOT_SMD:SOT-353_SC-70-5', SOT23='Package_TO_SOT_SMD:SOT-23',
     XTAL='Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm', POT='Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical',
     TRIM='Potentiometer_SMD:Potentiometer_Bourns_3314G_Vertical', LDR='OptoDevice:R_LDR_5.1x4.3mm_P3.4mm_Vertical',
-    HOLE='MountingHole:MountingHole_3.2mm_M3_Pad', HOLDER='Battery:BatteryHolder_Keystone_1042_1x18650',
+    HOLE='MountingHole:MountingHole_3.2mm_M3_Pad', HOLDER='OfficeDeskSetup:BatteryHolder_18650_MYOUNG_B1BA002_Keystone_1042',
 )
 # footprints imported from LCSC/EasyEDA with easyeda2kicad into OfficeDeskSetup.pretty (+ .3dshapes); pads checked against
 # the datasheets (SCHEMATIC_NOTES.md, "Imported footprints")
@@ -365,7 +365,7 @@ def battery(d, X):
     b = sh.block('3S pack: 3x 18650, protection + balancing BQ77915 (low-side FETs)')
     for i in (3, 2, 1):
         b.ic('Device:Battery_Cell', 'BT', '18650', {'1': 'CELL%d' % i, '2': 'CELL%d' % (i - 1) if i > 1 else 'BAT_N'},
-             flow=True, fields=fields(FP['HOLDER'], 'C5249310', Note='holder Keystone 1042 (SMD)'))
+             flow=True, fields=fields(FP['HOLDER'], 'C2988620', Note='MYOUNG BH-18650-B1BA002 (SMD); alternate Keystone 1042 (C5249310)'))
     two(b, 'FUSE', '10A', 'CELL3', 'BAT_P')
     # The pack current takes CELL1..3, BAT_N, BQ_SRN (2 mm tracks); the BQ77915 and its small parts hang off thin
     # nets that leave through net ties: each cell tap at its holder contact, VSS/SRP and SRN on the sense resistor's

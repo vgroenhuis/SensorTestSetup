@@ -1,5 +1,13 @@
 # OfficeDeskSetup PCB repair handoff
 
+## Holder revision after 3f2c237
+
+The assembly outputs below supersede the earlier exports. BT1–BT3 now share a dual footprint.
+Use `production/` for MYOUNG C2988620 or `production-keystone/` for Keystone C5249310.
+Keep BOM and CPL together. See [holder geometry and orientation](SCHEMATIC_NOTES.md#bt1bt3-dual-18650-holder)
+before ordering. The slot required local changes to LED_5V, CHG_ACDRV2, C134 and its ground connection.
+The electrical netlist is unchanged. The earlier manufacturing hold still applies.
+
 ## Revision checkpoint after e167e00
 
 This checkpoint supersedes the original baseline and concurrent-work notice below. The AS5600 work was committed in e167e00. U43 is now on channel 7. The following PCB edits are in the working tree. Start with the root files and preserve them.
