@@ -65,9 +65,9 @@ TP3,CHG_SYS,TestPoint:TestPoint_Pad_D1.5mm,,,battery,
 TP4,BAT_P,TestPoint:TestPoint_Pad_D1.5mm,,,battery,
 TP5,CHG_INT,TestPoint:TestPoint_Pad_D1.5mm,,,battery,
 TP6,CHG_REGN,TestPoint:TestPoint_Pad_D1.5mm,,,battery,
-BT1,18650,Battery:BatteryHolder_Keystone_1042_1x18650,C2979183,,battery,holder MY-18650-01: footprint to check
-BT2,18650,Battery:BatteryHolder_Keystone_1042_1x18650,C2979183,,battery,holder MY-18650-01: footprint to check
-BT3,18650,Battery:BatteryHolder_Keystone_1042_1x18650,C2979183,,battery,holder MY-18650-01: footprint to check
+BT1,18650,Battery:BatteryHolder_Keystone_1042_1x18650,C5249310,,battery,holder Keystone 1042 (SMD)
+BT2,18650,Battery:BatteryHolder_Keystone_1042_1x18650,C5249310,,battery,holder Keystone 1042 (SMD)
+BT3,18650,Battery:BatteryHolder_Keystone_1042_1x18650,C5249310,,battery,holder Keystone 1042 (SMD)
 F1,10A,Fuse:Fuse_Littelfuse-NANO2-451_453,C44479,,battery,
 NT1,CELL1 tap,NetTie:NetTie-2_SMD_Pad0.5mm,,,battery,
 NT2,CELL2 tap,NetTie:NetTie-2_SMD_Pad0.5mm,,,battery,

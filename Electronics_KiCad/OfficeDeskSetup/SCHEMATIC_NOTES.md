@@ -146,6 +146,11 @@ the footprints reference them). Each was checked against the datasheet, and the 
 USB-C receptacle (J1, J2): KiCad's footprint copied to the project library with the shell slots 0.65 mm wide (were 0.6 mm, too
 thin for JLCDFM) and their pads 0.05 mm wider (2026-12-19).
 
+JLCPCB placement file (2026-12-19): JLCPCB places its own EasyEDA footprints, with other zero rotations and the pad centre as
+origin. `gen/jlc_place.json` holds [rotation, dx, dy] per LCSC part, fitted pad by pad against the EasyEDA footprints (by pin
+name for C2286 and C5183448); `gen/jlc.py` applies it and names any part that is not in the table. C55240803 (U43) has no
+EasyEDA footprint: taken as the other SOIC-8 parts, **check it in the preview**. BT1-BT3: Keystone 1042, C5249310.
+
 3D models only (the footprints stay KiCad's, the LCSC ones merge or renumber pins): the USB-C receptacle
 (`USB-C_SMD-TYPE-C-31-M-12_1.wrl`, offset 0, −1.4 mm, rotated 180°) and the RK09K pot (`RES-TH_RK09K1130A6S.wrl`,
 offset 4, −2.5 mm, rotated 90°); `MODELS` in `gen/pcbgen.py` attaches them. Where KiCad's footprint names a model

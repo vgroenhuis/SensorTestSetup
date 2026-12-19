@@ -111391,7 +111391,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C2979183"
+		(property "LCSC" "C5249310"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -111404,7 +111404,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Note" "holder MY-18650-01: footprint to check"
+		(property "Note" "holder Keystone 1042 (SMD)"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -111767,7 +111767,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C2979183"
+		(property "LCSC" "C5249310"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -111780,7 +111780,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Note" "holder MY-18650-01: footprint to check"
+		(property "Note" "holder Keystone 1042 (SMD)"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -112250,7 +112250,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C2979183"
+		(property "LCSC" "C5249310"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -112263,7 +112263,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Note" "holder MY-18650-01: footprint to check"
+		(property "Note" "holder Keystone 1042 (SMD)"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)

@@ -235,7 +235,7 @@ bus has room now that the VL53L7CX has its own; the register map is the same, so
 | --- | --- | --- |
 | USB-C POWER | PD sink (CC, VBUS) | 1 |
 | USB-C PROG | USB 2.0 data + 5 V | 1 |
-| 18650 holder | through-hole, on the back | 3 |
+| 18650 holder | SMD, on the back | 3 |
 | Motor + encoder | JST-PH 6-pin (M+, M−, VCC, GND, A, B) + 2-pin screw terminal, in parallel | 2 (A, B; D16) |
 | Servos | 3-pin 2.54 mm (GND, V_SERVO, signal), ~220 Ω series resistors | 8 |
 | Dynamixel | JST EH 3-pin (B3B-EH-A *(verify)*), in parallel | 2 |
@@ -347,7 +347,7 @@ Low stock (under ~100) is marked: enough for a few prototypes, order soon or res
 | 3S protector + balancing | BQ7791504PWR | C2873309 | 1004 | other threshold variants -00 (495), -14 (326) |
 | MOSFETs ×6 (charger input pairs, protection) | BSC0902NSI (30 V, 2.8 mΩ, ±20 V gate, SuperSO8) | C534382 | 389 | alternatives BSC0902NS (C153230), WSD30160DN56 (C377870) |
 | Power switch | Dailywell 2MD1T1B1M1QES-5 (DPDT toggle) | C496170 | 500 | pole 1 EN, pole 2 CC1 |
-| 18650 holder ×3 | MY-18650-01 | C2979183 | 14089 | |
+| 18650 holder ×3 | Keystone 1042 | C5249310 | 95 | SMD, $4.86; MY-18650-01 (C2979183) is a single clip, not a holder |
 | USB hub (2 ports used) | CH334R | C4154405 | 15978 | QSOP-16 |
 | USB-C ×2 | TYPE-C-31-M-12 | C165948 | 506683 | |
 | USB ESD ×2 | USBLC6-2SC6 | C2827654 | 206099 | |

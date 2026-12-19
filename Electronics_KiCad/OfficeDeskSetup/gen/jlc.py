@@ -13,6 +13,8 @@ The BOM comes from bom.csv (written by gen/make.py); parts without an LCSC numbe
 ties, touch pads, mounting holes) are not components and are left out of BOM and CPL. Rotations are KiCad's: JLCPCB
 turns some packages differently, so check every part in their placement preview.
 """
+import json
+import math
 import argparse
 import collections
 import csv
@@ -85,9 +87,24 @@ def main():
     with open(os.path.join(out, NAME + '-cpl.csv'), 'w', encoding='utf-8', newline='') as f:
         w = csv.writer(f)
         w.writerow(['Designator', 'Mid X', 'Mid Y', 'Layer', 'Rotation'])
+        # JLCPCB places its own (EasyEDA) footprint: another zero rotation and the centre of the pads as the origin.
+        # jlc_place.json: LCSC part -> [rotation, dx, dy], fitted pad by pad, seen from the part's side with KiCad's
+        # footprint at 0 degrees (mm, y down). On the bottom the rotation counts as seen from below.
+        with open(os.path.join(here, 'gen', 'jlc_place.json'), encoding='utf-8') as f2:
+            table = json.load(f2)
+        lcsc_of, unknown = {r['Reference']: r['LCSC'].strip() for r in parts}, []
         for r in sorted(rows, key=lambda r: natural(r['Ref'])):
-            w.writerow([r['Ref'], '%.4fmm' % float(r['PosX']), '%.4fmm' % float(r['PosY']),
-                        'Top' if r['Side'] == 'top' else 'Bottom', '%g' % float(r['Rot'])])
+            if lcsc_of[r['Ref']] not in table:
+                unknown.append(r['Ref'])
+            rel, dx, dy = table.get(lcsc_of[r['Ref']], (0, 0, 0))
+            top = r['Side'] == 'top'
+            base = float(r['Rot']) if top else 180 - float(r['Rot'])
+            a = math.radians(base)
+            x, y = dx * math.cos(a) + dy * math.sin(a), -dx * math.sin(a) + dy * math.cos(a)
+            w.writerow([r['Ref'], '%.4fmm' % (float(r['PosX']) + (x if top else -x)), '%.4fmm' % (float(r['PosY']) - y),
+                        'Top' if top else 'Bottom', '%g' % ((base + rel) % 360)])
+    if unknown:
+        print('no rotation in jlc_place.json, KiCad values used:', ', '.join(unknown))
     missing = sorted(place - {r['Ref'] for r in rows}, key=natural)
     sides = collections.Counter(r['Side'] for r in rows)
     print('%d gerber and drill files -> %s' % (len(os.listdir(gdir)), zname))

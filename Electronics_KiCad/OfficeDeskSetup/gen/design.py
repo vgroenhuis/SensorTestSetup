@@ -357,7 +357,7 @@ def battery(d, X):
     b = sh.block('3S pack: 3x 18650, protection + balancing BQ77915 (low-side FETs)')
     for i in (3, 2, 1):
         b.ic('Device:Battery_Cell', 'BT', '18650', {'1': 'CELL%d' % i, '2': 'CELL%d' % (i - 1) if i > 1 else 'BAT_N'},
-             flow=True, fields=fields(FP['HOLDER'], 'C2979183', Note='holder MY-18650-01: footprint to check'))
+             flow=True, fields=fields(FP['HOLDER'], 'C5249310', Note='holder Keystone 1042 (SMD)'))
     two(b, 'FUSE', '10A', 'CELL3', 'BAT_P')
     # The pack current takes CELL1..3, BAT_N, BQ_SRN (2 mm tracks); the BQ77915 and its small parts hang off thin
     # nets that leave through net ties: each cell tap at its holder contact, VSS/SRP and SRN on the sense resistor's

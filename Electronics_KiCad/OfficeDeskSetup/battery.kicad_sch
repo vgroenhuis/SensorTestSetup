@@ -8448,7 +8448,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "LCSC" "C2979183"
+		(property "LCSC" "C5249310"
 			(at 17.78 173.99 0)
 			(hide yes)
 			(show_name no)
@@ -8457,7 +8457,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Note" "holder MY-18650-01: footprint to check"
+		(property "Note" "holder Keystone 1042 (SMD)"
 			(at 17.78 173.99 0)
 			(hide yes)
 			(show_name no)
@@ -8656,7 +8656,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "LCSC" "C2979183"
+		(property "LCSC" "C5249310"
 			(at 33.02 163.83 0)
 			(hide yes)
 			(show_name no)
@@ -8665,7 +8665,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Note" "holder MY-18650-01: footprint to check"
+		(property "Note" "holder Keystone 1042 (SMD)"
 			(at 33.02 163.83 0)
 			(hide yes)
 			(show_name no)
@@ -8771,7 +8771,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "LCSC" "C2979183"
+		(property "LCSC" "C5249310"
 			(at 48.26 163.83 0)
 			(hide yes)
 			(show_name no)
@@ -8780,7 +8780,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Note" "holder MY-18650-01: footprint to check"
+		(property "Note" "holder Keystone 1042 (SMD)"
 			(at 48.26 163.83 0)
 			(hide yes)
 			(show_name no)
