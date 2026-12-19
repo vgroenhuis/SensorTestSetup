@@ -1,0 +1,160 @@
+Ref,Pad,Net,X,Y,Drill
+Q11,1,"/6 Main I2C bus: MCP23017, PCA9685, TCA9548 with pressure sensors/SOL3_G",99.1076,106.0304,0.3
+Q11,3,"/6 Main I2C bus: MCP23017, PCA9685, TCA9548 with pressure sensors/SOL3",100.9826,106.9804,0.3
+C5,1,"/1 USB-C: PD input, programming port, USB hub/HUB_3V3",59.8775,70.225,0.3
+C27,1,"/2 Battery 3S: charger with power path, protection, balancing/BQ_VC2",122.125,43.5669,0.3
+C110,1,"/7 Sensors: analog inputs, ADCs, IMU, climate, light, angle, load cell, ultrasonic/A16_0",197.4568,86.1379,0.3
+U25,21,"/6 Main I2C bus: MCP23017, PCA9685, TCA9548 with pressure sensors/LED0",53.2071,108.9975,0.3
+R63,1,"/5 ESP32-C5 'io': motors, encoders, Dynamixel, ToF/MOT_BIN1",182.0825,24.2238,0.3
+C53,1,"/3 Power switch, V_BUS, 3.3 V, 5 V, V_SERVO, V_DXL/BSV_BOOT",162.05,58.5322,0.3
+SW4,1,"/4 ESP32-C5 'main': Wi-Fi, web, display, SPI, main I2C bus/MAIN_BOOT",39.1534,82.9641,0.3
+C26,1,"/2 Battery 3S: charger with power path, protection, balancing/BQ_VC3",122.125,41.7844,0.3
+D22,2,"/6 Main I2C bus: MCP23017, PCA9685, TCA9548 with pressure sensors/SOL3",95.5012,112.9054,0.3
+TH2,1,"/2 Battery 3S: charger with power path, protection, balancing/BQ_TS",121.325,85.7875,0.3
+C70,1,"/5 ESP32-C5 'io': motors, encoders, Dynamixel, ToF/IO_EN",173.4208,97.425,0.3
+D26,2,"/6 Main I2C bus: MCP23017, PCA9685, TCA9548 with pressure sensors/SOL7",82.32,117.4054,0.3
+R30,2,"/3 Power switch, V_BUS, 3.3 V, 5 V, V_SERVO, V_DXL/DC_EN",63.6312,39.0035,0.3
+R59,1,"/5 ESP32-C5 'io': motors, encoders, Dynamixel, ToF/MOT_PWMA",178.9117,26.9925,0.3
+R123,1,"/7 Sensors: analog inputs, ADCs, IMU, climate, light, angle, load cell, ultrasonic/A10_7_SEL",121.3649,126.5125,0.3
+Q15,3,"/6 Main I2C bus: MCP23017, PCA9685, TCA9548 with pressure sensors/SOL7",77.1388,111.4804,0.3
+U46,17,GND,21.6882,107.331923,0.3
+Q5,1,"/2 Battery 3S: charger with power path, protection, balancing/BQ_SRN",109.77,53.8263,0.4
+Q4,3,"/2 Battery 3S: charger with power path, protection, balancing/CHG_IN2_MID",51.85,65.185,0.4
+C62,1,V_SERVO,143.7945,66.3028,0.4
+C62,2,GND,143.1945,57.102799,0.3
+C62,2,GND,144.3945,59.5028,0.3
+C62,2,GND,144.3945,57.102799,0.3
+C62,2,GND,144.3945,58.3028,0.3
+C62,2,GND,143.1945,59.5028,0.3
+C62,2,GND,143.1945,58.3028,0.3
+R27,1,"/2 Battery 3S: charger with power path, protection, balancing/BQ_LD",120.575,74.1063,0.3
+U4,1,"/1 USB-C: PD input, programming port, USB hub/USB_UP_DP",25.6654,45.45,0.3
+U4,3,"/1 USB-C: PD input, programming port, USB hub/USB_UP_DM",25.6654,47.35,0.3
+U29,2,GND,178.742064,57.659689,0.3
+U29,23,"/6 Main I2C bus: MCP23017, PCA9685, TCA9548 with pressure sensors/PCA_OE",184.6715,60.1276,0.3
+C38,2,GND,48.044892,45.845,0.3
+C38,2,GND,50.444893,47.045,0.3
+C38,2,GND,49.244893,45.845,0.3
+C38,2,GND,50.444893,45.845,0.3
+C38,2,GND,49.244893,47.045,0.3
+C38,2,GND,48.044892,47.045,0.3
+TP7,1,"/2 Battery 3S: charger with power path, protection, balancing/CELL1_TAP",121.9482,77.2088,0.3
+D20,2,"/6 Main I2C bus: MCP23017, PCA9685, TCA9548 with pressure sensors/SOL1",101.0762,112.1554,0.3
+R23,1,BAT_N,109.3325,72.805,0.4
+R23,2,"/2 Battery 3S: charger with power path, protection, balancing/BQ_SRN",114.945,74.18,0.4
+R66,1,"/5 ESP32-C5 'io': motors, encoders, Dynamixel, ToF/ENCA_B_CONN",166.1392,38.8288,0.3
+R66,2,"/5 ESP32-C5 'io': motors, encoders, Dynamixel, ToF/ENCA_B",167.7892,38.8288,0.3
+R58,2,"/5 ESP32-C5 'io': motors, encoders, Dynamixel, ToF/IO_BOOT",174.8175,102.075,0.3
+C112,1,"/7 Sensors: analog inputs, ADCs, IMU, climate, light, angle, load cell, ultrasonic/A16_2",197.4568,89.3348,0.3
+C28,1,"/2 Battery 3S: charger with power path, protection, balancing/BQ_VC1",122.125,45.3494,0.3
+C28,2,"/2 Battery 3S: charger with power path, protection, balancing/BQ_VC0",123.675,45.3494,0.3
+R146,1,MIC_SD,60.9125,133.56,0.3
+D12,2,"/3 Power switch, V_BUS, 3.3 V, 5 V, V_SERVO, V_DXL/LED_V_SERVO",135.7486,25.795,0.3
+R62,1,"/5 ESP32-C5 'io': motors, encoders, Dynamixel, ToF/MOT_AIN2",182.0825,21.8988,0.3
+Q16,3,"/6 Main I2C bus: MCP23017, PCA9685, TCA9548 with pressure sensors/BUZ_N",202.4812,71.1724,0.3
+C39,2,GND,63.034464,45.845,0.3
+C39,2,GND,64.234464,45.845,0.3
+C39,2,GND,65.434464,45.845,0.3
+C39,2,GND,63.034464,47.045,0.3
+C39,2,GND,65.434464,47.045,0.3
+C39,2,GND,64.234464,47.045,0.3
+U7,6,"/2 Battery 3S: charger with power path, protection, balancing/BQ_VC2",111.0075,44.7739,0.3
+U7,9,BQ_VSS,111.0357,46.7239,0.3
+U7,11,"/2 Battery 3S: charger with power path, protection, balancing/BQ_SRN_K",111.0073,48.0239,0.3
+U7,14,"/2 Battery 3S: charger with power path, protection, balancing/BQ_LD",116.742,48.0239,0.3
+U7,23,BQ_VSS,115.3487,42.1739,0.3
+TP22,1,SPI_SCLK,123.0463,91.1812,0.3
+U31,3,"/6 Main I2C bus: MCP23017, PCA9685, TCA9548 with pressure sensors/MUX0_SDA",7.195,40.11,0.3
+U9,1,"/3 Power switch, V_BUS, 3.3 V, 5 V, V_SERVO, V_DXL/DC_EN",70.3995,39.316,0.3
+U9,4,GND,70.3995,41.116,0.3
+R106,2,"/6 Main I2C bus: MCP23017, PCA9685, TCA9548 with pressure sensors/PWM13_H",195.9625,63.4567,0.3
+D24,2,"/6 Main I2C bus: MCP23017, PCA9685, TCA9548 with pressure sensors/SOL5",93.595,116.6554,0.3
+U15,29,GND,22.461084,76.104205,0.3
+U15,29,GND,22.461084,77.804205,0.3
+U15,29,GND,25.247323,77.804205,0.3
+R18,2,"/2 Battery 3S: charger with power path, protection, balancing/BQ_VC1",123.725,55.9947,0.3
+TP18,1,V_SERVO,157.1151,82.0091,0.4
+U12,2,V_BUS,82.9645,34.3196,0.3
+D23,1,"/6 Main I2C bus: MCP23017, PCA9685, TCA9548 with pressure sensors/V_SOL",73.3825,115.0594,0.4
+D23,2,"/6 Main I2C bus: MCP23017, PCA9685, TCA9548 with pressure sensors/SOL4",76.6825,115.0594,0.3
+C50,2,GND,92.44,32.86,0.3
+D27,1,+3V3,190.7988,57.03,0.3
+D27,1,+3V3,189.5988,57.03,0.3
+D27,2,"/6 Main I2C bus: MCP23017, PCA9685, TCA9548 with pressure sensors/BUZ_N",194.1988,57.03,0.3
+L4,2,V_SERVO,164.2875,45.0944,0.4
+R139,2,"/7 Sensors: analog inputs, ADCs, IMU, climate, light, angle, load cell, ultrasonic/HX_INP",206.8744,143.6875,0.3
+BZ1,1,+3V3,168.255,62.0029,0.3
+BZ1,1,+3V3,167.055,62.0029,0.3
+BZ1,1,+3V3,168.255,60.8029,0.3
+BZ1,1,+3V3,167.055,60.8029,0.3
+R130,1,"/7 Sensors: analog inputs, ADCs, IMU, climate, light, angle, load cell, ultrasonic/IR_LED_R",178.4887,125.3441,0.3
+D6,2,GND,39.2498,31.57,0.3
+D6,2,GND,40.4498,30.369999,0.3
+D6,2,GND,40.4498,31.57,0.3
+D6,2,GND,39.2498,30.369999,0.3
+TP13,1,"/3 Power switch, V_BUS, 3.3 V, 5 V, V_SERVO, V_DXL/INA_ALERT",71.6665,33.9239,0.3
+U24,1,"/5 ESP32-C5 'io': motors, encoders, Dynamixel, ToF/I2C2_SDA",158.8685,95.4684,0.3
+U24,4,"/5 ESP32-C5 'io': motors, encoders, Dynamixel, ToF/I2C2_SCL",161.1435,97.3684,0.3
+U41,4,I2C_SDA,58.9107,104.8348,0.3
+D2,2,GND,37.3882,52.2025,0.3
+D2,2,GND,36.1882,52.2025,0.3
+Q3,1,"/2 Battery 3S: charger with power path, protection, balancing/CHG_IN2_MID",39.1,62.6012,0.4
+JP3,2,"/1 USB-C: PD input, programming port, USB hub/PD_VSET_9",20.016,39.7355,0.3
+Q12,3,"/6 Main I2C bus: MCP23017, PCA9685, TCA9548 with pressure sensors/SOL4",89.2454,107.7304,0.3
+R2,1,"/1 USB-C: PD input, programming port, USB hub/PD_VSET_12",23.575,19.425,0.3
+U37,1,"/7 Sensors: analog inputs, ADCs, IMU, climate, light, angle, load cell, ultrasonic/POT0",104.0699,118.1689,0.3
+U37,2,"/7 Sensors: analog inputs, ADCs, IMU, climate, light, angle, load cell, ultrasonic/POT1",104.0699,119.4389,0.3
+U37,3,"/7 Sensors: analog inputs, ADCs, IMU, climate, light, angle, load cell, ultrasonic/POT2",104.0699,120.7089,0.3
+U37,11,SPI_MOSI,109.0199,124.5189,0.3
+R92,2,"/6 Main I2C bus: MCP23017, PCA9685, TCA9548 with pressure sensors/SERVO0",201.5931,64.3438,0.3
+C29,1,BQ_VDD,122.125,47.1319,0.3
+C29,2,BQ_VSS,123.675,47.1319,0.3
+R20,2,"/2 Battery 3S: charger with power path, protection, balancing/BQ_TS",123.6656,59.153,0.3
+U26,19,"/6 Main I2C bus: MCP23017, PCA9685, TCA9548 with pressure sensors/SOL7_G",78.5759,96.9125,0.3
+C130,1,+5V,199.4959,104.3125,0.3
+Q10,1,"/6 Main I2C bus: MCP23017, PCA9685, TCA9548 with pressure sensors/SOL2_G",85.651,100.7804,0.3
+JP4,2,PD_CC1,64.5129,29.8409,0.3
+R3,1,"/1 USB-C: PD input, programming port, USB hub/PD_VSET_9",23.575,21.75,0.3
+Q13,3,"/6 Main I2C bus: MCP23017, PCA9685, TCA9548 with pressure sensors/SOL5",94.8985,107.7304,0.3
+RV5,2,"/7 Sensors: analog inputs, ADCs, IMU, climate, light, angle, load cell, ultrasonic/IR_THR",188.3232,116.945,0.3
+TP23,1,SPI_MOSI,121.6046,96.2622,0.3
+U2,11,GND,15.2579,16.677999,0.3
+U2,11,GND,15.2579,17.878,0.3
+L1,1,"/2 Battery 3S: charger with power path, protection, balancing/CHG_SW1",76.6875,50.1702,0.4
+R74,2,"/5 ESP32-C5 'io': motors, encoders, Dynamixel, ToF/TOF_INT",213.24,111.2729,0.3
+TP20,1,I2C_SDA,14.0,53.2962,0.3
+R50,1,V_SERVO,124.195,23.8616,0.4
+R50,2,"/3 Power switch, V_BUS, 3.3 V, 5 V, V_SERVO, V_DXL/LED_V_SERVO",125.845,23.8616,0.3
+F2,1,"/6 Main I2C bus: MCP23017, PCA9685, TCA9548 with pressure sensors/V_SOL",82.9111,95.3554,0.4
+Q9,3,"/6 Main I2C bus: MCP23017, PCA9685, TCA9548 with pressure sensors/SOL1",100.9826,100.9804,0.3
+D1,1,VBUS_PD,12.9281,26.202,0.4
+D1,2,GND,16.6281,26.802,0.3
+D1,2,GND,16.6281,25.602,0.3
+D1,2,GND,17.8281,26.802,0.3
+D1,2,GND,17.8281,25.602,0.3
+Q8,1,"/6 Main I2C bus: MCP23017, PCA9685, TCA9548 with pressure sensors/SOL0_G",99.1076,94.0304,0.3
+Q8,3,"/6 Main I2C bus: MCP23017, PCA9685, TCA9548 with pressure sensors/SOL0",100.9826,94.9804,0.3
+L2,1,"/3 Power switch, V_BUS, 3.3 V, 5 V, V_SERVO, V_DXL/SW_3V3",108.46,35.92,0.4
+L2,2,+3V3,102.46,35.92,0.4
+U30,22,I2C_SCL,39.3615,104.5929,0.3
+U17,29,GND,183.8948,79.65,0.3
+U17,29,GND,183.8948,81.35,0.3
+U17,29,GND,183.92,83.0262,0.3
+U17,29,GND,185.61,79.6262,0.3
+U17,29,GND,185.5948,81.37,0.3
+U17,29,GND,185.6293,83.0607,0.3
+U17,29,GND,187.3155,79.6055,0.3
+U17,29,GND,187.32,81.3262,0.3
+U17,29,GND,187.33,83.04078,0.3
+D25,2,"/6 Main I2C bus: MCP23017, PCA9685, TCA9548 with pressure sensors/SOL6",99.2325,116.6554,0.3
+U50,3,"/6 Main I2C bus: MCP23017, PCA9685, TCA9548 with pressure sensors/MUX6_SCL",40.995,18.2825,0.3
+U50,6,"/6 Main I2C bus: MCP23017, PCA9685, TCA9548 with pressure sensors/MUX6_SDA",39.095,16.0075,0.3
+JP2,2,"/1 USB-C: PD input, programming port, USB hub/PD_VSET_12",22.171,32.4093,0.3
+U49,3,"/6 Main I2C bus: MCP23017, PCA9685, TCA9548 with pressure sensors/MUX5_SCL",33.495,16.5325,0.3
+R49,1,+5V,124.195,21.5366,0.3
+C30,1,"/2 Battery 3S: charger with power path, protection, balancing/BQ_AVDD",122.125,48.9144,0.3
+JP9,1,"/7 Sensors: analog inputs, ADCs, IMU, climate, light, angle, load cell, ultrasonic/FSR_AO",121.0095,114.1794,0.3
+JP9,2,"/7 Sensors: analog inputs, ADCs, IMU, climate, light, angle, load cell, ultrasonic/A10_7_SEL",122.3095,114.1794,0.3
+JP9,3,"/7 Sensors: analog inputs, ADCs, IMU, climate, light, angle, load cell, ultrasonic/A10_7_CONN",123.6095,114.1794,0.3
+U19,4,"/5 ESP32-C5 'io': motors, encoders, Dynamixel, ToF/ENCA_B_CONN",158.2573,37.074,0.3
+BT2,1,"/2 Battery 3S: charger with power path, protection, balancing/CELL2",60.31,52.5,0.4

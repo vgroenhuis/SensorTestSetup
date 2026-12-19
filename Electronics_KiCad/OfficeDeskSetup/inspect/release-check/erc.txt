@@ -1,0 +1,44 @@
+ERC report (2026-12-19T23:59:59, Encoding UTF8)
+Report includes: Errors, Warnings
+
+***** Sheet /
+
+***** Sheet /1 USB-C: PD input, programming port, USB hub/
+
+***** Sheet /2 Battery 3S: charger with power path, protection, balancing/
+
+***** Sheet /3 Power switch, V_BUS, 3.3 V, 5 V, V_SERVO, V_DXL/
+
+***** Sheet /4 ESP32-C5 'main': Wi-Fi, web, display, SPI, main I2C bus/
+
+***** Sheet /5 ESP32-C5 'io': motors, encoders, Dynamixel, ToF/
+
+***** Sheet /6 Main I2C bus: MCP23017, PCA9685, TCA9548 with pressure sensors/
+
+***** Sheet /7 Sensors: analog inputs, ADCs, IMU, climate, light, angle, load cell, ultrasonic/
+[pin_to_pin]: Pins of type Bidirectional and Power output are connected
+    ; warning
+    @(195.58 mm, 207.01 mm): Symbol U40 Pin 1 [SDO/SA0, Bidirectional, Line]
+    @(281.94 mm, 318.77 mm): Symbol #FLG1 Pin 1 [Power output, Line]
+[pin_to_pin]: Pins of type Bidirectional and Power output are connected
+    ; warning
+    @(195.58 mm, 209.55 mm): Symbol U40 Pin 2 [SDX, Bidirectional, Line]
+    @(281.94 mm, 318.77 mm): Symbol #FLG1 Pin 1 [Power output, Line]
+
+***** Sheet /8 Audio: stereo I2S amplifiers, I2S microphone (ESP32-C5 'main')/
+[pin_to_pin]: Pins of type Unspecified and Power input are connected
+    ; warning
+    @(55.88 mm, 59.69 mm): Symbol U46 Pin 17 [PAD, Unspecified, Line]
+    @(55.88 mm, 62.23 mm): Symbol #PWR521 Pin 1 [Power input, Line]
+[pin_to_pin]: Pins of type Unspecified and Power input are connected
+    ; warning
+    @(187.96 mm, 59.69 mm): Symbol U47 Pin 17 [PAD, Unspecified, Line]
+    @(187.96 mm, 62.23 mm): Symbol #PWR529 Pin 1 [Power input, Line]
+
+ ** ERC messages: 4  Errors 0  Warnings 4
+
+ ** Ignored checks:
+    - Global label only appears once in the schematic
+    - Four connection points are joined together
+    - SPICE model issue
+    - Assigned footprint doesn't match footprint filters

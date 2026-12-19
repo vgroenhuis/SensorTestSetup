@@ -1,0 +1,130 @@
+﻿References,Design,Footprint,LCSC,Catalog MPN,Package,Catalog value,URL
+"J1,J2",USB-C POWER / USB-C PROG,USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,TYPE-C-31-M-12,USB-C_SMD-TYPE-C-31-M-12_1,,https://www.lcsc.com/product-detail/C165948.html
+U2,HUSB238_002DD,WDFN-10-1EP_3x3mm_P0.5mm_EP1.8x2.5mm,C7471904,HUSB238_002DD,DFN-10_L3.0-W3.0-P0.50-BL-EP2.5,,https://www.lcsc.com/product-detail/C7471904.html
+"U3,U4,U16,U19,U20,U24,U35,U49,U50",USBLC6-2SC6,SOT-23-6,C2827654,USBLC6-2SC6,SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL,,https://www.lcsc.com/product-detail/C2827654.html
+R1,14k,R_0603_1608Metric,C22803,0603WAF1402T5E,R0603,14kΩ,https://www.lcsc.com/product-detail/C22803.html
+"R2,R12,R13,R20,R21,R37,R42,R52,R56,R57,R59,R60,R61,R62,R63,R64,R69,R70,R77,R82,R91,R109,R118,R119,R122,R124,R126,R127,R128,R131,R132,R133,R143,R145",10k,R_0603_1608Metric,C25804,0603WAF1002T5E,R0603,10kΩ,https://www.lcsc.com/product-detail/C25804.html
+R3,6.04k,R_0603_1608Metric,C25977,0603WAF6041T5E,R0603,6.04kΩ,https://www.lcsc.com/product-detail/C25977.html
+D1,SMBJ22A,D_SMB,C10214,SMBJ22A,SMB_L4.6-W3.6-LS5.3-RD,,https://www.lcsc.com/product-detail/C10214.html
+C1,1uF 35V,C_0805_2012Metric,C28323,CL21B105KBFNNNE,C0805,1uF,https://www.lcsc.com/product-detail/C28323.html
+"C2,C4,C5,C7,C14,C17,C22,C25,C26,C27,C28,C37,C41,C46,C49,C53,C59,C68,C69,C72,C75,C76,C81,C82,C84,C86,C87,C88,C90,C91,C94,C96,C97,C98,C99,C100,C101,C103,C104,C105,C106,C108,C109,C114,C115,C117,C118,C119,C121,C122,C124,C125,C126,C129,C131,C132",100nF 50V / 100nF,C_0603_1608Metric,C14663,CC0603KRX7R9BB104,C0603,100nF,https://www.lcsc.com/product-detail/C14663.html
+"R5,R6",5.1k,R_0603_1608Metric,C23186,0603WAF5101T5E,R0603,5.1kΩ,https://www.lcsc.com/product-detail/C23186.html
+D2,SMAJ5.0A,D_SMA,C19077523,SMAJ5.0A,SMA_L4.3-W2.6-LS5.0-RD,,https://www.lcsc.com/product-detail/C19077523.html
+"C3,C95,C116,C123,C127,C128,C130",10uF 16V,C_0805_2012Metric,C15850,CL21A106KAYNNNE,C0805,10uF,https://www.lcsc.com/product-detail/C15850.html
+U5,CH334R,QSOP-16_3.9x4.9mm_P0.635mm,C4154405,CH334R,QSOP-16_L4.9-W3.9-P0.64-LS6.0-BL,,https://www.lcsc.com/product-detail/C4154405.html
+Y1,12MHz,Crystal_SMD_3225-4Pin_3.2x2.5mm,C9002,X322512MSB4SI,CRYSTAL-SMD_4P-L3.2-W2.5-BL,12MHz,https://www.lcsc.com/product-detail/C9002.html
+"C6,C29,C30,C32,C33,C35,C64,C66,C70,C102,C120",1uF / 1uF 25V,C_0603_1608Metric,C15849,CL10A105KB8NNNC,C0603,1uF,https://www.lcsc.com/product-detail/C15849.html
+"Q1,Q2,Q3,Q4,Q5,Q6",BSC0902NSI,TDSON-8-1,C534382,BSC0902NSI,PG-TDSON-8_L5.9-W5.1-P1.27-LS6.2-BL,,https://www.lcsc.com/product-detail/C534382.html
+U6,BQ25792RQMR,Texas_RQM0029A_VQFN-29_4x4mm_P0.4mm,C2862876,BQ25792RQMR,QFN-29_L4.0-W4.0-P0.40-TL-BQ25792RQMR,,https://www.lcsc.com/product-detail/C2862876.html
+L1,2.2uH 10A,IND-SMD_L11.5-W10.5,C167228,FXL1040-2R2-M,IND-SMD_L11.5-W10.5,2.2uH,https://www.lcsc.com/product-detail/C167228.html
+"C10,C11",47nF 50V,C_0603_1608Metric,C1622,CL10B473KB8NNNC,C0603,47nF,https://www.lcsc.com/product-detail/C1622.html
+"C12,C43,C55",1nF 50V / 1nF,C_0603_1608Metric,C1588,CL10B102KB8NNNC,C0603,1nF,https://www.lcsc.com/product-detail/C1588.html
+R7,13.7k,R_0603_1608Metric,C22793,0603WAF1372T5E,R0603,13.7kΩ,https://www.lcsc.com/product-detail/C22793.html
+"R8,R73,R74,R75,R76",47k,R_0603_1608Metric,C25819,0603WAF4702T5E,R0603,47kΩ,https://www.lcsc.com/product-detail/C25819.html
+"R9,R22,R32,R33,R46,R83,R84,R85,R86,R87,R88,R89,R90,R101,R142,R146",100k,R_0603_1608Metric,C25803,0603WAF1003T5E,R0603,100kΩ,https://www.lcsc.com/product-detail/C25803.html
+R10,5.23k,R_0603_1608Metric,C23068,0603WAF5231T5E,R0603,5.23kΩ,https://www.lcsc.com/product-detail/C23068.html
+R11,30.1k,R_0603_1608Metric,C23000,0603WAF3012T5E,R0603,30.1kΩ,https://www.lcsc.com/product-detail/C23000.html
+"TH1,TH2",10k B3435,R_0603_1608Metric,C525660,SDNT1608X103F3435FTF,R0603,,https://www.lcsc.com/product-detail/C525660.html
+"R14,R49,R50,R54,R55,R71,R72",2.2k,R_0603_1608Metric,C4190,0603WAF2201T5E,R0603,2.2kΩ,https://www.lcsc.com/product-detail/C4190.html
+D3,CHARGE yellow,LED_0603_1608Metric,C965803,XL-1608UYC-04,LED0603-RD-YELLOW,,https://www.lcsc.com/product-detail/C965803.html
+"SW1,SW3,SW4,SW5,SW6",QON (+4 more),SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5,C318884,TS-1187A-B-A-B,SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5,,https://www.lcsc.com/product-detail/C318884.html
+C13,4.7uF 35V,C_0805_2012Metric,C76651,C2012X7R1V475KT000E,C0805,4.7uF,https://www.lcsc.com/product-detail/C76651.html
+"C15,C16,C23,C24,C34,C45,C50,C57,C58,C65,C74,C89,C133,C134,C135",10uF 35V / 10uF 25V,C_1206_3216Metric,C13585,CL31A106KBHNNNE,C1206,10uF,https://www.lcsc.com/product-detail/C13585.html
+"C18,C83,C85",4.7uF 16V / 4.7uF,C_0805_2012Metric,C1779,CL21A475KAQNNNE,C0805,4.7uF,https://www.lcsc.com/product-detail/C1779.html
+"C19,C20,C21,C40,C51,C52,C67,C71",22uF 25V / 22uF 10V,C_1206_3216Metric,C12891,CL31A226KAHNNNE,C1206,22uF,https://www.lcsc.com/product-detail/C12891.html
+"C136,C137,C138",100nF 50V,C_0402_1005Metric,C432917,C1005X7R1H104KT000S,C0402,100nF,https://www.lcsc.com/product-detail/C432917.html
+"BT1,BT2,BT3",18650,BatteryHolder_18650_MYOUNG_B1BA002_Keystone_1042,C2988620,BH-18650-B1BA002,BATTERY-SMD_18650-1S-L77.1-W20.7-1,,https://www.lcsc.com/product-detail/C2988620.html
+F1,10A,Fuse_Littelfuse-NANO2-451_453,C44479,0451010.MRL,FUSE-SMD_L6.1-W2.7,,https://www.lcsc.com/product-detail/C44479.html
+U7,BQ7791501PWR,TSSOP-24_4.4x7.8mm_P0.65mm,C2876947,BQ7791501PWR,TSSOP-24_L7.8-W4.4-P0.65-LS6.4-BL,,https://www.lcsc.com/product-detail/C2876947.html
+"R15,R48,R53,R58,R78,R79,R80,R81,R123,R134,R135,R136,R137",1k,R_0603_1608Metric,C21190,0603WAF1001T5E,R0603,1kΩ,https://www.lcsc.com/product-detail/C21190.html
+"R16,R17,R18,R19,R65,R66,R67,R68,R100,R139,R140,R141",100R,R_0603_1608Metric,C22775,0603WAF1000T5E,R0603,100Ω,https://www.lcsc.com/product-detail/C22775.html
+R23,5mR 1W,R_2512_6332Metric,C393074,RLP25FEGMR005,RES-SMD_L6.4-W3.2-1,5mΩ,https://www.lcsc.com/product-detail/C393074.html
+R24,4.53k,R_0603_1608Metric,C25971,0603WAF4531T5E,R0603,4.53kΩ,https://www.lcsc.com/product-detail/C25971.html
+"R25,R28,R30,R154",1M,R_0603_1608Metric,C22935,0603WAF1004T5E,R0603,1MΩ,https://www.lcsc.com/product-detail/C22935.html
+R26,3.3M,R_0603_1608Metric,C26096,0603WAF3304T5E,R0603,3.3MΩ,https://www.lcsc.com/product-detail/C26096.html
+R27,453k,R_0603_1608Metric,C25818,0603WAF4533T5E,R0603,453kΩ,https://www.lcsc.com/product-detail/C25818.html
+SW2,POWER,SW-TH_SS21-BBIWG2-B,C6775929,SS21-BBIWG2-B,SW-TH_SS21-BBIWG2-B,,https://www.lcsc.com/product-detail/C6775929.html
+"D4,D5,D27",SS14,D_SMA,C2480,SS14,SMA_L4.2-W2.6-LS5.0-RD_1,,https://www.lcsc.com/product-detail/C2480.html
+"R29,R31",169k,R_0603_1608Metric,C22817,0603WAF1693T5E,R0603,169kΩ,https://www.lcsc.com/product-detail/C22817.html
+"Q7,Q8,Q9,Q10,Q11,Q12,Q13,Q14,Q15,Q16",AO3400A,SOT-23,C20917,AO3400A,SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR,,https://www.lcsc.com/product-detail/C20917.html
+"U8,U9,U14",TPS259472ARPWR,VQFN-10_L2.0-W2.0-P0.45-TL,C3662789,TPS259472ARPWR,VQFN-10_L2.0-W2.0-P0.45-TL,,https://www.lcsc.com/product-detail/C3662789.html
+"R34,R35",665R,R_0603_1608Metric,C218112,ARG03FTC6650,R0603,665Ω,https://www.lcsc.com/product-detail/C218112.html
+"C31,C36,C42,C54,C63,C107,C110,C111,C112,C113",10nF,C_0603_1608Metric,C57112,0603B103K500NT,C0603,10nF,https://www.lcsc.com/product-detail/C57112.html
+"R151,R152,R153",390k,R_0603_1608Metric,C23150,0603WAF3903T5E,R0603,390kΩ,https://www.lcsc.com/product-detail/C23150.html
+J3,DC 12V,DC-IN-TH_HX-DC007B-2.5,C17701683,DC007B-2.0,DC-IN-TH_HX-DC007B-2.5,,https://www.lcsc.com/product-detail/C17701683.html
+D6,SMBJ15A,D_SMB,C435932,SMBJ15A-E3/52,SMB_L4.6-W3.6-LS5.3-RD,,https://www.lcsc.com/product-detail/C435932.html
+R36,10mR 2W,R_2512_6332Metric,C192580,RLM25FEER010,R2512,10mΩ,https://www.lcsc.com/product-detail/C192580.html
+U10,INA226AIDGSR,TSSOP-10_3x3mm_P0.5mm,C49851,INA226AIDGSR,MSOP-10_L3.0-W3.0-P0.50-LS5.0-BL,,https://www.lcsc.com/product-detail/C49851.html
+"C38,C39,C73",100uF 35V elec,CP_Elec_8x10,C2895269,RVE100UF35V67RV0161,CAP-SMD_BD8.0-L8.3-W8.3-LS9.1-FD,100uF,https://www.lcsc.com/product-detail/C2895269.html
+"U11,U13",TPS54331DR,SOIC-8_3.9x4.9mm_P1.27mm,C9865,TPS54331DR,SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL,,https://www.lcsc.com/product-detail/C9865.html
+"L2,L3,L4",6.8uH 5A / 6.8uH 3A,IND-SMD_L7.0-W6.6,C167221,FXL0630-6R8-M,IND-SMD_L7.0-W6.6,6.8uH,https://www.lcsc.com/product-detail/C167221.html
+"D7,D8",SS34,D_SMA,C8678,SS34,SMA_L4.3-W2.6-LS5.2-RD,,https://www.lcsc.com/product-detail/C8678.html
+"R38,R41",29.4k,R_0603_1608Metric,C22974,0603WAF2942T5E,R0603,29.4kΩ,https://www.lcsc.com/product-detail/C22974.html
+"C44,C56",47pF,C_0603_1608Metric,C1671,CL10C470JB8NNNC,C0603,47pF,https://www.lcsc.com/product-detail/C1671.html
+R39,10.2k,R_0603_1608Metric,C22772,0603WAF1022T5E,R0603,10.2kΩ,https://www.lcsc.com/product-detail/C22772.html
+R40,3.24k,R_0603_1608Metric,C22994,0603WAF3241T5E,R0603,3.24kΩ,https://www.lcsc.com/product-detail/C22994.html
+"C47,C48,C60,C61",47uF 10V,C_1206_3216Metric,C96123,CL31A476MPHNNNE,C1206,47uF,https://www.lcsc.com/product-detail/C96123.html
+U12,AP63205WU-7,TSOT-23-6,C2071056,AP63205WU-7,TSOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL,,https://www.lcsc.com/product-detail/C2071056.html
+R43,1.91k,R_0603_1608Metric,C22853,0603WAF1911T5E,R0603,1.91kΩ,https://www.lcsc.com/product-detail/C22853.html
+R44,7.87k,R_0603_1608Metric,C23236,0603WAF7871T5E,R0603,7.87kΩ,https://www.lcsc.com/product-detail/C23236.html
+C62,470uF 25V elec,CP_Elec_10x10,C3445246,FZ470UF25V90RV0113,CAP-SMD_BD10.0-L10.4-W10.4-LS11.2-FD,470uF,https://www.lcsc.com/product-detail/C3445246.html
+R45,1.1k,R_0603_1608Metric,C22764,0603WAF1101T5E,R0603,1.1kΩ,https://www.lcsc.com/product-detail/C22764.html
+"R47,R51,R110,R111,R112,R113,R114,R115,R116,R117,R147,R148,R149,R150,R155,R156",4.7k,R_0603_1608Metric,C23162,0603WAF4701T5E,R0603,4.7kΩ,https://www.lcsc.com/product-detail/C23162.html
+"D9,D10,D11,D12",V_BUS green (+3 more),LED_0603_1608Metric,C12624,KT-0603G,LED0603-RD,,https://www.lcsc.com/product-detail/C12624.html
+"D13,D15,D16,D17,D18",V_DXL red (+4 more),LED_0603_1608Metric,C2286,KT-0603R,LED-SMD_L1.6-W0.8-R-RD,,https://www.lcsc.com/product-detail/C2286.html
+"J4,J5,J6,J7,J13,J15",V_BUS (+5 more),"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",C8465,WJ500V-5.08-2P,CONN-TH_2P-P5.00_WJ500V-5.08-2P,,https://www.lcsc.com/product-detail/C8465.html
+J8,POWER,PinHeader_2x04_P2.54mm_Vertical,C32713277,HX PZ2.54-2x4P ZZ,HDR-TH_8P-P2.54-V-M-R2-C4-S2.54,,https://www.lcsc.com/product-detail/C32713277.html
+U15,ESP32-C5-WROOM-1-N16R8 main,ESP32-C5-WROOM-1,C54951859,ESP32-C5-WROOM-1-N16R8-V1.2,COMM-SMD_ESP32-C5-WROOM-1-N16R4,,https://www.lcsc.com/product-detail/C54951859.html
+J10,TFT,PinSocket_1x08_P2.54mm_Vertical,C27438,2.54-1*8P母环保,HDR-TH_8P-P2.54-V-F,,https://www.lcsc.com/product-detail/C27438.html
+D14,SK6812MINI,LED_SK6812MINI_PLCC4_3.5x3.5mm_P1.75mm,C5183448,SK6812MINI-B-012,LED-SMD_4P-L3.5-W3.5-R-SK6812MINI,,https://www.lcsc.com/product-detail/C5183448.html
+U17,ESP32-C5-WROOM-1U-N16R8 io,ESP32-C5-WROOM-1U,C54951857,ESP32-C5-WROOM-1U-N16R8-V1.2,COMM-SMD_32P-L21.2-W18.0_ESP32-C5-WROOM-1U,,https://www.lcsc.com/product-detail/C54951857.html
+U18,TB6612FNG,SSOP-24_5.3x8.2mm_P0.65mm,C88224,"TB6612FNG(O,C,8,EL",SSOP-24_L8.4-W5.8-P0.65-LS7.8-BL,,https://www.lcsc.com/product-detail/C88224.html
+"J12,J14",MOTOR A / MOTOR B,JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical,C131342,B6B-PH-K-S(LF)(SN),CONN-TH_B6B-PH-K-S,,https://www.lcsc.com/product-detail/C131342.html
+U21,74AHCT1G125GV,SOT-23-5,C52140417,74AHCT1G125GV,SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BL,,https://www.lcsc.com/product-detail/C52140417.html
+"U22,U45",74LVC1G34GW,SOT-353_SC-70-5,C52140426,74LVC1G34GW,SOT-353-5_L2.0-W1.3-P0.65-LS2.1-BL_1,,https://www.lcsc.com/product-detail/C52140426.html
+"J16,J17",DXL 1 / DXL 2,JST_EH_B3B-EH-A_1x03_P2.50mm_Vertical,C160259,B3B-EH-A(LF)(SN),CONN-TH_B3B-EH-A-LF-SN,,https://www.lcsc.com/product-detail/C160259.html
+J39,ST3215,Molex_SPOX_5267-03A_1x03_P2.50mm_Vertical,C293315,22035035,CONN-TH_22035035,,https://www.lcsc.com/product-detail/C293315.html
+U23,VL53L5CXV0GC/1,LGA-16_L6.4-W3.0_VL53L5CXV0GC-1,C3178303,VL53L5CXV0GC/1,LGA-16_L6.4-W3.0_VL53L5CXV0GC-1,,https://www.lcsc.com/product-detail/C3178303.html
+"J18,J29",Qwiic io / Qwiic ch 4,JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal,C51940130,XY-SM04B-SRSS-TB,CONN-SMD_4P-P1.00_XY-SM04B-SRSS-TB,,https://www.lcsc.com/product-detail/C51940130.html
+U25,MCP23017-E/SO,SOIC-28W_7.5x17.9mm_P1.27mm,C47023,MCP23017-E/SO,SOIC-28_L18.0-W7.5-P1.27-LS10.3-BL,,https://www.lcsc.com/product-detail/C47023.html
+"SW7,SW8",BTN0 / BTN1,KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH,C84931,B3F-4055,KEY-TH_4P-L12.0-W12.0-P5.00-LS13.4-EH,,https://www.lcsc.com/product-detail/C84931.html
+"SW9,SW10",TOGGLE0 / TOGGLE1,SW-TH_2MS1T1B1M1QES-5,C496169,2MS1T1B1M1QES-5,SW-TH_2MS1T1B1M1QES-5,,https://www.lcsc.com/product-detail/C496169.html
+J19,MCP23017 bank B,PinHeader_2x05_P2.54mm_Vertical,C32713278,HX PZ2.54-2x5P ZZ,HDR-TH_10P-P2.54-V-M-R2-C5-S2.54,,https://www.lcsc.com/product-detail/C32713278.html
+J20,TTP223 module,PinSocket_1x03_P2.54mm_Vertical,C146243,2.54-1*3P母,HDR-TH_3P-P2.54-V-F,,https://www.lcsc.com/product-detail/C146243.html
+U26,MCP23008-E/SS,SSOP-20_5.3x7.2mm_P0.65mm,C148011,MCP23008-E/SS,SSOP-20_L7.2-W5.3-P0.65-LS7.8-BL,,https://www.lcsc.com/product-detail/C148011.html
+F2,2A hold,Fuse_1812_4532Metric,C545213,SMD1812P200TF/16,F1812,,https://www.lcsc.com/product-detail/C545213.html
+"D19,D20,D21,D22,D23,D24,D25,D26",B5819W,D_SOD-123,C8598,B5819W SL,SOD-123_L2.7-W1.6-LS3.7-RD-1,,https://www.lcsc.com/product-detail/C8598.html
+J21,SOLENOIDS,PinHeader_2x08_P2.54mm_Vertical,C68234,2.54-2*8P针,HDR-TH_16P-P2.54-V-M-R2-C8-S2.54,,https://www.lcsc.com/product-detail/C68234.html
+"U27,U28",TTP223-BA6,SOT-23-6,C42422127,TTP223-BA6-TD,SOT-23-6_L2.9-W1.6-P0.95-LS2.9-BL,,https://www.lcsc.com/product-detail/C42422127.html
+U29,PCA9685PW,TSSOP-28_4.4x9.7mm_P0.65mm,C2678753,"PCA9685PW,118",TSSOP-28_L9.7-W4.4-P0.65-LS6.4-TL,-,https://www.lcsc.com/product-detail/C2678753.html
+"R92,R93,R94,R95,R96,R97,R98,R99,R102,R103,R104,R105,R106,R107,R108",220R,R_0603_1608Metric,C22962,0603WAF2200T5E,R0603,220Ω,https://www.lcsc.com/product-detail/C22962.html
+"J22,J23,J24,J25,J26,J27,J34,J35,J36",SERVO 0-3 SIG (+8 more),PinHeader_1x04_P2.54mm_Banked,C42431808,PH2.54-1X4P-H25,HDR-TH_4P-P2.54-V-M,,https://www.lcsc.com/product-detail/C42431808.html
+BZ1,MLT-8530,BUZ-SMD_4P-L8.5-W8.5-P8.50-BR,C94599,MLT-8530,BUZ-SMD_4P-L8.5-W8.5-P8.50-BR,2700Hz,https://www.lcsc.com/product-detail/C94599.html
+J28,PWM 9-15,PinHeader_1x09_P2.54mm_Vertical,C27985193,HC-PZ254-11.5L-1x9PZ,HDR-TH_9P-P2.54-V-M,,https://www.lcsc.com/product-detail/C27985193.html
+U30,TCA9548APWR,TSSOP-24_4.4x7.8mm_P0.65mm,C130026,TCA9548APWR,TSSOP-24_L7.8-W4.4-P0.65-LS6.4-BL,,https://www.lcsc.com/product-detail/C130026.html
+"U31,U32",WF100DPZ 10BG S6 DT,SOP-6_L7.0-W7.0-P2.54-LS10.3-TL,C22388673,WF100DPZ 10BG S6 DT,SENSOR-SMD_WF100DPZ0.4BGS6DT,,https://www.lcsc.com/product-detail/C22388673.html
+"U33,U34",WF100DPZ 3BG S6 DT,SOP-6_L7.0-W7.0-P2.54-LS10.3-TL,C54525105,WF100DPZ 3BG S6 DT,SOP-6_L7.0-W7.0-P2.54-LS10.3-TR-EH,,https://www.lcsc.com/product-detail/C54525105.html
+J42,AS5600 ch 5/6,PinSocket_2x04_P2.54mm_Vertical,C2977588,2.54-2*4,HDR-TH_8P-P2.54-V-F-R2-C4-S2.54,,https://www.lcsc.com/product-detail/C2977588.html
+U37,MCP3008T-I/SL,SOIC-16_3.9x9.9mm_P1.27mm,C2651321,MCP3008T-I/SL,SOIC-16_L9.9-W3.9-P1.27-LS6.0-BL,,https://www.lcsc.com/product-detail/C2651321.html
+"RV1,RV2,RV3,RV4",10k,Potentiometer_Alps_RK09K_Single_Vertical,C209770,RK09K1130A6S,RES-TH_RK09K1130A6S,10kΩ,https://www.lcsc.com/product-detail/C209770.html
+J31,AIN 7 (10 bit),PinHeader_1x03_P2.54mm_Vertical,C49257,2.54-1*3P针,HDR-TH_3P-P2.54-V-M-1,,https://www.lcsc.com/product-detail/C49257.html
+J32,FSR,PinSocket_1x02_P2.54mm_Vertical,C49661,2.54-1*2P母,HDR-TH_2P-P2.54-V-F,,https://www.lcsc.com/product-detail/C49661.html
+R125,GL5528,R_LDR_5.1x4.3mm_P3.4mm_Vertical,C125627,GL5528,RES-TH_L5.1-W4.3-P3.40-D0.5,,https://www.lcsc.com/product-detail/C125627.html
+"J33,J38",MH module / HC-SR04,PinSocket_1x04_P2.54mm_Vertical,C2718488,2.54-1*4P母,HDR-TH_4P-P2.54-V-F,,https://www.lcsc.com/product-detail/C2718488.html
+U38,ITR20001/T,OPTO-TH_4P_ITR20001-T-F316,C264269,ITR20001/T,OPTO-TH_4P_ITR20001-T-F316,,https://www.lcsc.com/product-detail/C264269.html
+R130,150R,R_0603_1608Metric,C22808,0603WAF1500T5E,R0603,150Ω,https://www.lcsc.com/product-detail/C22808.html
+RV5,10k,Potentiometer_Bourns_3314G_Vertical,C780220,3314G-1-103E,RES-ADJ-SMD_3314G-1-103E,10kΩ,https://www.lcsc.com/product-detail/C780220.html
+U1,LM393DR2G,SOIC-8_3.9x4.9mm_P1.27mm,C7955,LM393DR2G,SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL,,https://www.lcsc.com/product-detail/C7955.html
+U39,ADS1115IDGSR,TSSOP-10_3x3mm_P0.5mm,C37593,ADS1115IDGSR,MSOP-10_L3.0-W3.0-P0.50-LS5.0-BL,,https://www.lcsc.com/product-detail/C37593.html
+U40,LSM6DS3TR-C,LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y,C967633,LSM6DS3TR-C,LGA-14_L3.0-W2.5-P0.50-TL,,https://www.lcsc.com/product-detail/C967633.html
+U41,AHT20,SENSOR-SMD_L3.0-W3.0-P1.00-BR,C2757850,AHT20,SENSOR-SMD_L3.0-W3.0-P1.00-BR,,https://www.lcsc.com/product-detail/C2757850.html
+U42,VEML7700-TT,SENSOR-SMD_EML7700-TT,C1850416,VEML7700-TT,SENSOR-SMD_EML7700-TT,,https://www.lcsc.com/product-detail/C1850416.html
+R138,330R,R_0603_1608Metric,C23138,0603WAF3300T5E,R0603,330Ω,https://www.lcsc.com/product-detail/C23138.html
+U43,AS5600-ASOT,SOIC-8_3.9x4.9mm_P1.27mm,C55240803,AS5600-ASOT-SOIC8,SOIC-8,,https://www.lcsc.com/product-detail/C55240803.html
+U44,HX711,SOIC-16_3.9x9.9mm_P1.27mm,C6705483,HX711,SOP-16_L10.0-W3.9-P1.27-LS6.0-BL,,https://www.lcsc.com/product-detail/C6705483.html
+L5,ferrite 600R,R_0603_1608Metric,C1002,GZ1608D601TF,L0603,600Ω,https://www.lcsc.com/product-detail/C1002.html
+J37,LOAD CELL,JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical,C131334,B4B-PH-K-S(LF)(SN),CONN-TH_B4B-PH-K-S,,https://www.lcsc.com/product-detail/C131334.html
+"U46,U47",MAX98357AETE+T,TQFN-16-1EP_3x3mm_P0.5mm_EP1.23x1.23mm,C910544,MAX98357AETE+T,TQFN-16_L3.0-W3.0-P0.50-BL-EP1.5,,https://www.lcsc.com/product-detail/C910544.html
+"J40,J41",SPEAKER L / SPEAKER R,JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical,C131337,B2B-PH-K-S(LF)(SN),CONN-TH_B2B-PH-K-S,,https://www.lcsc.com/product-detail/C131337.html
+R144,20k,R_0603_1608Metric,C4184,0603WAF2002T5E,R0603,20kΩ,https://www.lcsc.com/product-detail/C4184.html
+U48,ICS-43434,InvenSense_ICS-43434-6_3.5x2.65mm,C5656610,ICS-43434,MIC-SMD_6P-L3.5-W2.7-P0.90-BL,,https://www.lcsc.com/product-detail/C5656610.html
